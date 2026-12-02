@@ -2,6 +2,16 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 1.71.0 — 2026-12-02
+
+### ميزات
+
+- register legal-work report terms (#57) (`9d0134b`)
+
+### إصلاحات
+
+- rebuild registry output for legal-work report terms (#58) (`f026e48`)
+
 ## 1.70.0 — 2026-11-26
 
 ### ميزات
