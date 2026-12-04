@@ -2,6 +2,12 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.5.0 — 2026-12-04
+
+### ميزات
+
+- register naf-marketing terms and icons applied there before the registry (`79e9d1e`)
+
 ## 2.4.3 — 2026-12-04
 
 ### إصلاحات
