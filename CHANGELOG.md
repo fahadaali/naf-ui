@@ -2,6 +2,17 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.13.0 — 2026-12-04
+
+### ميزات
+
+- composer — a growing field with its tools and send in one frame (`ef2166f`)
+
+### إصلاحات
+
+- register «نطاق البحث» as the name of the search-scope list (`7866afa`)
+- settings appear in both the rail and «النظام» — one screen, two links (`6370768`)
+
 ## 2.12.0 — 2026-12-04
 
 ### ميزات
