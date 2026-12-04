@@ -1,11 +1,26 @@
 "use client"
 
 import * as React from "react"
-import { Bell, LayoutDashboard, Settings, ShieldCheck, Target, TrendingUp } from "lucide-react"
+import {
+  Bell,
+  Briefcase,
+  Calendar,
+  LayoutDashboard,
+  LifeBuoy,
+  MessageSquare,
+  Plus,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  Target,
+  TrendingUp,
+  Users,
+  Wrench,
+} from "lucide-react"
 
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
-import { formatNumber, formatPercent } from "@/registry/naf/lib/format"
+import { formatNumber, formatPercent, formatTime } from "@/registry/naf/lib/format"
 import {
   DEFAULT_APPEARANCE,
   applyAppearance,
@@ -15,6 +30,7 @@ import {
 } from "@/registry/naf/ui/appearance-settings"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
+import { SectionPanel, type SectionPanelProps } from "@/registry/naf/ui/section-panel"
 import { StatCard } from "@/registry/naf/ui/stat-card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/naf/ui/tabs"
 import {
@@ -27,16 +43,11 @@ import {
   HeaderEnd,
   HeaderStart,
   MenuButton,
-  NavCount,
   Page,
   PanelToggle,
   Rail,
   RailItem,
   ShellBackdrop,
-  Sidebar,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarNav,
   navLinkClassName,
   type RailPlatform,
 } from "@/registry/naf/ui/app-shell"
@@ -46,6 +57,7 @@ import {
 //   ?dark=1   الوضع الداكن     ?dir=ltr   الاتجاه اللاتيني
 //   ?many=1   ست عشرة منصة — لفحص تمرير الشريط حين تكثر المنصات
 //   ?bare=1   منصاتٌ بلا أيقونة مختارة — لفحص بديل الحروف
+//   ?panel=legal   لوحة مستشار ناف — إجراءٌ وبحثٌ وأقسامٌ بلا عنوان وقائمة محادثات
 //   ?glass=light|medium|clear   ?backdrop=mint|sunset|violet|neutral   ?motion=off
 
 const PLATFORMS: RailPlatform[] = [
@@ -65,15 +77,76 @@ const MORE: RailPlatform[] = Array.from({ length: 10 }, (_, i) => ({
   icon: null,
 }))
 
+const MARKETING_PANEL: SectionPanelProps = {
+  title: "التسويق",
+  home: { key: "home", label: "لوحة التحكم", icon: LayoutDashboard, href: "#", active: true },
+  groups: {
+    content: [{ key: "campaigns", label: "الحملات", icon: Target, href: "#", count: formatNumber(12) }],
+    measurement: [{ key: "analytics", label: "التحليلات", icon: TrendingUp, href: "#" }],
+    system: [
+      { key: "audit", label: "سجلّ التدقيق", icon: ShieldCheck, href: "#" },
+      { key: "settings", label: "الإعدادات", icon: Settings, href: "#" },
+    ],
+  },
+}
+
+// لوحة مستشار ناف كما اعتمدها المالك: أقسامٌ أربعة بلا عنوان، و«النظام»
+// للمسؤول، وقائمة المحادثات تحت التنقّل. عناوين المحادثات أمثلة.
+const CONVERSATIONS = [
+  { id: "1", title: "صياغة عقد إيجار تجاري", at: new Date(2026, 11, 4, 10, 42) },
+  { id: "2", title: "مذكرة رد في دعوى عمالية", at: new Date(2026, 11, 4, 9, 5) },
+  { id: "3", title: "لائحة اعتراضية على حكم", at: new Date(2026, 11, 3, 16, 20) },
+]
+
+function LEGAL_PANEL(query: string, setQuery: (v: string) => void): SectionPanelProps {
+  return {
+    title: "مستشار ناف",
+    subtitle: "الاستشارات القانونية الذكية",
+    primaryAction: { label: "محادثة جديدة", icon: Plus, onClick: () => {} },
+    search: {
+      value: query,
+      onValueChange: setQuery,
+      placeholder: "البحث في المحادثات",
+      onSubmit: () => {},
+      submitLabel: "البحث في المنصة",
+    },
+    sections: [
+      { key: "tools", label: "الأدوات القانونية", icon: Wrench, onSelect: () => {}, active: true },
+      { key: "deadlines", label: "المواعيد النظامية", icon: Calendar, onSelect: () => {} },
+      { key: "case", label: "ملف القضية", icon: Briefcase, onSelect: () => {} },
+      { key: "support", label: "الدعم", icon: LifeBuoy, onSelect: () => {} },
+    ],
+    groups: {
+      system: [
+        { key: "admin", label: "لوحة الإدارة", icon: SlidersHorizontal, onSelect: () => {} },
+        { key: "members", label: "المستخدمون والصلاحيات", icon: Users, onSelect: () => {} },
+      ],
+    },
+    records: {
+      label: "المحادثات",
+      children: CONVERSATIONS.filter((c) => c.title.includes(query.trim())).map((c) => (
+        <a key={c.id} href="#" className={navLinkClassName()}>
+          <MessageSquare size={20} aria-hidden="true" />
+          <span className="naf-nav-label">{c.title}</span>
+          <span className="ms-auto text-xs text-muted-foreground tabular-nums">
+            <bdi>{formatTime(c.at)}</bdi>
+          </span>
+        </a>
+      )),
+    },
+  }
+}
+
 export default function ShellPreview() {
-  const [params, setParams] = React.useState({ many: false, bare: false })
+  const [params, setParams] = React.useState({ many: false, bare: false, legal: false })
+  const [query, setQuery] = React.useState("")
   // في المنصة هذا سجلّ المظهر من حساب القارئ؛ في المعاينة من المتصفّح.
   const [prefs, setPrefs] = React.useState<AppearancePrefs>(DEFAULT_APPEARANCE)
 
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     document.documentElement.setAttribute("dir", q.get("dir") === "ltr" ? "ltr" : "rtl")
-    setParams({ many: q.get("many") === "1", bare: q.get("bare") === "1" })
+    setParams({ many: q.get("many") === "1", bare: q.get("bare") === "1", legal: q.get("panel") === "legal" })
     const cached = readCachedAppearance()
     const fromUrl = parseAppearance({
       glass: q.get("glass") ?? cached.glass,
@@ -96,7 +169,7 @@ export default function ShellPreview() {
       <Rail
         homeHref="#"
         platforms={platforms}
-        currentId="marketing"
+        currentId={params.legal ? "legal" : "marketing"}
         mark={<NafLogo variant="mark" onSurface="deep" className="h-8" />}
       >
         <RailItem
@@ -108,44 +181,14 @@ export default function ShellPreview() {
         <RailItem href="#" label="الإعدادات" icon={<Settings size={22} aria-hidden="true" />} />
       </Rail>
 
-      <Sidebar>
-        <SidebarHeader>
-          <div className="naf-sidebar-brand-name">التسويق</div>
-        </SidebarHeader>
-        <SidebarNav>
-          <a href="#" className={navLinkClassName(true)} aria-current="page">
-            <LayoutDashboard size={20} aria-hidden="true" />
-            لوحة التحكم
-          </a>
-          <SidebarGroupLabel>المحتوى</SidebarGroupLabel>
-          <a href="#" className={navLinkClassName()}>
-            <Target size={20} aria-hidden="true" />
-            الحملات
-            <NavCount>{formatNumber(12)}</NavCount>
-          </a>
-          <SidebarGroupLabel>القياس</SidebarGroupLabel>
-          <a href="#" className={navLinkClassName()}>
-            <TrendingUp size={20} aria-hidden="true" />
-            التحليلات
-          </a>
-          <SidebarGroupLabel>النظام</SidebarGroupLabel>
-          <a href="#" className={navLinkClassName()}>
-            <ShieldCheck size={20} aria-hidden="true" />
-            سجلّ التدقيق
-          </a>
-          <a href="#" className={navLinkClassName()}>
-            <Settings size={20} aria-hidden="true" />
-            الإعدادات
-          </a>
-        </SidebarNav>
-      </Sidebar>
+      <SectionPanel {...(params.legal ? LEGAL_PANEL(query, setQuery) : MARKETING_PANEL)} />
 
       <AppMain>
         <AppHeader>
           <HeaderStart>
             <MenuButton />
             <PanelToggle />
-            <Breadcrumbs items={[{ label: "التسويق", href: "#" }, { label: "لوحة التحكم" }]} />
+            <Breadcrumbs items={[{ label: params.legal ? "مستشار ناف" : "التسويق", href: "#" }, { label: "لوحة التحكم" }]} />
           </HeaderStart>
           <HeaderEnd>
             <AccountMenu

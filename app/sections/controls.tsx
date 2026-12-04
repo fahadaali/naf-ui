@@ -16,6 +16,7 @@ import {
 import { Field, FieldHint, FieldMessage, Label } from "@/registry/naf/ui/field"
 import { FilterChip } from "@/registry/naf/ui/filter-chip"
 import { Input } from "@/registry/naf/ui/input"
+import { SegmentedControl } from "@/registry/naf/ui/segmented-control"
 import { Progress } from "@/registry/naf/ui/progress"
 import { Spinner } from "@/registry/naf/ui/spinner"
 
@@ -154,6 +155,29 @@ export function FeedbackBlock() {
         </Button>
         <Spinner label="جارٍ التحميل" />
       </div>
+    </div>
+  )
+}
+
+const VIEWS = [
+  { value: "table", label: "جدول" },
+  { value: "board", label: "كانبان" },
+  { value: "timeline", label: "جانت" },
+  { value: "workload", label: "حجم العمل" },
+] as const
+
+export function SegmentedBlock() {
+  const [view, setView] = React.useState<(typeof VIEWS)[number]["value"]>("table")
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <SegmentedControl aria-label="أسماء العروض" options={[...VIEWS]} value={view} onValueChange={setView} />
+      <SegmentedControl
+        aria-label="أسماء العروض"
+        size="sm"
+        options={[...VIEWS]}
+        value={view}
+        onValueChange={setView}
+      />
     </div>
   )
 }
