@@ -2,6 +2,30 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.0.0 — 2026-12-04
+
+### تغييرات كاسرة
+
+- NAF theme 2.0 — neutral surfaces, ink primary, glass and radius scale (`fbcbb35`)
+
+### ميزات
+
+- one light/dark choice in the account, switched from any platform (`cc032d1`)
+- carry the collapsed panel to the server, and align CLAUDE.md (`b7702ff`)
+- glass levels, backdrop palettes and gentle backdrop motion (`b11e2db`)
+- falling trend and formatPercent (`ce1c31f`)
+- page header, tabs and stat card for the workspace layer (`b1f46e9`)
+- platform card icon tile and hub search past nine platforms (`28cbaac`)
+- three-layer shell — platform rail, glass section panel, glass workspace (`a2235be`)
+- register platform rail icons and three-layer shell terms (`11ecde3`)
+
+### إصلاحات
+
+- independent review findings on the 2.0 shell and components (`f5bb7fb`)
+- move focus into the mobile section sheet and back to its button (`5f3f5a6`)
+- trend colour follows the indicator target, plus review fixes (`da3768a`)
+- bring existing components onto the 2.0 radius scale and glass dialog (`7a06455`)
+
 ## 1.74.1 — 2026-12-02
 
 ### إصلاحات
