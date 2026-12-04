@@ -12,9 +12,11 @@ import { cn } from "@/registry/naf/lib/utils"
 // والنماذج»: الخطأ CircleAlert والنجاح Check، ولونهما ‎*-strong‎ لأن
 // السطر نصٌّ صغير. اللون وحده لا يحمل المعنى (§٦).
 
+// min-w-0: الحقل كثيراً ما يكون عنصراً في صفٍّ مرن (مرشّحات فوق جدول)، وعرضُ عنصر
+// flex الأدنى محتواه — فحقلٌ عريض المحتوى يدفع الصفّ خارج الشاشة عند 375 بدل أن ينكمش.
 const Field = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col gap-2", className)} {...props} />
+    <div ref={ref} className={cn("flex min-w-0 flex-col gap-2", className)} {...props} />
   )
 )
 Field.displayName = "Field"
