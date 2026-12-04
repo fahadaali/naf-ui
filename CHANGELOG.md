@@ -2,6 +2,19 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.12.0 — 2026-12-04
+
+### ميزات
+
+- section-panel — the panel is assembled, never rebuilt (`433176c`)
+- register the section panel layout — order, record list, ungrouped sections (`8dfb5aa`)
+- segmented-control — one choice among a few equal options (`ff565da`)
+
+### إصلاحات
+
+- register two segmented-group names for naf-legal (`555327a`)
+- complete naf-legal registrations — report counts, deadline note, source status (`c25636a`)
+
 ## 2.11.0 — 2026-12-04
 
 ### ميزات
