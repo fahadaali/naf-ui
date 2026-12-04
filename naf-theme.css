@@ -373,6 +373,10 @@
      للنصّ الطويل»). فالدرجة تُختار بصنف مسجَّل لا برقم يُكتب في الشاشة. */
   --shell-sidebar: 17.5rem;  /* 280 */
   --shell-header: 3.75rem;   /* 60  */
+  /* [2.0] شريط المنصات: عرضه على الحاسب، وارتفاعه شريطاً سفلياً على
+     الجوال (دون حشو المنطقة الآمنة). أيقونة 22 في خانة 48 وحاشيتان. */
+  --shell-rail: 5rem;        /* 80 */
+  --shell-bar: 4.5rem;       /* 72 */
   --page-narrow: 36rem;      /* 576  — شاشة مهمّة واحدة: نموذج، تسجيل دخول */
   --page-default: 75rem;     /* 1200 — الافتراضي: أغلب الشاشات */
   --page-wide: 87.5rem;      /* 1400 — الجداول العريضة ولوحات التحليلات */
@@ -642,6 +646,8 @@
   /* [جديد] مقاسات الهيكل */
   --spacing-shell-sidebar: var(--shell-sidebar);
   --spacing-shell-header: var(--shell-header);
+  --spacing-shell-rail: var(--shell-rail);
+  --spacing-shell-bar: var(--shell-bar);
   --container-page-narrow: var(--page-narrow);
   --container-page-default: var(--page-default);
   --container-page-wide: var(--page-wide);
