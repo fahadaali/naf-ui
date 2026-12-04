@@ -124,6 +124,7 @@ Never upgrade in one repository alone. Six repositories on two different icon vo
 - Every interactive element needs a visible `:focus-visible` state. Do not remove it with `outline-none` without an equally visible replacement.
 - The focus ring is one ring everywhere: `outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset);` in plain CSS, `ring-2 ring-ring ring-offset-2` in Tailwind. Never draw it as a hand-written `box-shadow`.
 - Three control heights only: `sm`, `md`, `lg`. `md` is the default. No other height exists.
+- Five radii only, each with its place: `rounded-sm` controls, `rounded-md` list rows, `rounded-lg` cards and dialogs, `rounded-xl` the section panel and the platform rail, `rounded-2xl` the workspace. A radius grows with the surface; an inner element never curves wider than its container. In plain CSS use `--radius-control`, `--radius-row`, `--radius-card`, `--radius-panel`, `--radius-frame`.
 
 ---
 
@@ -148,7 +149,7 @@ border-border
 bg-primary  text-primary-foreground  hover:bg-primary/90
 ```
 
-- Accent is emphasis, not decoration. More than one accent element visible at once means one is wrong.
+- Emphasis is `--emphasis` (mint, from the mark), never `--accent` — `accent` is the neutral hover and selected-row surface components already use. Emphasis is for one thing per screen: a rising trend, a new marker. More than one emphasis element visible at once means one is wrong.
 - Never communicate meaning by colour alone — pair status colours with an icon and a label.
 - Light and dark must both work. Test both.
 
@@ -157,6 +158,10 @@ bg-primary  text-primary-foreground  hover:bg-primary/90
 **Status text on soft backgrounds.** A status colour token on its own `--*-soft` background reaches only 3.7–3.8:1 — below AA for badge-sized text. Use `--success-strong`, `--warning-strong`, `--destructive-strong`, `--info-strong` and `--primary-strong` for the text and icon in that pairing; they are the same hue at a lightness measured to clear 4.5:1 in both modes. Never darken a status colour by hand to fix contrast.
 
 **The deep surface.** `--surface-deep` is the semantic dark surface — page backgrounds outside the card, slide covers, section dividers — with `--surface-deep-foreground` for text on it and `--surface-deep-muted` for secondary text. It is not `--mark-navy`: that renders the mark and nothing else. A dark surface takes the semantic token even when the mark's navy would look identical.
+
+**Glass is for three surfaces only.** The section panel, the workspace and dialogs take `--glass` with `backdrop-filter: blur(var(--glass-blur))`, `--glass-border` and `--shadow-glass`. Nothing else is glass — not a button, not a badge, not a card inside the workspace (that is `--card` or `--surface-inset`). Never write a translucent `rgba` background to get a glass look: `--glass` turns opaque by itself for a reader who asked for reduced transparency and for a browser without blur, and a hand-written one does not. Text on glass is measured on the composite over `--background`, not on the colour alone.
+
+**The rail is the deep surface.** `--rail` and its family are names for `--surface-deep` in the platform rail; they add no colour. The rail stays the darkest thing on screen in both modes.
 
 **Elevated cards.** A card floating on `--surface-deep` needs more depth than the ordinary shadow scale carries. Use `--shadow-elevated`; do not write an `rgba` shadow to get there.
 
