@@ -164,7 +164,9 @@ export const SectionPanel = React.forwardRef<HTMLElement, SectionPanelProps>(
     },
     ref
   ) => {
-    if (process.env.NODE_ENV !== "production" && sections.length > MAX_UNGROUPED) {
+    // بلا process.env: المكوّن يُستهلك في Vite وNext معاً، وVite لا يعرّف process
+    // في الواجهة. والتنبيه لا يظهر إلا لمنصةٍ خالفت القاعدة، فلا ضجيج منه.
+    if (sections.length > MAX_UNGROUPED) {
       console.warn(
         `SectionPanel: ${sections.length} أقسام بلا عنوان. فوق ${MAX_UNGROUPED} تُوزَّع على المجموعات الأربع — naf-terms.md «مجموعات التنقّل».`
       )

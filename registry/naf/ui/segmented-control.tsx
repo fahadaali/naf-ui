@@ -98,7 +98,9 @@ function SegmentedControlInner<T extends string>(
       ref={ref}
       role="radiogroup"
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-border bg-card p-1",
+        // يتمرّر أفقياً داخل حاويته حين يضيق المكان (375): لا يفيض الصفحة، ولا
+        // تُلفّ الخيارات سطرين. وحشوة p-1 تتّسع لحلقة التركيز فلا يقصّها التمرير.
+        "inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-md border border-border bg-card p-1",
         size === "sm" ? "h-8" : "h-10",
         className
       )}
@@ -123,7 +125,7 @@ function SegmentedControlInner<T extends string>(
             onClick={() => onValueChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              "inline-flex h-full items-center justify-center gap-2 rounded-sm font-medium transition-colors",
+              "inline-flex h-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm font-medium transition-colors",
               size === "sm" ? "text-xs" : "text-sm",
               option.iconOnly ? "aspect-square" : "px-3",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

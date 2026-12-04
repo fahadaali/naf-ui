@@ -8,19 +8,21 @@ import {
   LayoutDashboard,
   LifeBuoy,
   MessageSquare,
+  Pencil,
   Plus,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
   Target,
   TrendingUp,
+  Trash2,
   Users,
   Wrench,
 } from "lucide-react"
 
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
-import { formatNumber, formatPercent, formatTime } from "@/registry/naf/lib/format"
+import { formatDayHeading, formatNumber, formatPercent, formatTime } from "@/registry/naf/lib/format"
 import {
   DEFAULT_APPEARANCE,
   applyAppearance,
@@ -30,6 +32,7 @@ import {
 } from "@/registry/naf/ui/appearance-settings"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
+import { PanelRecord, PanelRecordList } from "@/registry/naf/ui/panel-records"
 import { SectionPanel, type SectionPanelProps } from "@/registry/naf/ui/section-panel"
 import { StatCard } from "@/registry/naf/ui/stat-card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/naf/ui/tabs"
@@ -48,7 +51,6 @@ import {
   Rail,
   RailItem,
   ShellBackdrop,
-  navLinkClassName,
   type RailPlatform,
 } from "@/registry/naf/ui/app-shell"
 
@@ -92,6 +94,7 @@ const MARKETING_PANEL: SectionPanelProps = {
 
 // لوحة مستشار ناف كما اعتمدها المالك: أقسامٌ أربعة بلا عنوان، و«النظام»
 // للمسؤول، وقائمة المحادثات تحت التنقّل. عناوين المحادثات أمثلة.
+const NOW = new Date(2026, 11, 4, 12, 0)
 const CONVERSATIONS = [
   { id: "1", title: "صياغة عقد إيجار تجاري", at: new Date(2026, 11, 4, 10, 42) },
   { id: "2", title: "مذكرة رد في دعوى عمالية", at: new Date(2026, 11, 4, 9, 5) },
@@ -120,19 +123,40 @@ function LEGAL_PANEL(query: string, setQuery: (v: string) => void): SectionPanel
       system: [
         { key: "admin", label: "لوحة الإدارة", icon: SlidersHorizontal, onSelect: () => {} },
         { key: "members", label: "المستخدمون والصلاحيات", icon: Users, onSelect: () => {} },
+        { key: "settings", label: "الإعدادات", icon: Settings, onSelect: () => {} },
       ],
     },
     records: {
       label: "المحادثات",
-      children: CONVERSATIONS.filter((c) => c.title.includes(query.trim())).map((c) => (
-        <a key={c.id} href="#" className={navLinkClassName()}>
-          <MessageSquare size={20} aria-hidden="true" />
-          <span className="naf-nav-label">{c.title}</span>
-          <span className="ms-auto text-xs text-muted-foreground tabular-nums">
-            <bdi>{formatTime(c.at)}</bdi>
-          </span>
-        </a>
-      )),
+      children: (
+        <PanelRecordList
+          filters={[
+            { key: "all", label: "الكل" },
+            { key: "c1", label: "قضية الإيجار", count: formatNumber(2) },
+          ]}
+          activeFilter="all"
+          groups={[...new Set(CONVERSATIONS.map((c) => formatDayHeading(c.at, NOW)))].map((heading) => ({
+            heading,
+            items: CONVERSATIONS.filter(
+              (c) => formatDayHeading(c.at, NOW) === heading && c.title.includes(query.trim())
+            ).map((c) => (
+              <PanelRecord
+                key={c.id}
+                icon={MessageSquare}
+                title={c.title}
+                meta={formatTime(c.at)}
+                active={c.id === "1"}
+                href="#"
+                busyLabel={c.id === "2" ? "جارٍ التوليد" : undefined}
+                actions={[
+                  { key: "rename", label: "إعادة تسمية", icon: Pencil, onSelect: () => {} },
+                  { key: "delete", label: "حذف", icon: Trash2, destructive: true, onSelect: () => {} },
+                ]}
+              />
+            )),
+          }))}
+        />
+      ),
     },
   }
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Download, Paperclip, Trash2, Upload } from "lucide-react"
+import { Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
 
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
@@ -222,6 +222,24 @@ export function ComposerBlock() {
           </Button>
         }
       />
+    </div>
+  )
+}
+
+export function PressedBlock() {
+  const [bold, setBold] = React.useState(true)
+  return (
+    <div className="flex items-center gap-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-pressed={bold}
+        aria-label="غامق"
+        title="غامق"
+        onClick={() => setBold((v) => !v)}
+      >
+        <Bold aria-hidden="true" />
+      </Button>
     </div>
   )
 }

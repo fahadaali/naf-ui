@@ -779,6 +779,9 @@
         "utils",
         "button",
         "input",
+        "dropdown-menu",
+        "filter-chip",
+        "spinner",
         "naf-app-shell"
       ],
       "files": [
@@ -787,12 +790,16 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/naf/ui/panel-records.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/naf/ui/naf-section-panel.md",
           "type": "registry:file",
           "target": "docs/naf-section-panel.md"
         }
       ],
-      "docs": "الترتيب ثابت ولا تملكه المنصة: الرأس (الاسم والوصف، بلا شعار — الشعار في الشريط)، ثم الإجراء الرئيسي، ثم البحث، ثم التنقّل (لوحة التحكم، ثم الأقسام بلا عنوان وهي أربعة أو أقل، ثم المجموعات الأربع بمفاتيحها content وmeasurement وcommunication وsystem، والفارغة لا تظهر)، ثم قائمة سجلّات واحدة، ثم الذيل. القسم رابطٌ بـhref ويُبنى بموجّه المنصة عبر renderLink، أو وجهةٌ بحالة عبر onSelect فيُرسم زرّاً بشكل الرابط ويغلق الورقة على الجوال. عناوين المجموعات من المكوّن لا من المنصة. المقاسات كلها في naf-app-shell.css. والمنصة بلا React تكتب البنية في docs/naf-section-panel.md بالأصناف نفسها. لا تركّب اللوحة من Sidebar وSidebarNav مباشرةً في منصة — تلك قطعُ هذا المكوّن."
+      "docs": "الترتيب ثابت ولا تملكه المنصة: الرأس (الاسم والوصف، بلا شعار — الشعار في الشريط)، ثم الإجراء الرئيسي، ثم البحث، ثم التنقّل (لوحة التحكم، ثم الأقسام بلا عنوان وهي أربعة أو أقل، ثم المجموعات الأربع بمفاتيحها content وmeasurement وcommunication وsystem، والفارغة لا تظهر)، ثم قائمة سجلّات واحدة، ثم الذيل. القسم رابطٌ بـhref ويُبنى بموجّه المنصة عبر renderLink، أو وجهةٌ بحالة عبر onSelect فيُرسم زرّاً بشكل الرابط ويغلق الورقة على الجوال. عناوين المجموعات من المكوّن لا من المنصة. المقاسات كلها في naf-app-shell.css. والمنصة بلا React تكتب البنية في docs/naf-section-panel.md بالأصناف نفسها. لا تركّب اللوحة من Sidebar وSidebarNav مباشرةً في منصة — تلك قطعُ هذا المكوّن. وقائمة السجلّات تُبنى بـPanelRecordList وPanelRecord من panel-records.tsx: صفٌّ في سطرٍ واحد، والإجراءات في قائمة «المزيد»، وعناوين الأيام، والشرائح FilterChip — لا صفوفٌ تبنيها المنصة."
     },
     {
       "name": "naf-page-header",
