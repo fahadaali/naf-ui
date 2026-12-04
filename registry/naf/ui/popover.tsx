@@ -14,6 +14,11 @@ import { cn } from "@/registry/naf/lib/utils"
 //
 // align="start" افتراضياً: تبدأ من بداية سطر المُطلِق في الاتجاهين.
 // ليست زجاجاً — الزجاج لثلاثة أسطح فقط (§٦)؛ هذه ‎--popover‎.
+//
+// لوحةٌ تعمل على نصٍّ محدَّد (لون النصّ في شريط التنسيق) تمرّر
+// onOpenAutoFocus={(e) => e.preventDefault()} و onCloseAutoFocus مثلها،
+// فلا ينتقل التركيز إليها ولا يضيع تحديد النصّ في المحرّر. ويبقى Esc
+// والنقر خارجها كما هما.
 
 const Popover = PopoverPrimitive.Root
 const PopoverTrigger = PopoverPrimitive.Trigger
