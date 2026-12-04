@@ -107,6 +107,25 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       return () => document.removeEventListener("keydown", onKey)
     }, [open])
 
+    // التركيز يتبع الورقة: يدخلها عند فتحها، ويعود إلى زرّ القائمة عند
+    // إغلاقها. بدونه يفتح قارئ لوحة المفاتيح الورقة ويبقى تركيزه في الصفحة
+    // خلف الحجاب، ويُغلقها فيضيع تركيزه إلى أوّل الصفحة.
+    const wasOpen = React.useRef(false)
+    React.useEffect(() => {
+      if (open) {
+        wasOpen.current = true
+        const sheet = document.getElementById("naf-sidebar")
+        sheet?.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus()
+        return
+      }
+      if (!wasOpen.current) return
+      wasOpen.current = false
+      const active = document.activeElement
+      if (!active || active === document.body || active.closest("#naf-sidebar")) {
+        document.querySelector<HTMLElement>(".naf-menu-btn")?.focus()
+      }
+    }, [open])
+
     // تمرير الخلفية يُوقف والدرج مفتوح: بدونه يمرّر الإصبعُ الصفحةَ تحت
     // الدرج فيبدو أن اللمس أخطأ هدفه.
     React.useEffect(() => {
