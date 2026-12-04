@@ -36,8 +36,10 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         "fixed inset-4 z-50 m-auto h-fit max-h-full max-w-lg overflow-y-auto",
-        "flex flex-col gap-4 rounded-lg border border-border bg-popover p-6",
-        "text-start text-popover-foreground shadow-lg",
+        // الحوار ثالث الأسطح الزجاجية الثلاثة (CLAUDE.md §٦). و‎--glass‎ يصير
+        // معتماً وحده لمن طلب تقليل الشفافية ولمتصفّحٍ بلا تمويه.
+        "flex flex-col gap-4 rounded-lg border border-glass-border bg-glass p-6 backdrop-blur-glass",
+        "text-start text-foreground shadow-glass",
         className
       )}
       {...props}
@@ -45,10 +47,10 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         className={cn(
-          "absolute top-4 end-4 inline-flex size-8 items-center justify-center rounded-md",
+          "absolute top-4 end-4 inline-flex size-8 items-center justify-center rounded-sm",
           "text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          "focus-visible:ring-offset-2 focus-visible:ring-offset-popover"
+          "focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         )}
       >
         <X className="size-5" aria-hidden="true" />
