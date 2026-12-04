@@ -2,6 +2,12 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.4.1 — 2026-12-04
+
+### إصلاحات
+
+- rail contract lists 400 for a missing sub and uses a registered icon in its example (`b76a2a6`)
+
 ## 2.4.0 — 2026-12-04
 
 ### ميزات
