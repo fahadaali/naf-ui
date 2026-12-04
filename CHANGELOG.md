@@ -2,6 +2,16 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.1.0 — 2026-12-04
+
+### ميزات
+
+- register the appearance contract between naf-id and the platforms (`eceffb2`)
+
+### إصلاحات
+
+- AccountMenu appearance prop is deprecated since 2.0, not 2.1 (`19cb76f`)
+
 ## 2.0.1 — 2026-12-04
 
 ### إصلاحات
