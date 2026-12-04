@@ -2,6 +2,14 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.11.0 — 2026-12-04
+
+### ميزات
+
+- register naf-legal interface copy (sorted 285 candidates) (`0ebc967`)
+- register naf-legal statuses — deadlines, drafts, import, priority, law status (`f95c905`)
+- leading-prose for long-form reading and formatUsd in naf-format (`0406101`)
+
 ## 2.10.0 — 2026-12-04
 
 ### ميزات
