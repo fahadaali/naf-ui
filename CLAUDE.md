@@ -149,7 +149,7 @@ border-border
 bg-primary  text-primary-foreground  hover:bg-primary/90
 ```
 
-- Emphasis is `--emphasis` (mint, from the mark), never `--accent` — `accent` is the neutral hover and selected-row surface components already use. Emphasis is for one thing per screen: a rising trend, a new marker. More than one emphasis element visible at once means one is wrong.
+- Emphasis is `--emphasis` (mint, from the mark), never `--accent` — `accent` is the neutral hover and selected-row surface components already use. Emphasis is for one thing per screen: an improving indicator — which may be a fall, where lower is better — or a new marker. More than one emphasis element visible at once means one is wrong.
 - Never communicate meaning by colour alone — pair status colours with an icon and a label.
 - Light and dark must both work. Test both.
 
@@ -159,7 +159,9 @@ bg-primary  text-primary-foreground  hover:bg-primary/90
 
 **The deep surface.** `--surface-deep` is the semantic dark surface — page backgrounds outside the card, slide covers, section dividers — with `--surface-deep-foreground` for text on it and `--surface-deep-muted` for secondary text. It is not `--mark-navy`: that renders the mark and nothing else. A dark surface takes the semantic token even when the mark's navy would look identical.
 
-**Glass is for three surfaces only.** The section panel, the workspace and dialogs take `--glass` with `backdrop-filter: blur(var(--glass-blur))`, `--glass-border` and `--shadow-glass`. Nothing else is glass — not a button, not a badge, not a card inside the workspace (that is `--card` or `--surface-inset`). Never write a translucent `rgba` background to get a glass look: `--glass` turns opaque by itself for a reader who asked for reduced transparency and for a browser without blur, and a hand-written one does not. Text on glass is measured on the composite over `--background`, not on the colour alone.
+**Glass is for three surfaces only.** The section panel and the workspace take `--glass` with `backdrop-filter: var(--glass-filter)`, `--glass-sheen`, `--glass-border` and `--shadow-glass`; dialogs take `--glass-dialog`, which keeps an opacity floor because a dialog sits over the overlay, not over the backdrop. Nothing else is glass — not a button, not a badge, not a card inside the workspace (that is `--card` or `--surface-inset`). Never write a translucent `rgba` background to get a glass look: `--glass` turns opaque by itself for a reader who asked for reduced transparency and for a browser without blur, and a hand-written one does not. Text on glass is measured on the composite over the strongest backdrop field, not on the colour alone — which is why secondary text inside a glass surface takes `--glass-muted-foreground` (the shell and the `glass-text` utility apply it).
+
+**The backdrop is what makes glass visible.** Glass over a flat background reads as an opaque surface. Behind the shell, three soft colour fields drift slowly (`--background-glow`, drawn by `naf-theme.css` on `body::before`). The reader chooses the glass level (`data-glass`), the palette (`data-backdrop`) and whether it moves (`data-backdrop-motion`) under the appearance settings in `naf-id`; the choice lives in the account and applies on every platform through `naf-appearance`. A platform never sets these attributes from its own preference, never adds a palette, and never draws its own backdrop. Reduced motion stops the drift and reduced transparency makes every level opaque, whatever the account says.
 
 **The rail is the deep surface.** `--rail` and its family are names for `--surface-deep` in the platform rail; they add no colour. The rail stays the darkest thing on screen in both modes.
 

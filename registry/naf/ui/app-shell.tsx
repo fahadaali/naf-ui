@@ -56,6 +56,17 @@ interface ShellContextValue {
 // عادت اللوحة مع كل نقرة في منصةٍ تُحمَّل صفحاتها من الخادم.
 const COLLAPSED_KEY = "naf-panel-collapsed"
 
+/**
+ * ملف التعريف الذي يحمل طيّ اللوحة إلى الخادم. منصةٌ ترسم صفحاتها على
+ * الخادم تقرؤه وتمرّر `defaultCollapsed` فتخرج الصفحة مطويّةً من أوّل رسم.
+ *
+ * @example
+ *   // Next.js، في layout على الخادم
+ *   const collapsed = (await cookies()).get(PANEL_COLLAPSED_COOKIE)?.value === "1"
+ *   <AppShell defaultCollapsed={collapsed}>
+ */
+export const PANEL_COLLAPSED_COOKIE = COLLAPSED_KEY
+
 const ShellContext = React.createContext<ShellContextValue | null>(null)
 
 export function useShell(): ShellContextValue {
@@ -70,6 +81,11 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
    * بنفسها (`AppContent flush`). تركُها يجعل الصفحة تمتدّ بطول محتواها.
    */
   fixed?: boolean
+  /**
+   * طيّ اللوحة كما يعرفه الخادم من `PANEL_COLLAPSED_COOKIE`. يُمرَّر فلا
+   * تُرسم اللوحة مفتوحةً ثم تنطوي. تركُه يعني القراءة من المتصفّح بعد التركيب.
+   */
+  defaultCollapsed?: boolean
 }
 
 // على الخادم لا رسم يُسبق، وuseLayoutEffect فيه يُنذر بلا فائدة.
@@ -77,21 +93,24 @@ const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 
 export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
-  ({ fixed = false, className, children, ...props }, ref) => {
+  ({ fixed = false, defaultCollapsed, className, children, ...props }, ref) => {
     const [open, setOpen] = React.useState(false)
-    const [collapsed, setCollapsedState] = React.useState(false)
+    const [collapsed, setCollapsedState] = React.useState(defaultCollapsed ?? false)
 
     // يُقرأ بعد التركيب لا قبله: الخادم لا يعرف التخزين المحلي، والقراءة
     // في الحالة الأولى تُخالف بين ما رسمه الخادم وما يرسمه المتصفّح.
     // وقبل الرسم لا بعده (layout effect): شاشةٌ يركّبها المتصفّح لا تُرسم
     // اللوحة فيها مفتوحةً ثم تنطوي. وما رسمه الخادم يبقى ظاهراً لحظةً حتى
-    // يكتمل الربط — حدٌّ لا يزيله إلا حفظ الاختيار في ملف تعريف.
+    // يكتمل الربط — ولذلك ملف التعريف و`defaultCollapsed`: ما عرفه الخادم
+    // لا يُعاد قراءته هنا.
     useIsomorphicLayoutEffect(() => {
+      if (defaultCollapsed !== undefined) return
       try {
         setCollapsedState(window.localStorage.getItem(COLLAPSED_KEY) === "1")
       } catch {
         // تخزينٌ محجوب (تصفّح خاص) — تبقى اللوحة ظاهرة، ولا خطأ يُعرض.
       }
+      // يُقرأ مرّة عند التركيب، ولا يتبع تغيّر `defaultCollapsed` بعده.
     }, [])
 
     const setCollapsed = React.useCallback((value: boolean) => {
@@ -101,6 +120,8 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       } catch {
         // كما أعلاه
       }
+      // سنة، وللموقع كلّه: الطيّ اختيارٌ للقارئ لا لصفحة.
+      document.cookie = `${PANEL_COLLAPSED_COOKIE}=${value ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`
     }, [])
 
     // Esc يغلق الدرج. الحجاب يُغلقه بالنقر، ولوحة المفاتيح تحتاج مخرجاً
