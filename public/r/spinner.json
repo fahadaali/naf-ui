@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "مؤشّر الانتظار",
+  "description": "LoaderCircle يدور، ويتوقّف لمن طلب تقليل الحركة. يحتاج label من naf-terms.md إن لم يكن بجوار نصّ.",
+  "dependencies": [
+    "lucide-react@1.27.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/spinner.tsx",
+      "content": "import * as React from \"react\"\nimport { LoaderCircle } from \"lucide-react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// مؤشّر انتظار: LoaderCircle «عملٌ يجري الآن» من naf-icons.md، يدور.\n//\n// يتوقّف الدوران لمن طلب تقليل الحركة، وتبقى الأيقونة ظاهرة — المعنى\n// يحمله الشكل والنصّ لا الحركة.\n//\n// داخل زرٍّ بجوار نصّه («نشر») لا يحتاج تسمية: الزرّ معطّل ونصّه يكفي،\n// فيُمرَّر label فارغاً ويُخفى عن قارئ الشاشة. وحده في مكانٍ يلزمه label\n// من naf-terms.md («جارٍ التحميل» مثلاً).\n\nexport interface SpinnerProps extends React.SVGAttributes<SVGSVGElement> {\n  label?: string\n}\n\nconst Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(\n  ({ className, label, ...props }, ref) => (\n    <LoaderCircle\n      ref={ref}\n      role={label ? \"status\" : undefined}\n      aria-label={label || undefined}\n      aria-hidden={label ? undefined : true}\n      className={cn(\"size-5 shrink-0 animate-spin motion-reduce:animate-none\", className)}\n      {...props}\n    />\n  )\n)\nSpinner.displayName = \"Spinner\"\n\nexport { Spinner }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

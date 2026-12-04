@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "اللوحة المنبثقة",
+  "description": "لوحة تتعلّق بعنصر يفتحها، في portal، تنقلب إن لم تتّسع وتبقى داخل الشاشة، وتُغلق بـ Esc وبالنقر خارجها. ليست النافذة ولا زجاجاً.",
+  "dependencies": [
+    "@radix-ui/react-popover"
+  ],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/popover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as PopoverPrimitive from \"@radix-ui/react-popover\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// لوحة منبثقة تتعلّق بعنصرٍ يفتحها: منتقي تاريخ، منتقي لون، فرز.\n// ليست النافذة (dialog): لا طبقة خلفها، ولا تحبس الصفحة.\n//\n// تُرسم في portal فلا تقصّها حاوية بـ overflow، وتنقلب إلى الجهة الأخرى\n// إن لم تتّسع، وتبقى داخل الشاشة بهامش ‎--space-2‎ (collisionPadding 8).\n// وتُغلق بـ Esc وبالنقر خارجها، ويعود التركيز إلى ما فتحها.\n//\n// align=\"start\" افتراضياً: تبدأ من بداية سطر المُطلِق في الاتجاهين.\n// ليست زجاجاً — الزجاج لثلاثة أسطح فقط (§٦)؛ هذه ‎--popover‎.\n\nconst Popover = PopoverPrimitive.Root\nconst PopoverTrigger = PopoverPrimitive.Trigger\nconst PopoverAnchor = PopoverPrimitive.Anchor\nconst PopoverClose = PopoverPrimitive.Close\n\nconst PopoverContent = React.forwardRef<\n  React.ComponentRef<typeof PopoverPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>\n>(({ className, style, align = \"start\", sideOffset = 6, collisionPadding = 8, ...props }, ref) => (\n  <PopoverPrimitive.Portal>\n    <PopoverPrimitive.Content\n      ref={ref}\n      align={align}\n      sideOffset={sideOffset}\n      collisionPadding={collisionPadding}\n      className={cn(\n        \"z-50 rounded-lg border border-border\",\n        \"overflow-y-auto bg-popover p-3 text-start text-popover-foreground shadow-lg\",\n        \"focus-visible:outline-none\",\n        className\n      )}\n      // لا تتّسع ولا تطول لأكثر مما بقي من الشاشة: Radix يقيسهما ويضعهما في\n      // هذين المتغيّرين، وما زاد يُمرَّر داخل اللوحة.\n      style={{\n        maxWidth: \"var(--radix-popover-content-available-width)\",\n        maxHeight: \"var(--radix-popover-content-available-height)\",\n        ...style,\n      }}\n      {...props}\n    />\n  </PopoverPrimitive.Portal>\n))\nPopoverContent.displayName = PopoverPrimitive.Content.displayName\n\nexport { Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

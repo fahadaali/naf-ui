@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "title": "قائمة الإجراءات",
+  "description": "زرّ يفتح قائمة أفعال بـ role=menu والتنقّل بالأسهم. العنصر صفّ قائمة rounded-md، والفعل الهدّام variant=\"destructive\" بأيقونته.",
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu"
+  ],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/dropdown-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as MenuPrimitive from \"@radix-ui/react-dropdown-menu\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// قائمة إجراءات: زرٌّ يفتح قائمة أفعال (استيراد، تصدير، حذف…).\n//\n// role=menu والتنقّل بالأسهم و Esc وعودة التركيز من Radix. الاتجاه يُقرأ\n// من dir في الصفحة، فالأسهم والمحاذاة تتبع RTL وحدها.\n//\n// العنصر صفّ قائمة: rounded-md (§٤)، وحالته المركَّز عليها ‎--accent‎ كما\n// في كل صفوف القوائم. والفعل الهدّام variant=\"destructive\" بأيقونته\n// المسجّلة — لا لونٌ وحده.\n\nconst DropdownMenu = MenuPrimitive.Root\nconst DropdownMenuTrigger = MenuPrimitive.Trigger\nconst DropdownMenuGroup = MenuPrimitive.Group\n\nconst DropdownMenuContent = React.forwardRef<\n  React.ComponentRef<typeof MenuPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof MenuPrimitive.Content>\n>(({ className, align = \"start\", sideOffset = 6, collisionPadding = 8, ...props }, ref) => (\n  <MenuPrimitive.Portal>\n    <MenuPrimitive.Content\n      ref={ref}\n      align={align}\n      sideOffset={sideOffset}\n      collisionPadding={collisionPadding}\n      className={cn(\n        \"z-50 min-w-48 rounded-lg border border-border bg-popover p-2 text-popover-foreground shadow-lg\",\n        className\n      )}\n      {...props}\n    />\n  </MenuPrimitive.Portal>\n))\nDropdownMenuContent.displayName = MenuPrimitive.Content.displayName\n\nconst DropdownMenuItem = React.forwardRef<\n  React.ComponentRef<typeof MenuPrimitive.Item>,\n  React.ComponentPropsWithoutRef<typeof MenuPrimitive.Item> & {\n    variant?: \"default\" | \"destructive\"\n  }\n>(({ className, variant = \"default\", ...props }, ref) => (\n  <MenuPrimitive.Item\n    ref={ref}\n    className={cn(\n      \"flex cursor-pointer select-none items-center gap-2 rounded-md px-3 py-2 text-start text-sm\",\n      \"outline-none transition-colors\",\n      \"data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground\",\n      \"data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n      \"[&_svg]:size-4 [&_svg]:shrink-0\",\n      variant === \"destructive\" ? \"text-destructive-strong\" : \"text-foreground\",\n      className\n    )}\n    {...props}\n  />\n))\nDropdownMenuItem.displayName = MenuPrimitive.Item.displayName\n\nconst DropdownMenuLabel = React.forwardRef<\n  React.ComponentRef<typeof MenuPrimitive.Label>,\n  React.ComponentPropsWithoutRef<typeof MenuPrimitive.Label>\n>(({ className, ...props }, ref) => (\n  <MenuPrimitive.Label\n    ref={ref}\n    className={cn(\"px-3 py-2 text-xs font-semibold text-muted-foreground\", className)}\n    {...props}\n  />\n))\nDropdownMenuLabel.displayName = MenuPrimitive.Label.displayName\n\nconst DropdownMenuSeparator = React.forwardRef<\n  React.ComponentRef<typeof MenuPrimitive.Separator>,\n  React.ComponentPropsWithoutRef<typeof MenuPrimitive.Separator>\n>(({ className, ...props }, ref) => (\n  <MenuPrimitive.Separator ref={ref} className={cn(\"my-1 h-px bg-border\", className)} {...props} />\n))\nDropdownMenuSeparator.displayName = MenuPrimitive.Separator.displayName\n\nexport {\n  DropdownMenu,\n  DropdownMenuTrigger,\n  DropdownMenuGroup,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

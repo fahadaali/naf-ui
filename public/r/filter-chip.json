@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-chip",
+  "title": "شريحة التصفية",
+  "description": "زرّ تبديل بتسمية وعدد اختياري، بـ aria-pressed، وارتفاع sm. ليست شارة: الشارة لا تُنقَر.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/filter-chip.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// شريحة تصفية: زرّ تبديل فوق قائمة، بتسمية وعددٍ اختياري.\n//\n// المختارة تُعلَن بـ aria-pressed وتُرى بالخلفية والحدّ واللون معاً، لا\n// بواحدٍ منها. والعدد أرقام جدولية معزولة الاتجاه — يأتي مُنسَّقاً من\n// naf-format.\n//\n// ارتفاعها sm (h-8)، أحد الارتفاعات الثلاثة. وانحناؤها rounded-sm: عنصر\n// تحكّم. ليست شارة: الشارة تُبلّغ ولا تُنقَر، وهذه تُنقَر.\n\nexport interface FilterChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  pressed: boolean\n  count?: string\n}\n\nconst FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(\n  ({ className, pressed, count, children, type = \"button\", ...props }, ref) => (\n    <button\n      ref={ref}\n      type={type}\n      aria-pressed={pressed}\n      className={cn(\n        \"inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-sm border px-3\",\n        \"text-sm font-medium transition-colors\",\n        \"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n        \"focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n        \"disabled:pointer-events-none disabled:opacity-50\",\n        \"[&_svg]:size-4 [&_svg]:shrink-0\",\n        pressed\n          ? \"border-primary bg-primary-soft text-primary-strong\"\n          : \"border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {count !== undefined && (\n        <span className=\"font-semibold tabular-nums\">\n          <bdi>{count}</bdi>\n        </span>\n      )}\n    </button>\n  )\n)\nFilterChip.displayName = \"FilterChip\"\n\nexport { FilterChip }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

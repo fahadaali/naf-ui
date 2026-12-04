@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "شريط التقدّم",
+  "description": "نسبة قيمة من حدّ أعلى بـ role=progressbar. aria-label إلزامي، والرقم يُعرض نصّاً بجواره من naf-format.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/progress.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// شريط نسبة: قيمة من حدٍّ أعلى. يبدأ الامتلاء من بداية السطر في الاتجاهين،\n// لأن العرض نسبةٌ على عنصرٍ كتليّ لا إزاحةٌ فيزيائية.\n//\n// الشريط لا يحمل الرقم: اعرض القيمة نصّاً بجواره عبر naf-format، معزولة\n// بـ<bdi>. و aria-label إلزامي لأن الشريط وحده لا يقول ماذا يقيس.\n\nexport interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {\n  value: number\n  max?: number\n  \"aria-label\": string\n}\n\nconst Progress = React.forwardRef<HTMLDivElement, ProgressProps>(\n  ({ className, value, max = 100, ...props }, ref) => {\n    const safeMax = max > 0 ? max : 1\n    const clamped = Math.min(Math.max(value, 0), safeMax)\n    const percent = (clamped / safeMax) * 100\n    return (\n      <div\n        ref={ref}\n        role=\"progressbar\"\n        aria-valuemin={0}\n        aria-valuemax={safeMax}\n        aria-valuenow={clamped}\n        className={cn(\"h-2 w-full overflow-hidden rounded-full bg-muted\", className)}\n        {...props}\n      >\n        <div className=\"h-full rounded-full bg-primary transition-[width]\" style={{ width: `${percent}%` }} />\n      </div>\n    )\n  }\n)\nProgress.displayName = \"Progress\"\n\nexport { Progress }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
