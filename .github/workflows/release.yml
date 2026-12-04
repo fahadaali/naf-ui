@@ -31,6 +31,14 @@ jobs:
           node-version: 22
           cache: npm
 
+      # npm يسجّل تبعيات github في ملف القفل بصيغة git+ssh مهما كُتبت، ولا
+      # مفتاح SSH في المشغّل — فيفشل npm ci عند أول تبعية داخلية (naf-auth
+      # في المنصات). المستودعات المعنيّة عامة، فإعادة التوجيه إلى HTTPS تكفي
+      # بلا بيانات اعتماد. ولا أثر لها في مستودعٍ بلا تبعية github، فتبقى في
+      # كل مستودع ولا تُحذف محلياً.
+      - name: جلب تبعيات ناف الداخلية عبر HTTPS
+        run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+
       - name: تركيب الحزم
         run: npm ci
 
