@@ -3,6 +3,12 @@
 import * as React from "react"
 
 import { cn } from "@/registry/naf/lib/utils"
+import {
+  applyThemeChoice,
+  isThemeChoice,
+  readThemeChoice,
+  type ThemeChoice,
+} from "@/registry/naf/ui/theme-toggle"
 
 // إعدادات الزجاج وألوان الخلفية وحركتها — تحت «المظهر» في الإعدادات العامة.
 //
@@ -15,7 +21,11 @@ import { cn } from "@/registry/naf/lib/utils"
 // بـ`applyAppearance`. والنسخة المحفوظة في المتصفّح ذاكرةٌ مؤقتة تمنع الوميض
 // عند التحميل — لا مصدر.
 //
-// التطبيق ثلاث سمات على عنصر الجذر يقرؤها naf-theme.css:
+// وفي السجلّ نفسه في الحساب اختيار الوضع (`theme`)، لكن موضعه غير موضعها:
+// مُبدِّل الوضع في قائمة الحساب في كل منصة وفي المركز، يُغيَّر من أيّها
+// فيسري في الكل. هذه الإعدادات في المركز وحده. والتطبيق دالة واحدة للاثنين.
+//
+// التطبيق ثلاث سمات على عنصر الجذر يقرؤها naf-theme.css، وصنف .dark:
 //   data-glass            light | medium | clear
 //   data-backdrop         mint | sunset | violet | neutral
 //   data-backdrop-motion  off — وغيابها يعني الحركة
@@ -30,6 +40,8 @@ export type GlassLevel = "light" | "medium" | "clear"
 export type BackdropPalette = "mint" | "sunset" | "violet" | "neutral"
 
 export interface AppearancePrefs {
+  /** الوضع — من مُبدِّل قائمة الحساب، لا من هذه الإعدادات. */
+  theme: ThemeChoice
   glass: GlassLevel
   backdrop: BackdropPalette
   /** حركة الخلفية. */
@@ -37,6 +49,7 @@ export interface AppearancePrefs {
 }
 
 export const DEFAULT_APPEARANCE: AppearancePrefs = {
+  theme: "system",
   glass: "clear",
   backdrop: "mint",
   motion: true,
@@ -79,30 +92,43 @@ function isBackdrop(v: unknown): v is BackdropPalette {
 export function parseAppearance(value: unknown): AppearancePrefs {
   const v = (value && typeof value === "object" ? value : {}) as Record<string, unknown>
   return {
+    theme: isThemeChoice(v.theme) ? v.theme : DEFAULT_APPEARANCE.theme,
     glass: isGlass(v.glass) ? v.glass : DEFAULT_APPEARANCE.glass,
     backdrop: isBackdrop(v.backdrop) ? v.backdrop : DEFAULT_APPEARANCE.backdrop,
     motion: typeof v.motion === "boolean" ? v.motion : DEFAULT_APPEARANCE.motion,
   }
 }
 
-/** الاختيار المحفوظ في هذا المتصفّح — أو الافتراضي. */
+/**
+ * الاختيار المحفوظ في هذا المتصفّح — أو الافتراضي. والوضع من نسخة المُبدِّل
+ * (`naf-theme`) لا من نسخة هذه الإعدادات: نسختان للقيمة نفسها تفترقان.
+ */
 export function readCachedAppearance(): AppearancePrefs {
+  let cached: unknown = null
   try {
-    return parseAppearance(JSON.parse(window.localStorage.getItem(CACHE_KEY) ?? "null"))
+    cached = JSON.parse(window.localStorage.getItem(CACHE_KEY) ?? "null")
   } catch {
-    return DEFAULT_APPEARANCE
+    // تخزينٌ محجوب أو قيمة تالفة — الافتراضي.
   }
+  return { ...parseAppearance(cached), theme: readThemeChoice() }
 }
 
-/** يضع السمات الثلاث على الجذر ويحفظ نسخةً في المتصفّح. */
+/**
+ * يطبّق السجلّ كلّه — الوضع والزجاج والألوان والحركة — ويحفظ نسخةً في
+ * المتصفّح. تستدعيه المنصة عند التحميل بما في الحساب، وعند العودة إلى
+ * الصفحة (`visibilitychange`) بعد قراءة الحساب ثانيةً: قارئٌ غيّر الوضع في
+ * منصةٍ أخرى ثم عاد إلى هذه يجدها على اختياره الجديد.
+ */
 export function applyAppearance(prefs: AppearancePrefs): void {
   const root = document.documentElement
+  applyThemeChoice(prefs.theme)
   root.dataset.glass = prefs.glass
   root.dataset.backdrop = prefs.backdrop
   if (prefs.motion) delete root.dataset.backdropMotion
   else root.dataset.backdropMotion = "off"
   try {
-    window.localStorage.setItem(CACHE_KEY, JSON.stringify(prefs))
+    const { theme: _theme, ...rest } = prefs
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(rest))
   } catch {
     // تخزينٌ محجوب — يبقى الاختيار لهذه الصفحة، والحساب يعيده في الزيارة التالية.
   }
@@ -116,7 +142,7 @@ export function applyAppearance(prefs: AppearancePrefs): void {
  * @example
  *   <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOT_SCRIPT }} />
  */
-export const APPEARANCE_BOOT_SCRIPT = `try{var a=JSON.parse(localStorage.getItem("${CACHE_KEY}")||"null");if(a){var r=document.documentElement;if(a.glass)r.dataset.glass=a.glass;if(a.backdrop)r.dataset.backdrop=a.backdrop;if(a.motion===false)r.dataset.backdropMotion="off"}}catch(e){}`
+export const APPEARANCE_BOOT_SCRIPT = `try{var t=localStorage.getItem("naf-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}try{var a=JSON.parse(localStorage.getItem("${CACHE_KEY}")||"null");if(a){var r=document.documentElement;if(a.glass)r.dataset.glass=a.glass;if(a.backdrop)r.dataset.backdrop=a.backdrop;if(a.motion===false)r.dataset.backdropMotion="off"}}catch(e){}`
 
 /** صنف الخيار: صورة التبويب نفسها، والمختار صفٌّ مرفوع. */
 const OPTION_CLASS = cn(

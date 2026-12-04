@@ -6,7 +6,13 @@ import { Bell, LayoutDashboard, Settings, ShieldCheck, Target, TrendingUp } from
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
 import { formatNumber, formatPercent } from "@/registry/naf/lib/format"
-import { applyAppearance, parseAppearance, readCachedAppearance } from "@/registry/naf/ui/appearance-settings"
+import {
+  DEFAULT_APPEARANCE,
+  applyAppearance,
+  parseAppearance,
+  readCachedAppearance,
+  type AppearancePrefs,
+} from "@/registry/naf/ui/appearance-settings"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
 import { StatCard } from "@/registry/naf/ui/stat-card"
@@ -61,10 +67,11 @@ const MORE: RailPlatform[] = Array.from({ length: 10 }, (_, i) => ({
 
 export default function ShellPreview() {
   const [params, setParams] = React.useState({ many: false, bare: false })
+  // في المنصة هذا سجلّ المظهر من حساب القارئ؛ في المعاينة من المتصفّح.
+  const [prefs, setPrefs] = React.useState<AppearancePrefs>(DEFAULT_APPEARANCE)
 
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
-    document.documentElement.classList.toggle("dark", q.get("dark") === "1")
     document.documentElement.setAttribute("dir", q.get("dir") === "ltr" ? "ltr" : "rtl")
     setParams({ many: q.get("many") === "1", bare: q.get("bare") === "1" })
     const cached = readCachedAppearance()
@@ -74,7 +81,11 @@ export default function ShellPreview() {
       motion: q.has("motion") ? q.get("motion") !== "off" : cached.motion,
     })
     // المنصة تطبّق ولا تعرض الإعدادات: موضعها المركز وحده (/hub في المعاينة).
+    // والوضع من اختيار القارئ المحفوظ — يغيّره هنا فيجده في /hub والعكس.
     applyAppearance(fromUrl)
+    setPrefs(fromUrl)
+    // ‎?dark=1‎ للصور فقط: يُرسم داكناً ولا يُحفظ.
+    if (q.get("dark") === "1") document.documentElement.classList.add("dark")
   }, [])
 
   let platforms = params.many ? [...PLATFORMS, ...MORE] : PLATFORMS
@@ -137,7 +148,16 @@ export default function ShellPreview() {
             <Breadcrumbs items={[{ label: "التسويق", href: "#" }, { label: "لوحة التحكم" }]} />
           </HeaderStart>
           <HeaderEnd>
-            <AccountMenu name={null} onLogout={() => {}} />
+            <AccountMenu
+              name={null}
+              onLogout={() => {}}
+              theme={prefs.theme}
+              onThemeChange={(theme) => {
+                const next = { ...prefs, theme }
+                setPrefs(next)
+                applyAppearance(next)
+              }}
+            />
           </HeaderEnd>
         </AppHeader>
         <AppContent>

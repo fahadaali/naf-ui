@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import "@/registry/naf/ui/naf-platform-card.css"
+import "@/registry/naf/ui/naf-app-shell.css"
 
 import {
   AppearanceSettings,
@@ -11,6 +12,7 @@ import {
   readCachedAppearance,
   type AppearancePrefs,
 } from "@/registry/naf/ui/appearance-settings"
+import { AccountMenu } from "@/registry/naf/ui/app-shell"
 import { PlatformCard, type PlatformCardState } from "@/registry/naf/ui/platform-card"
 import {
   PlatformGrid,
@@ -58,7 +60,8 @@ export default function HubPreview() {
 
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
-    document.documentElement.classList.toggle("dark", q.get("dark") === "1")
+    // ‎?dark=1‎ للصور فقط: يُرسم داكناً ولا يُحفظ. وبدونه الوضعُ المحفوظ.
+    if (q.get("dark") === "1") document.documentElement.classList.add("dark")
     document.documentElement.setAttribute("dir", q.get("dir") === "ltr" ? "ltr" : "rtl")
     setFew(q.get("few") === "1")
     setPrefs(readCachedAppearance())
@@ -69,6 +72,21 @@ export default function HubPreview() {
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10">
+      {/* قائمة الحساب في المركز كما في كل منصة: «المظهر» فيها في الموضع نفسه. */}
+      <div className="flex justify-end">
+        {/* الوضع والإعدادات من سجلٍّ واحد — كما في المنصات من الحساب. نسختان
+            تفترقان: تغيير اللون يعيد الوضع القديم. */}
+        <AccountMenu
+          name={null}
+          onLogout={() => {}}
+          theme={prefs.theme}
+          onThemeChange={(theme) => {
+            const next = { ...prefs, theme }
+            setPrefs(next)
+            applyAppearance(next)
+          }}
+        />
+      </div>
       <PlatformSearch value={query} onValueChange={setQuery} count={all.length} results={shown.length} />
       {shown.length > 0 ? (
         <PlatformGrid>

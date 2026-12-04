@@ -5,6 +5,7 @@ import { ChevronDown, ChevronLeft, House, LogOut, Menu, PanelRight } from "lucid
 
 import { cn } from "@/registry/naf/lib/utils"
 import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
+import { ThemeToggle, type ThemeChoice } from "@/registry/naf/ui/theme-toggle"
 
 // هيكل ناف الموحّد بطبقاته الثلاث (naf-terms.md §٢):
 //   Rail     — شريط المنصات: «في أيّ منصة أنا؟» — سطحٌ عميق في جهة البداية.
@@ -563,7 +564,17 @@ export interface AccountMenuProps {
   role?: string
   /** بنود تخصّ المنصة، بأيقوناتها المسجّلة. تُعرض فوق الخروج. */
   items?: AccountMenuItem[]
-  /** مُبدِّل المظهر المسجَّل. يُمرَّر لا يُبنى هنا. */
+  /**
+   * الوضع كما في حساب القارئ. مُبدِّل المظهر حاضرٌ في القائمة دائماً — موضعه
+   * ثابت في كل منصة وفي المركز — والاختيار واحدٌ في الحساب يسري في الكل.
+   */
+  theme?: ThemeChoice
+  /** يصله الوضع الجديد لتحفظه المنصة في الحساب. */
+  onThemeChange?: (theme: ThemeChoice) => void
+  /**
+   * @deprecated منذ 2.1 المُبدِّل مبنيٌّ في القائمة — مرّر `theme` و
+   * `onThemeChange`. يبقى لمنصةٍ لم تنتقل بعد، ويحلّ محلّ المبنيّ إن مُرِّر.
+   */
   appearance?: React.ReactNode
   onLogout: () => void
   className?: string
@@ -586,6 +597,8 @@ export function AccountMenu({
   email,
   role,
   items = [],
+  theme,
+  onThemeChange,
   appearance,
   onLogout,
   className,
@@ -655,15 +668,11 @@ export function AccountMenu({
             ) : null}
           </div>
 
-          {appearance ? (
-            <>
-              <hr className="naf-account-menu-sep" />
-              <div className="naf-account-menu-appearance">
-                <div className="naf-account-menu-email">{TERMS.appearance}</div>
-                {appearance}
-              </div>
-            </>
-          ) : null}
+          <hr className="naf-account-menu-sep" />
+          <div className="naf-account-menu-appearance">
+            <div className="naf-account-menu-email">{TERMS.appearance}</div>
+            {appearance ?? <ThemeToggle value={theme} onValueChange={onThemeChange} />}
+          </div>
 
           {items.length > 0 ? <hr className="naf-account-menu-sep" /> : null}
           {items.map((item) =>
