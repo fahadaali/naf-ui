@@ -633,6 +633,26 @@
       "docs": "الممتلئة warning والفارغة muted-foreground — استثناء مقصود لقاعدة وراثة لون النص. يحتاج رموز naf-theme."
     },
     {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "اختيار مقطّع",
+      "description": "خياراتٌ متكافئة متلاصقة يُختار منها واحد، كلها ظاهرة. مجموعة راديو في سلوكها: محطّةٌ واحدة في التاب، والأسهم تنقل وتختار وتتبع اتجاه الكتابة.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "لما يُختار منه واحدٌ من خياراتٍ قليلة متكافئة — نوع المخرَج، لغته، طوله. ما يُجمع منه أكثر من واحد يأخذ FilterChip، وما زاد على خمسة خيارات أو طالت عناوينه يأخذ Select. aria-label إلزامي باسم المجموعة. الارتفاع md (h-10) الافتراضي أو sm (h-8). الأيقونة اختيارية ومن naf-icons.md بمعناها؛ وiconOnly يُبقي label اسماً لقارئ الشاشة. مُبدِّل المظهر مبنيٌّ عليه."
+    },
+    {
       "name": "naf-theme-toggle",
       "type": "registry:ui",
       "title": "مُبدِّل المظهر",
@@ -642,7 +662,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "naf-theme"
+        "naf-theme",
+        "segmented-control"
       ],
       "files": [
         {
