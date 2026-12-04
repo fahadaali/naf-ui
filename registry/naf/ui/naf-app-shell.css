@@ -229,6 +229,13 @@
 
 /* ── لوحة الأقسام ── */
 
+/* النصّ الثانوي على الزجاج — وعلى مساحة العمل بلا إطار على الجوال، حيث
+   تقع على الخلفية الملوّنة مباشرةً. ‎--glass-muted-foreground‎ في الثيم. */
+.naf-sidebar,
+.naf-main {
+  --muted-foreground: var(--glass-muted-foreground);
+}
+
 .naf-sidebar {
   width: var(--shell-sidebar);
   flex-shrink: 0;
@@ -236,8 +243,9 @@
   flex-direction: column;
   min-height: 0;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   color: var(--foreground);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
@@ -377,8 +385,9 @@
   display: flex;
   flex-direction: column;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-frame);
   box-shadow: var(--shadow-glass);

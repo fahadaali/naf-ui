@@ -389,9 +389,26 @@
      لا تكفيه ‎--border‎ وهي زخرفية. */
   --border-strong: oklch(0.7900 0.0060 250.0000);
 
-  /* [2.0] خلفية الصفحة — توهّجٌ خافت في أعلاها فوق ‎--background‎،
-     حتى يكون للزجاج ما يُرى من خلاله. مشتقّ من البطاقة فيتبع الوضعين. */
-  --background-glow: radial-gradient(75rem 37.5rem at 70% -10%, color-mix(in oklab, var(--card) 70%, transparent), transparent 60%);
+  /* [2.1] ألوان الخلفية — ما يُرى من خلال الزجاج. زجاجٌ فوق خلفية مسطّحة
+     لا يُرى زجاجاً: يبدو سطحاً معتماً عادياً. فخلفه ثلاث بقع لون تتحرّك
+     بهدوء (‎body::before‎ في ‎@layer base‎ أدناه).
+
+     ألوان البقع من رموز مسجّلة لا قيم جديدة: لوحة «نعناع» الافتراضية من
+     التمييز والرسم الثاني، و«غروب» و«بنفسج» و«محايد» تُختار بـ
+     ‎data-backdrop‎ على الجذر (naf-terms.md §٩ «الزجاج وألوان الخلفية»).
+     وقوّتها تُضبط بالوضع: الداكن أخفت لأن اللون على الأسود أشدّ وقعاً. */
+  --backdrop-a: var(--emphasis);
+  --backdrop-b: var(--chart-2);
+  --backdrop-c: var(--emphasis);
+  --backdrop-strength-a: 70%;
+  --backdrop-strength-b: 40%;
+  --backdrop-strength-c: 35%;
+  /* نصف دورة: البقع تذهب ثم تعود، فالدورة كاملةً دقيقة. */
+  --backdrop-duration: 30s;
+  --background-glow:
+    radial-gradient(34rem 28rem at 90% 0%, color-mix(in oklab, var(--backdrop-a) var(--backdrop-strength-a), transparent), transparent 70%),
+    radial-gradient(38rem 32rem at 40% 45%, color-mix(in oklab, var(--backdrop-b) var(--backdrop-strength-b), transparent), transparent 70%),
+    radial-gradient(40rem 34rem at 0% 100%, color-mix(in oklab, var(--backdrop-c) var(--backdrop-strength-c), transparent), transparent 70%);
 
   /* [2.0] الزجاج — للسطوح الثلاثة الكبرى وحدها: لوحة الأقسام، ومساحة
      العمل، والنافذة المنبثقة. لا زجاج على زرّ ولا شارة ولا بطاقة داخلية.
@@ -400,14 +417,33 @@
      القارئ تقليل الشفافية، أو لم يدعم المتصفّح الضبابية، رُفعت النسبة إلى
      100% في موضعٍ واحد أدناه فصار السطح معتماً بالقيمة نفسها.
 
-     والتباين يُقاس على المركَّب فوق ‎--background‎: النصّ الأساسي 15.2:1
-     فاتح و14.8:1 داكن، والثانوي 5.5:1 و7.1:1. */
+     [2.1] ثلاثة مستويات يختارها القارئ بـ‎data-glass‎ على الجذر: «واضح»
+     الافتراضي هنا، و«متوسط» و«خفيف» أدناه. والمستوى يغيّر الشفافية
+     والضبابية والتشبّع معاً، لا الشفافية وحدها.
+
+     والتباين يُقاس على المركَّب فوق أقوى بقعة لون في كل لوحة لا فوق
+     ‎--background‎ وحده — انظر ما تحت ‎.dark‎ أدناه. */
   --glass-solid: oklch(0.9800 0.0020 250.0000);
-  --glass-opacity: 72%;
+  --glass-opacity: 38%;
   --glass: color-mix(in oklab, var(--glass-solid) var(--glass-opacity), transparent);
   --glass-border: color-mix(in oklab, oklch(1.0000 0 0) 75%, transparent);
-  --glass-blur: 24px;
-  --shadow-glass: 0px 1px 2px 0px hsl(220 30% 8% / 0.04), 0px 24px 48px -16px hsl(220 30% 8% / 0.14);
+  --glass-blur: 28px;
+  --glass-saturate: 180%;
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  /* [2.1] النصّ الثانوي على الزجاج. بقع الألوان خلف «واضح» تُقرّب الزجاج من
+     لون النصّ الثانوي فينزل تحت 4.5:1 (قيس 4.0 فاتحاً)، وكذلك المحتوى على
+     الجوال حيث يقع على الخلفية مباشرةً (3.2). فتأخذ السطوح الزجاجية — ومساحة
+     العمل على الجوال — نظيراً أدكن قليلاً في الفاتح وأفتح قليلاً في الداكن،
+     يبلغ 4.6:1 على أقوى بقعة في اللوحات الأربع والمستويات الثلاثة. ولا يتغيّر
+     ‎--muted-foreground‎ خارجها. يُطبَّق بإعادة تعريفه داخل السطح الزجاجي. */
+  --glass-muted-foreground: oklch(0.4100 0.0120 260.0000);
+  /* [2.1] زجاج الحوار. يقع فوق الحجاب المعتم لا فوق بقع الألوان، فزجاجٌ
+     بشفافية «واضح» يصير رمادياً متوسطاً ويسقط تباينه. فله حدٌّ أدنى من
+     العتامة، ويتبع المستوى فوقه، ويصير معتماً مع تقليل الشفافية. */
+  --glass-dialog: color-mix(in oklab, var(--glass-solid) max(var(--glass-opacity), 88%), transparent);
+  /* لمعةٌ في أعلى الزجاج — ضوءٌ يسقط على حافته كما يسقط على زجاجٍ حقيقي. */
+  --glass-sheen: linear-gradient(to bottom, color-mix(in oklab, oklch(1.0000 0 0) 35%, transparent), transparent 40%);
+  --shadow-glass: inset 0px 1px 0px 0px color-mix(in oklab, oklch(1.0000 0 0) 70%, transparent), 0px 1px 2px 0px hsl(220 30% 8% / 0.04), 0px 24px 48px -16px hsl(220 30% 8% / 0.14);
 
   /* [2.0] السطح الداخلي — ما يقع داخل الزجاج: بطاقة المؤشر غير المميَّزة،
      الحقل، حاوية الشجرة. شفّافٌ قليلاً فيأخذ لون الزجاج تحته. */
@@ -426,13 +462,57 @@
   --shadow-active: 0px 1px 2px 0px hsl(220 30% 8% / 0.06), 0px 8px 20px -8px hsl(220 30% 8% / 0.22);
 }
 
-/* [2.0] الزجاج معتمٌ لمن طلب تقليل الشفافية، ولمتصفّحٍ لا يرسم الضبابية.
-   ‎--glass-opacity‎ لا يُعاد تعريفه في ‎.dark‎، فهذه القاعدة تحكم الوضعين. */
+/* [2.1] مستويات الزجاج. «واضح» في ‎:root‎ أعلاه، وهو الافتراضي. */
+:root[data-glass="medium"] {
+  --glass-opacity: 50%;
+  --glass-blur: 28px;
+  --glass-saturate: 150%;
+}
+:root[data-glass="light"] {
+  --glass-opacity: 64%;
+  --glass-blur: 24px;
+  --glass-saturate: 120%;
+}
+
+/* [2.1] لوحات الخلفية. «نعناع» في ‎:root‎ أعلاه، وهو الافتراضي. */
+:root[data-backdrop="sunset"] {
+  --backdrop-a: var(--chart-1);
+  --backdrop-b: var(--chart-5);
+  --backdrop-c: var(--chart-1);
+}
+:root[data-backdrop="violet"] {
+  --backdrop-a: var(--chart-4);
+  --backdrop-b: var(--chart-2);
+  --backdrop-c: var(--chart-4);
+}
+/* «محايد» بلا لون: درجاتٌ من النصّ الثانوي، أخفّ من بقع الألوان. */
+:root[data-backdrop="neutral"] {
+  --backdrop-a: var(--muted-foreground);
+  --backdrop-b: var(--muted-foreground);
+  --backdrop-c: var(--muted-foreground);
+  --backdrop-strength-a: 30%;
+  --backdrop-strength-b: 18%;
+  --backdrop-strength-c: 22%;
+}
+
+/* [2.0] الزجاج معتمٌ لمن طلب تقليل الشفافية، ولمتصفّحٍ لا يرسم الضبابية،
+   مهما كان المستوى المختار: إعداد الجهاز يغلب اختيار الحساب.
+   ‎:root[data-glass]‎ لتغلب قواعد المستويات أعلاه بخصوصيتها. */
 @media (prefers-reduced-transparency: reduce) {
-  :root { --glass-opacity: 100%; --glass-blur: 0px; }
+  :root, :root[data-glass] {
+    --glass-opacity: 100%;
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+    --glass-sheen: none;
+  }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root { --glass-opacity: 100%; --glass-blur: 0px; }
+  :root, :root[data-glass] {
+    --glass-opacity: 100%;
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+    --glass-sheen: none;
+  }
 }
 .dark {
   --background: oklch(0.1750 0.0080 260.0000);
@@ -538,10 +618,14 @@
   --emphasis-foreground: oklch(0.2000 0.0120 260.0000);
   --emphasis-strong: oklch(0.8400 0.0900 165.0000);
   --border-strong: oklch(0.3700 0.0120 260.0000);
-  --background-glow: radial-gradient(75rem 37.5rem at 70% -10%, color-mix(in oklab, var(--info) 10%, transparent), transparent 60%);
+  --backdrop-strength-a: 35%;
+  --backdrop-strength-b: 28%;
+  --backdrop-strength-c: 18%;
   --glass-solid: oklch(0.2150 0.0100 260.0000);
   --glass-border: color-mix(in oklab, oklch(1.0000 0 0) 7%, transparent);
-  --shadow-glass: inset 0px 1px 0px 0px color-mix(in oklab, oklch(1.0000 0 0) 4%, transparent), 0px 24px 48px -16px hsl(0 0% 0% / 0.60);
+  --glass-sheen: linear-gradient(to bottom, color-mix(in oklab, oklch(1.0000 0 0) 6%, transparent), transparent 40%);
+  --glass-muted-foreground: oklch(0.7700 0.0100 255.0000);
+  --shadow-glass: inset 0px 1px 0px 0px color-mix(in oklab, oklch(1.0000 0 0) 10%, transparent), 0px 24px 48px -16px hsl(0 0% 0% / 0.60);
   --surface-inset: color-mix(in oklab, oklch(1.0000 0 0) 3%, transparent);
   /* السطح العميق في الداكن أعمق من الخلفية — الشريط يبقى أدكن ما في
      الشاشة في الوضعين، وإلا ضاع حدّه. */
@@ -651,6 +735,8 @@
   --color-glass: var(--glass);
   --color-glass-solid: var(--glass-solid);
   --color-glass-border: var(--glass-border);
+  --color-glass-dialog: var(--glass-dialog);
+  --color-glass-muted-foreground: var(--glass-muted-foreground);
   --color-surface-inset: var(--surface-inset);
   --color-rail: var(--rail);
   --color-rail-foreground: var(--rail-foreground);
@@ -706,10 +792,56 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* [2.0] التوهّج الخافت فوق الخلفية — ما يُرى من خلال الزجاج. */
-    background-image: var(--background-glow);
     /* [جديد] ارتفاع سطر أطول — العربية تحتاج مساحة رأسية
        للصعود والنزول والتشكيل أكثر من اللاتينية */
     line-height: 1.8;
+  }
+
+  /* [2.1] بقع الألوان خلف الزجاج — طبقةٌ ثابتة خلف كل شيء، أوسع من الشاشة
+     حتى لا تظهر حافّتها وهي تتحرّك. الحركة تحويلٌ (transform) لا إعادة
+     رسم، وبطيئة: نصف دورة ‎--backdrop-duration‎ ثم تعود.
+
+     تتوقّف لمن أطفأ «حركة الخلفية» (‎data-backdrop-motion="off"‎)، ولمن طلب
+     من جهازه تقليل الحركة مهما كان اختياره. ولا تُطبع: المطبوع فاتحٌ
+     سادة (CLAUDE.md §١). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--background-glow);
+    animation: naf-backdrop-drift var(--backdrop-duration) ease-in-out infinite alternate;
+  }
+  :root[data-backdrop-motion="off"] body::before {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before {
+      animation: none;
+    }
+  }
+  @media print {
+    body::before {
+      display: none;
+    }
+  }
+}
+
+/* [2.1] النصّ الثانوي داخل سطحٍ زجاجي يُكتب بـTailwind (الحوار). الهيكل
+   يفعل الشيء نفسه في naf-app-shell.css بإعادة تعريف المتغيّر. */
+@utility glass-text {
+  --muted-foreground: var(--glass-muted-foreground);
+}
+
+@keyframes naf-backdrop-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 4%, 0) rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(5%, -3%, 0) rotate(-6deg) scale(1.04);
   }
 }

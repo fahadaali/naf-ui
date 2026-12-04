@@ -3,6 +3,13 @@
 import * as React from "react"
 
 import { formatNumber, formatPercent } from "@/registry/naf/lib/format"
+import {
+  AppearanceSettings,
+  DEFAULT_APPEARANCE,
+  applyAppearance,
+  readCachedAppearance,
+  type AppearancePrefs,
+} from "@/registry/naf/ui/appearance-settings"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
 import { PLATFORM_ICONS, PlatformIcon } from "@/registry/naf/ui/platform-icon"
@@ -38,7 +45,7 @@ function IconBlock() {
 
 function PageHeaderBlock() {
   return (
-    <div className="rounded-2xl border border-glass-border bg-glass p-6 shadow-glass backdrop-blur-glass">
+    <div className="glass-text rounded-2xl border border-glass-border bg-glass p-6 shadow-glass backdrop-blur-glass">
       <PageHeader title="لوحة التحكم" actions={<Button>إضافة</Button>}>
         <Tabs defaultValue="table">
           <TabsList aria-label="لوحة التحكم">
@@ -81,7 +88,32 @@ function StatBlock() {
   )
 }
 
+// يُطبَّق على الصفحة كلها حيّاً. في المنصات يأتي الاختيار من الحساب؛ هنا من
+// المتصفّح وحده لأن المعاينة بلا حساب.
+function AppearanceBlock() {
+  const [prefs, setPrefs] = React.useState<AppearancePrefs>(DEFAULT_APPEARANCE)
+  React.useEffect(() => setPrefs(readCachedAppearance()), [])
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="max-w-prose text-sm text-muted-foreground">
+        يختاره القارئ مرّة في الإعدادات العامة لمركز الهوية فيسري في المنصات كلها. والحركة تتوقف
+        وحدها لمن طلب من جهازه تقليل الحركة، والزجاج يصير معتماً لمن طلب تقليل الشفافية.
+      </p>
+      <div className="glass-text w-fit max-w-full rounded-2xl border border-glass-border bg-glass p-6 shadow-glass backdrop-blur-glass">
+        <AppearanceSettings
+          value={prefs}
+          onValueChange={(next) => {
+            setPrefs(next)
+            applyAppearance(next)
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
 const BLOCKS = [
+  { title: "المظهر", node: <AppearanceBlock /> },
   { title: "أيقونة المنصة", node: <IconBlock /> },
   { title: "ترويسة الصفحة والتبويبات", node: <PageHeaderBlock /> },
   { title: "بطاقة المؤشّر", node: <StatBlock /> },

@@ -38,7 +38,7 @@ const DialogContent = React.forwardRef<
         "fixed inset-4 z-50 m-auto h-fit max-h-full max-w-lg overflow-y-auto",
         // الحوار ثالث الأسطح الزجاجية الثلاثة (CLAUDE.md §٦). و‎--glass‎ يصير
         // معتماً وحده لمن طلب تقليل الشفافية ولمتصفّحٍ بلا تمويه.
-        "flex flex-col gap-4 rounded-lg border border-glass-border bg-glass p-6 backdrop-blur-glass",
+        "glass-text flex flex-col gap-4 rounded-lg border border-glass-border bg-glass-dialog p-6 backdrop-blur-glass",
         "text-start text-foreground shadow-glass",
         className
       )}
