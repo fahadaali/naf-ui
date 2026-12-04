@@ -4,6 +4,13 @@ import * as React from "react"
 
 import "@/registry/naf/ui/naf-platform-card.css"
 
+import {
+  AppearanceSettings,
+  DEFAULT_APPEARANCE,
+  applyAppearance,
+  readCachedAppearance,
+  type AppearancePrefs,
+} from "@/registry/naf/ui/appearance-settings"
 import { PlatformCard, type PlatformCardState } from "@/registry/naf/ui/platform-card"
 import {
   PlatformGrid,
@@ -15,6 +22,7 @@ import {
 // معاينة شبكة المنصات في المركز. المنصات بيانات كما تعيدها لوحة الإدارة —
 // والست الأخيرة افتراضية لفحص «البحث في المنصات» بعد التاسعة.
 //   ?dark=1   ?dir=ltr   ?few=1 (ست منصات — الحقل لا يظهر)
+//   وتحت الشبكة «المظهر»: الزجاج وألوان الخلفية، وموضعها المركز وحده.
 
 interface HubPlatform {
   id: string
@@ -46,12 +54,14 @@ const EXTRA: HubPlatform[] = Array.from({ length: 6 }, (_, i) => ({
 export default function HubPreview() {
   const [few, setFew] = React.useState(false)
   const [query, setQuery] = React.useState("")
+  const [prefs, setPrefs] = React.useState<AppearancePrefs>(DEFAULT_APPEARANCE)
 
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     document.documentElement.classList.toggle("dark", q.get("dark") === "1")
     document.documentElement.setAttribute("dir", q.get("dir") === "ltr" ? "ltr" : "rtl")
     setFew(q.get("few") === "1")
+    setPrefs(readCachedAppearance())
   }, [])
 
   const all = few ? REAL : [...REAL, ...EXTRA]
@@ -77,6 +87,20 @@ export default function HubPreview() {
       ) : (
         <PlatformSearchEmpty />
       )}
+
+      {/* الإعدادات العامة في المركز — الموضع الوحيد للزجاج وألوان الخلفية.
+          في naf-id تُحفظ في الحساب؛ هنا في المتصفّح لأن المعاينة بلا حساب،
+          و/shell يقرأ ما اختير هنا. */}
+      <section className="flex w-fit max-w-full flex-col gap-4 rounded-lg border border-border bg-card p-6 text-card-foreground">
+        <h2 className="text-xl font-semibold">المظهر</h2>
+        <AppearanceSettings
+          value={prefs}
+          onValueChange={(next) => {
+            setPrefs(next)
+            applyAppearance(next)
+          }}
+        />
+      </section>
     </main>
   )
 }

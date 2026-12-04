@@ -6,13 +6,7 @@ import { Bell, LayoutDashboard, Settings, ShieldCheck, Target, TrendingUp } from
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
 import { formatNumber, formatPercent } from "@/registry/naf/lib/format"
-import {
-  AppearanceSettings,
-  applyAppearance,
-  parseAppearance,
-  readCachedAppearance,
-  type AppearancePrefs,
-} from "@/registry/naf/ui/appearance-settings"
+import { applyAppearance, parseAppearance, readCachedAppearance } from "@/registry/naf/ui/appearance-settings"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
 import { StatCard } from "@/registry/naf/ui/stat-card"
@@ -67,7 +61,6 @@ const MORE: RailPlatform[] = Array.from({ length: 10 }, (_, i) => ({
 
 export default function ShellPreview() {
   const [params, setParams] = React.useState({ many: false, bare: false })
-  const [prefs, setPrefs] = React.useState<AppearancePrefs | null>(null)
 
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search)
@@ -80,8 +73,8 @@ export default function ShellPreview() {
       backdrop: q.get("backdrop") ?? cached.backdrop,
       motion: q.has("motion") ? q.get("motion") !== "off" : cached.motion,
     })
+    // المنصة تطبّق ولا تعرض الإعدادات: موضعها المركز وحده (/hub في المعاينة).
     applyAppearance(fromUrl)
-    setPrefs(fromUrl)
   }, [])
 
   let platforms = params.many ? [...PLATFORMS, ...MORE] : PLATFORMS
@@ -168,18 +161,6 @@ export default function ShellPreview() {
                 ))}
               </Tabs>
             </PageHeader>
-            {prefs ? (
-              <section className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6 text-card-foreground">
-                <h2 className="text-xl font-semibold">المظهر</h2>
-                <AppearanceSettings
-                  value={prefs}
-                  onValueChange={(next) => {
-                    setPrefs(next)
-                    applyAppearance(next)
-                  }}
-                />
-              </section>
-            ) : null}
             {/* ارتفاعٌ يكفي ليتمرّر المحتوى داخل مساحة العمل */}
             {[0, 1].map((i) => (
               <div key={i} className="h-96 rounded-lg border border-border bg-surface-inset" aria-hidden="true" />
