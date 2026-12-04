@@ -375,6 +375,10 @@
   --page-narrow: 36rem;      /* 576  — شاشة مهمّة واحدة: نموذج، تسجيل دخول */
   --page-default: 75rem;     /* 1200 — الافتراضي: أغلب الشاشات */
   --page-wide: 87.5rem;      /* 1400 — الجداول العريضة ولوحات التحليلات */
+  /* [2.2] عمودٌ جانبي بجوار المحتوى داخل الصفحة — تفاصيل أو نموذج بجانب
+     قائمة. كتبته منصةٌ بيدها (‎1fr 20rem‎) فصار رمزاً قبل أن تكتبه أخرى
+     برقمٍ آخر. ‎grid-cols-page-aside‎ للشبكة، و‎w-page-aside‎ للعرض وحده. */
+  --page-aside: 20rem;       /* 320 */
 
   /* [2.0] التمييز — نعناعيٌّ من الشعار، لكنه رمزٌ دلاليّ لا ‎--mark-mint‎:
      ذاك يرسم العلامة وحدها. للتمييز وحده — مؤشّر ارتفاعٍ، علامةُ جديد —
@@ -725,6 +729,7 @@
   --container-page-narrow: var(--page-narrow);
   --container-page-default: var(--page-default);
   --container-page-wide: var(--page-wide);
+  --spacing-page-aside: var(--page-aside);
 
   /* [2.0] */
   --color-emphasis: var(--emphasis);
@@ -830,6 +835,12 @@
 
 /* [2.1] النصّ الثانوي داخل سطحٍ زجاجي يُكتب بـTailwind (الحوار). الهيكل
    يفعل الشيء نفسه في naf-app-shell.css بإعادة تعريف المتغيّر. */
+/* [2.2] المحتوى ثم عمودٌ جانبي بعرض ‎--page-aside‎. ‎minmax(0, 1fr)‎ لا ‎1fr‎:
+   جدولٌ عريض في العمود الأول لا يدفع العمود الجانبي خارج الشاشة. */
+@utility grid-cols-page-aside {
+  grid-template-columns: minmax(0, 1fr) var(--page-aside);
+}
+
 @utility glass-text {
   --muted-foreground: var(--glass-muted-foreground);
 }
