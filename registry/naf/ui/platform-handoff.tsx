@@ -84,8 +84,9 @@ export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffP
             {logoUrl ? (
               <img src={logoUrl} alt="" className="size-12 object-contain" />
             ) : (
-              /* الخانة العميقة نفسها التي في رأس البطاقة: النصّ الأبيض على
-                 التدرّج مباشرةً دون 4.5 في الوضع الداكن. */
+              /* السطح العميق نفسه الذي في رأس البطاقة: النصّ الأبيض على
+                 التدرّج مباشرةً دون 4.5 في الوضع الداكن. وزاويته أصغر من خانة
+                 البطاقة لأنها هنا داخل مربّعٍ مدوَّر لا على البطاقة نفسها. */
               <span className="flex size-14 items-center justify-center rounded-sm bg-surface-deep text-surface-deep-foreground">
                 <PlatformIcon icon={icon} name={nameAr} size={28} className="text-lg" />
               </span>

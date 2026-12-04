@@ -72,6 +72,10 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   fixed?: boolean
 }
 
+// على الخادم لا رسم يُسبق، وuseLayoutEffect فيه يُنذر بلا فائدة.
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
+
 export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
   ({ fixed = false, className, children, ...props }, ref) => {
     const [open, setOpen] = React.useState(false)
@@ -79,7 +83,10 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
 
     // يُقرأ بعد التركيب لا قبله: الخادم لا يعرف التخزين المحلي، والقراءة
     // في الحالة الأولى تُخالف بين ما رسمه الخادم وما يرسمه المتصفّح.
-    React.useEffect(() => {
+    // وقبل الرسم لا بعده (layout effect): شاشةٌ يركّبها المتصفّح لا تُرسم
+    // اللوحة فيها مفتوحةً ثم تنطوي. وما رسمه الخادم يبقى ظاهراً لحظةً حتى
+    // يكتمل الربط — حدٌّ لا يزيله إلا حفظ الاختيار في ملف تعريف.
+    useIsomorphicLayoutEffect(() => {
       try {
         setCollapsedState(window.localStorage.getItem(COLLAPSED_KEY) === "1")
       } catch {
@@ -110,6 +117,22 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
     // التركيز يتبع الورقة: يدخلها عند فتحها، ويعود إلى زرّ القائمة عند
     // إغلاقها. بدونه يفتح قارئ لوحة المفاتيح الورقة ويبقى تركيزه في الصفحة
     // خلف الحجاب، ويُغلقها فيضيع تركيزه إلى أوّل الصفحة.
+    // والورقة مفتوحةً لا يُبلَغ ما خلفها: الشريط والمساحة خامدان (inert)
+    // فلا يخرج إليهما Tab ولا يقرؤهما قارئ الشاشة، والحجاب وحده يبقى
+    // ليُغلقها النقرُ عليه. ويُرفع الخمود قبل أن يعود التركيز إلى الزرّ.
+    React.useEffect(() => {
+      if (!open) return
+      const sheet = document.getElementById("naf-sidebar")
+      const shell = sheet?.parentElement
+      if (!shell?.classList.contains("naf-shell")) return
+      const others = Array.from(shell.children).filter(
+        (el): el is HTMLElement =>
+          el instanceof HTMLElement && el !== sheet && !el.classList.contains("naf-backdrop")
+      )
+      others.forEach((el) => (el.inert = true))
+      return () => others.forEach((el) => (el.inert = false))
+    }, [open])
+
     const wasOpen = React.useRef(false)
     React.useEffect(() => {
       if (open) {
@@ -279,6 +302,9 @@ export const Sidebar = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLEl
         ref={ref}
         id="naf-sidebar"
         aria-label={TERMS.panel}
+        // ورقةً على الجوال حوارٌ يحبس ما خلفه؛ لوحةً على الحاسب منطقةٌ عادية.
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? true : undefined}
         className={cn("naf-sidebar", open && "is-open", className)}
         // اختيار قسمٍ من الورقة يغلقها — على الحاسب `open` لا تكون صادقة أصلاً.
         onClick={(e) => {

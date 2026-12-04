@@ -32,9 +32,10 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   direction?: "up" | "down" | "flat"
   /**
    * اتجاه المستهدف المسجّل للمؤشّر — naf-terms.md §١٣. يحدّد هل الحركة
-   * تحسّنٌ أم تراجع. الافتراضي «الأعلى أفضل».
+   * تحسّنٌ أم تراجع. الافتراضي «الأعلى أفضل». و«ضمن نطاق» لا تحكم عليه
+   * الحركة وحدها — ارتفاعٌ قد يُدخله النطاق أو يُخرجه — فشارته محايدة.
    */
-  target?: "higher_better" | "lower_better"
+  target?: "higher_better" | "lower_better" | "range"
   /** سطرٌ تحت الرقم: الفترة أو المرجع. */
   hint?: React.ReactNode
   /** البطاقة الأولى بين أخواتها: سطح البطاقة وظلّه بدل السطح الغائر. */
@@ -42,6 +43,9 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** شارة التحسّن بلون التمييز. واحدة في الشاشة، وللتحسّن وحده. */
   emphasis?: boolean
 }
+
+// naf-terms.md §١٣ «الاتجاه عن الفترة السابقة».
+const DIRECTION_TERMS = { up: "ارتفاع", down: "انخفاض", flat: "ثبات" } as const
 
 export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
   (
@@ -63,7 +67,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
     const worse =
       (direction === "down" && target === "higher_better") ||
       (direction === "up" && target === "lower_better")
-    const better = direction !== "flat" && !worse
+    const better = direction !== "flat" && target !== "range" && !worse
     return (
       <div
         ref={ref}
@@ -89,6 +93,9 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
               )}
             >
               <Icon aria-hidden="true" className="size-4" />
+              {/* الأيقونة زخرفيّة لقارئ الشاشة والمقدار بلا إشارة — فالاتجاه
+                  يُقرأ نصّاً من naf-terms.md §١٣، وإلا سمع «3%» بلا صعود ولا هبوط. */}
+              <span className="sr-only">{DIRECTION_TERMS[direction]}</span>
               <bdi className="tabular-nums">{change}</bdi>
             </span>
           ) : null}

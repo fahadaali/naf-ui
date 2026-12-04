@@ -59,7 +59,8 @@ export function isPlatformIconKey(value: unknown): value is PlatformIconKey {
  * يُعدّ بالحروف لا بوحدات UTF-16، ويُتخطّى ما ليس حرفاً (مسافة أو شرطة).
  */
 export function platformInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean)
+  // الكلمة الأولى التي فيها حرف: «12 منصة» تُعطي «من» لا «؟».
+  const words = name.trim().split(/\s+/).filter((w) => /\p{L}/u.test(w))
   if (words.length === 0) return "؟"
   const first = words[0].startsWith("ال") && Array.from(words[0]).length > 3
     ? words[0].slice(2)
@@ -88,7 +89,13 @@ export const PlatformIcon = React.forwardRef<HTMLSpanElement, PlatformIconProps>
       <span
         ref={ref}
         aria-hidden="true"
-        className={cn("naf-platform-icon", !Icon && "naf-platform-icon--initials", className)}
+        // الأصناف هنا لا في CSS الهيكل وحده: البطاقة وطبقة الانتقال لا تستوردانه.
+        // و`text-sm` مقاسٌ افتراضي يغلبه `className` (`text-lg` على البطاقة).
+        className={cn(
+          "naf-platform-icon grid place-items-center leading-none",
+          !Icon && "naf-platform-icon--initials text-sm font-bold",
+          className
+        )}
         {...props}
       >
         {Icon ? <Icon size={size} /> : platformInitials(name)}

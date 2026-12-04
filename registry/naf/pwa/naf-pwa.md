@@ -90,6 +90,17 @@ oklch — يطبعها `build-app-icons.mjs` عند كل تشغيل، فانسخ
 على الفاتح ثم يتبع الثيمُ مظهرَ القارئ بعد أول رسم. ومحاولةُ إقلاعٍ داكن هنا
 تعني قيمةً ثالثة في النظام لا تتبع الجذر.
 
+**ووسما `theme-color` في الصفحة لونان لا لون** — يقبلان `media` بخلاف المانيفست،
+وكلاهما `--background` في وضعه منذ 2.0:
+
+```html
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4e6e9" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1114" />
+```
+
+وتغيير الثيم يغيّر الاثنين معاً (`CLAUDE.md` §١)، والداكن يُحسب من oklch كما
+يُحسب الفاتح، لا يُلتقط بالعين.
+
 **و`display: "standalone"` لا `"fullscreen"`.** الأخير يخفي شريط الحالة —
 الساعة والبطارية والشبكة — وهو ما يريده لاعبٌ لا نظامُ عمل.
 

@@ -89,6 +89,9 @@
   border: 1px solid var(--rail-border);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-rail);
+  /* الحلقة نفسها بلون يُرى على السطح العميق: ‎--ring‎ الفاتح داكنٌ يقارب
+     لون الشريط فيختفي عليه. لونٌ مسجّل لا قيمة جديدة. */
+  --ring: var(--rail-foreground);
 }
 
 .naf-rail-start,
@@ -171,15 +174,20 @@
   box-shadow: var(--shadow-active);
 }
 
-.naf-platform-icon {
-  display: grid;
-  place-items: center;
-  line-height: 1;
-}
+/* في طبقة components: منصةٌ بلا React تكتب الصنفين فتجد شكلهما، وأصناف
+   Tailwind على المكوّن (`text-lg` على البطاقة) تغلبهما. قاعدةٌ خارج الطبقات
+   كانت تغلب كل أداة فتصغر حروف البطاقة إلى مقاس الشريط. */
+@layer components {
+  .naf-platform-icon {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+  }
 
-.naf-platform-icon--initials {
-  font-size: var(--text-sm);
-  font-weight: 700;
+  .naf-platform-icon--initials {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
 }
 
 /* التلميح: اسم الخانة عند المرور والتركيز.
@@ -460,7 +468,7 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   border: none;
   /* صفر صراحةً: منصةٌ تنسّق `button` المجرّد تحقن حشواً هنا فينتفخ الزرّ
      عن مقاسه. وقع في مولّد التقارير — حشو 0.85rem على كل زرّ. */
@@ -499,7 +507,7 @@
   align-items: center;
   gap: var(--space-2);
   padding-inline: var(--space-3);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: var(--text-sm);
@@ -527,7 +535,7 @@
 /* ── لوحة تنسدل من الترويسة ──
    الإشعارات وما يشبهها. تُثبَّت إلى الترويسة نفسها لا إلى زرّها: الزرّ
    ليس على حافة الترويسة (قائمة الحساب بعده)، فلوحةٌ تنمو من حافته بعرضٍ
-   ثابت تخرج عن الشاشة على 375. والترويسة sticky فهي حاضنة الموضع.
+   ثابت تخرج عن الشاشة على 375. والترويسة مُموضَعة (relative على الحاسب وsticky على الجوال) فهي حاضنة الموضع.
 
    لذلك يبقى حاضن الزرّ بلا position — ويُعطى الزرّ نفسه relative إن حمل
    شارة عدّ. والارتفاع من الشاشة الظاهرة لا رقماً: ما يزيد يُمرَّر داخلها. */
@@ -543,7 +551,7 @@
   background: var(--popover);
   color: var(--popover-foreground);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
   z-index: 30;
 }
@@ -560,7 +568,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
   border: none;
   background: none;
   color: var(--foreground);
@@ -637,7 +645,7 @@
   background: var(--popover);
   color: var(--popover-foreground);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
   padding: var(--space-2);
   z-index: 30;
@@ -668,7 +676,7 @@
   gap: var(--space-3);
   width: 100%;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-row);
   border: none;
   background: none;
   color: var(--foreground);
@@ -788,6 +796,7 @@
   }
 
   .naf-shell--fixed {
+    box-sizing: border-box;
     height: 100dvh;
     overflow: hidden;
   }
@@ -831,7 +840,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-1);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-row);
   }
 
   /* التلميح يصير تسميةً ظاهرة تحت الأيقونة. */
@@ -870,8 +879,8 @@
        القارئ يعرف أين هو. */
     max-height: calc(100dvh - var(--shell-header) - env(safe-area-inset-top));
     border-radius: 0;
-    border-start-start-radius: var(--radius-frame);
-    border-start-end-radius: var(--radius-frame);
+    border-start-start-radius: var(--radius-panel);
+    border-start-end-radius: var(--radius-panel);
     border-bottom: none;
     padding-block-start: var(--space-3);
     padding-block-end: env(safe-area-inset-bottom);
@@ -938,6 +947,12 @@
     background: var(--background);
   }
 
+  /* اللوحة المنسدلة تقف فوق الشريط السفلي لا تحته: الترويسة سياق تراكبٍ
+     أدنى منه، فما نزل تحته لا يُرى ولا يُمرَّر إليه. */
+  .naf-header-panel {
+    max-height: calc(100dvh - var(--shell-header) - env(safe-area-inset-top) - var(--shell-bar) - env(safe-area-inset-bottom) - var(--space-3) - var(--space-4));
+  }
+
   .naf-only-mobile { display: revert; }
   .naf-only-desktop { display: none; }
 
@@ -959,9 +974,8 @@
     height: 100%;
   }
 
-  .naf-shell--fixed .naf-content--flush {
-    padding-block-end: calc(var(--shell-bar) + var(--space-6) + env(safe-area-inset-bottom));
-  }
+  /* لا حشو سفلي هنا: حشو `.naf-shell` يحجز مكان الشريط السفلي، و`.naf-main`
+     بارتفاع ما بقي بعده — فحجزه مرّة ثانية يقتطع من المحادثة مثله فوق محرّرها. */
 
   /* دون نقطة الانكسار: الأيقونة وحدها، والاسم باقٍ تسميةً وتلميحاً */
   .naf-platforms-link {

@@ -73,7 +73,8 @@ export function formatNumber(value: number): string {
  * §٥ «النسب المئوية». تُعزل في الواجهة كاملةً بـ<bdi> مع علامتها.
  */
 export function formatPercent(value: number): string {
-  return `${PERCENT_FORMAT.format(value)}%`
+  // ما يُقرَّب إلى الصفر يُكتب صفراً لا «-0»: -0.04 -> "0%".
+  return `${PERCENT_FORMAT.format(value).replace(/^-(?=0$)/, "")}%`
 }
 
 /** ميلادي: "2026/07/26" */

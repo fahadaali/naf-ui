@@ -145,7 +145,7 @@ export default function ShellPreview() {
                     <div className="grid gap-4 sm:grid-cols-3">
                       <StatCard featured label="إجمالي العمليات" value={formatNumber(340)} change={formatPercent(20.4)} emphasis />
                       <StatCard label="قيد التحليل" value={formatNumber(18)} />
-                      <StatCard label="العمليات التي فشلت" value={formatNumber(7)} change={formatPercent(3)} direction="down" />
+                      <StatCard label="العمليات التي فشلت" value={formatNumber(7)} change={formatPercent(3)} direction="down" target="lower_better" />
                     </div>
                   </TabsContent>
                 ))}

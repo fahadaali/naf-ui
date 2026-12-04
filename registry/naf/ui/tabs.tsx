@@ -37,11 +37,16 @@ function useTabs(): TabsContextValue {
   return ctx
 }
 
-export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue"> {
-  value?: string
-  defaultValue?: string
+interface TabsBaseProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue"> {
   onValueChange?: (value: string) => void
 }
+
+/**
+ * `value` أو `defaultValue` — أحدهما إلزامي. تبويباتٌ بلا قيمة لا تبويبَ
+ * حالياً فيها: كل زرّ خارج ترتيب Tab فلا تُبلغ بلوحة المفاتيح، وكل لوحة مخفيّة.
+ */
+export type TabsProps = TabsBaseProps &
+  ({ value: string; defaultValue?: never } | { value?: undefined; defaultValue: string })
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ value, defaultValue = "", onValueChange, className, ...props }, ref) => {

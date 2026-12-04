@@ -59,7 +59,7 @@ export default function HubPreview() {
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10">
-      <PlatformSearch value={query} onValueChange={setQuery} count={all.length} />
+      <PlatformSearch value={query} onValueChange={setQuery} count={all.length} results={shown.length} />
       {shown.length > 0 ? (
         <PlatformGrid>
           {shown.map((p) => (
