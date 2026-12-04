@@ -2,6 +2,17 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.15.0 — 2026-12-04
+
+### ميزات
+
+- pressed state on Button; segmented-control scrolls when narrow (`604ceb9`)
+- panel-records — one record row for every platform's panel list (`68b73b6`)
+
+### إصلاحات
+
+- section-panel no longer reads process.env (`71a66c3`)
+
 ## 2.14.0 — 2026-12-04
 
 ### ميزات
