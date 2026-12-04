@@ -5,7 +5,7 @@ import { Bell, LayoutDashboard, Settings, ShieldCheck, Target, TrendingUp } from
 
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
-import { formatNumber } from "@/registry/naf/lib/format"
+import { formatNumber, formatPercent } from "@/registry/naf/lib/format"
 import { Button } from "@/registry/naf/ui/button"
 import { PageHeader } from "@/registry/naf/ui/page-header"
 import { StatCard } from "@/registry/naf/ui/stat-card"
@@ -143,9 +143,9 @@ export default function ShellPreview() {
                 {["table", "board", "timeline", "workload"].map((v) => (
                   <TabsContent key={v} value={v}>
                     <div className="grid gap-4 sm:grid-cols-3">
-                      <StatCard featured label="إجمالي العمليات" value={formatNumber(340)} rise={formatNumber(12)} emphasis />
+                      <StatCard featured label="إجمالي العمليات" value={formatNumber(340)} change={formatPercent(20.4)} emphasis />
                       <StatCard label="قيد التحليل" value={formatNumber(18)} />
-                      <StatCard label="العمليات التي فشلت" value={formatNumber(7)} />
+                      <StatCard label="العمليات التي فشلت" value={formatNumber(7)} change={formatPercent(3)} direction="down" />
                     </div>
                   </TabsContent>
                 ))}
