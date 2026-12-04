@@ -108,7 +108,10 @@ export function PanelRecord({
               <DropdownMenuItem
                 key={key}
                 variant={destructive ? "destructive" : "default"}
-                onSelect={run}
+                // يجري الإجراء بعد أن تُغلق القائمة: نافذةٌ تُفتح في onSelect
+                // نفسه تُفتح والقائمة ما زالت تحبس المؤشّر، فتبقى
+                // pointer-events:none على body بعد إغلاق النافذة وتخمد الصفحة.
+                onSelect={() => window.setTimeout(run, 0)}
               >
                 {ActionIcon ? <ActionIcon aria-hidden="true" /> : null}
                 {label}
