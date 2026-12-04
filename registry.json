@@ -347,6 +347,9 @@
           "path": "registry/naf/ui/card.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot"
       ]
     },
     {

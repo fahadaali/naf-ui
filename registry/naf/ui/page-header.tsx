@@ -32,7 +32,9 @@ export const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
             <p className="max-w-prose text-base text-muted-foreground">{description}</p>
           ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+        {/* min-w-0 لا shrink-0: الأزرار الكثيرة تلتفّ داخل عرض الشاشة بدل أن
+            تفيض أفقياً عند 375. */}
+        {actions ? <div className="flex min-w-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
       {children}
     </header>
