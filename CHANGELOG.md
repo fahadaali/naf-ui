@@ -2,6 +2,12 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.2.1 — 2026-12-04
+
+### إصلاحات
+
+- appearance contract says how a copied boot script stays current (`b2cdb0a`)
+
 ## 2.2.0 — 2026-12-04
 
 ### ميزات
