@@ -204,7 +204,7 @@ AppShell.displayName = "AppShell"
 
 /* ── شريط المنصات ── */
 
-/** منصةٌ في الشريط — كما تعيدها لوحة الإدارة في المركز. */
+/** منصةٌ في الشريط — كما يعيدها المركز في `GET /api/rail` (العقد في docs/naf-rail.md). */
 export interface RailPlatform {
   id: string
   /** الاسم كما سجّله مسؤول النظام. */
