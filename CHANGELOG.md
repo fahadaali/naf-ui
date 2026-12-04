@@ -2,6 +2,15 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.2.0 — 2026-12-04
+
+### ميزات
+
+- the naf-id sign-in theme switch keeps its choice in the browser (`801bd3d`)
+- platform icon picker has no 'none' option (`bbe1e59`)
+- register CircleUser for the profile page (`b9464dd`)
+- appearance contract authenticates with a Basic header and names its errors (`7cebf0a`)
+
 ## 2.1.0 — 2026-12-04
 
 ### ميزات
