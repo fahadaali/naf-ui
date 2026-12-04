@@ -1,0 +1,82 @@
+"use client"
+
+import * as React from "react"
+
+import "@/registry/naf/ui/naf-platform-card.css"
+
+import { PlatformCard, type PlatformCardState } from "@/registry/naf/ui/platform-card"
+import {
+  PlatformGrid,
+  PlatformSearch,
+  PlatformSearchEmpty,
+  filterPlatforms,
+} from "@/registry/naf/ui/platform-grid"
+
+// معاينة شبكة المنصات في المركز. المنصات بيانات كما تعيدها لوحة الإدارة —
+// والست الأخيرة افتراضية لفحص «البحث في المنصات» بعد التاسعة.
+//   ?dark=1   ?dir=ltr   ?few=1 (ست منصات — الحقل لا يظهر)
+
+interface HubPlatform {
+  id: string
+  nameAr: string
+  description: string | null
+  icon: string | null
+  gradToken: string
+  state: PlatformCardState
+}
+
+const REAL: HubPlatform[] = [
+  { id: "manager", nameAr: "إدارة الشركة", description: null, icon: "briefcase-business", gradToken: "grad-1", state: "available" },
+  { id: "legal", nameAr: "مستشار ناف", description: null, icon: "library-big", gradToken: "grad-2", state: "available" },
+  { id: "marketing", nameAr: "التسويق", description: null, icon: "radio", gradToken: "grad-3", state: "available" },
+  { id: "forms", nameAr: "الاستبانات", description: null, icon: "clipboard-check", gradToken: "grad-4", state: "suspended" },
+  { id: "accountant", nameAr: "المحاسب", description: null, icon: null, gradToken: "grad-5", state: "no-access" },
+  { id: "reports", nameAr: "التقارير", description: null, icon: "file-chart-column", gradToken: "grad-1", state: "expired" },
+]
+
+const EXTRA: HubPlatform[] = Array.from({ length: 6 }, (_, i) => ({
+  id: `extra-${i + 7}`,
+  nameAr: `منصة تجريبية ${i + 7}`,
+  description: null,
+  icon: null,
+  gradToken: `grad-${(i % 5) + 1}`,
+  state: "available" as const,
+}))
+
+export default function HubPreview() {
+  const [few, setFew] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+
+  React.useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    document.documentElement.classList.toggle("dark", q.get("dark") === "1")
+    document.documentElement.setAttribute("dir", q.get("dir") === "ltr" ? "ltr" : "rtl")
+    setFew(q.get("few") === "1")
+  }, [])
+
+  const all = few ? REAL : [...REAL, ...EXTRA]
+  const shown = filterPlatforms(all, query)
+
+  return (
+    <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10">
+      <PlatformSearch value={query} onValueChange={setQuery} count={all.length} />
+      {shown.length > 0 ? (
+        <PlatformGrid>
+          {shown.map((p) => (
+            <PlatformCard
+              key={p.id}
+              nameAr={p.nameAr}
+              description={p.description}
+              icon={p.icon}
+              gradToken={p.gradToken}
+              state={p.state}
+              href="#"
+            />
+          ))}
+        </PlatformGrid>
+      ) : (
+        <PlatformSearchEmpty />
+      )}
+    </main>
+  )
+}
