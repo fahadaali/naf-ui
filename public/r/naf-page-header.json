@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "naf-page-header",
+  "title": "ترويسة الصفحة",
+  "description": "عنوان الصفحة وسطرها وأزرارها في أعلى مساحة العمل، وتحتها التبويبات.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/page-header.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// ترويسة الصفحة — أوّل ما في مساحة العمل: عنوان الصفحة، وسطرٌ يشرحها، وأزرارها.\n//\n// موضعها في السجلّ لأن كل منصة كانت تبني عنوانها بمقاسٍ ومسافةٍ تخصّها؛\n// والعنوان هو ما يجيب «ماذا أفعل هنا؟» في الطبقة الثالثة من الهيكل، فيجب\n// أن يقع في الموضع نفسه وبالمقاس نفسه في المنصات كلها.\n//\n// وتحتها (children) ما يقسّم الصفحة: التبويبات من naf-tabs. فالتنقّل بين\n// أجزاء الصفحة يبقى تحت عنوانها، لا في لوحة الأقسام ولا في صفحة جديدة.\n//\n// لا هوامش خارجية: المسافة حولها مسؤولية الأب.\n\nexport interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, \"title\"> {\n  /** اسم الصفحة — اسم القسم نفسه في لوحة الأقسام، من naf-terms.md. */\n  title: React.ReactNode\n  /** سطرٌ يشرح الصفحة. يُقصّ عند عرض محدود للقراءة (§٥). */\n  description?: React.ReactNode\n  /** أزرار الصفحة: الإجراء الرئيس أوّلاً ثم ما يليه. */\n  actions?: React.ReactNode\n}\n\nexport const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(\n  ({ title, description, actions, children, className, ...props }, ref) => (\n    <header ref={ref} className={cn(\"flex flex-col gap-4\", className)} {...props}>\n      <div className=\"flex flex-wrap items-end justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-col gap-1\">\n          <h1 className=\"text-3xl font-semibold text-foreground\">{title}</h1>\n          {description ? (\n            <p className=\"max-w-prose text-base text-muted-foreground\">{description}</p>\n          ) : null}\n        </div>\n        {actions ? <div className=\"flex shrink-0 flex-wrap items-center gap-2\">{actions}</div> : null}\n      </div>\n      {children}\n    </header>\n  )\n)\nPageHeader.displayName = \"PageHeader\"\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "العنوان اسم القسم نفسه في لوحة الأقسام. والتبويبات تُمرَّر أبناءً فتقع تحت العنوان: التنقّل بين أجزاء الصفحة يبقى في الصفحة. لا هوامش خارجية.",
+  "type": "registry:ui"
+}

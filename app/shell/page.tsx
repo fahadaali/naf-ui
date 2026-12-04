@@ -5,6 +5,11 @@ import { Bell, LayoutDashboard, Settings, ShieldCheck, Target, TrendingUp } from
 
 import "@/registry/naf/ui/naf-app-shell.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
+import { formatNumber } from "@/registry/naf/lib/format"
+import { Button } from "@/registry/naf/ui/button"
+import { PageHeader } from "@/registry/naf/ui/page-header"
+import { StatCard } from "@/registry/naf/ui/stat-card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/naf/ui/tabs"
 import {
   AccountMenu,
   AppContent,
@@ -95,7 +100,7 @@ export default function ShellPreview() {
           <a href="#" className={navLinkClassName()}>
             <Target size={20} aria-hidden="true" />
             الحملات
-            <NavCount>12</NavCount>
+            <NavCount>{formatNumber(12)}</NavCount>
           </a>
           <SidebarGroupLabel>القياس</SidebarGroupLabel>
           <a href="#" className={navLinkClassName()}>
@@ -126,20 +131,29 @@ export default function ShellPreview() {
           </HeaderEnd>
         </AppHeader>
         <AppContent>
-          <Page>
-            <h1 className="text-3xl font-semibold text-foreground">لوحة التحكم</h1>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3" aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-32 rounded-lg border border-border bg-card" />
-              ))}
-            </div>
+          <Page className="flex flex-col gap-6">
+            <PageHeader title="لوحة التحكم" actions={<Button>إضافة</Button>}>
+              <Tabs defaultValue="table">
+                <TabsList aria-label="لوحة التحكم">
+                  <TabsTrigger value="table">جدول</TabsTrigger>
+                  <TabsTrigger value="board">كانبان</TabsTrigger>
+                  <TabsTrigger value="timeline">جانت</TabsTrigger>
+                  <TabsTrigger value="workload">حجم العمل</TabsTrigger>
+                </TabsList>
+                {["table", "board", "timeline", "workload"].map((v) => (
+                  <TabsContent key={v} value={v}>
+                    <div className="grid gap-4 sm:grid-cols-3">
+                      <StatCard featured label="إجمالي العمليات" value={formatNumber(340)} rise={formatNumber(12)} emphasis />
+                      <StatCard label="قيد التحليل" value={formatNumber(18)} />
+                      <StatCard label="العمليات التي فشلت" value={formatNumber(7)} />
+                    </div>
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </PageHeader>
             {/* ارتفاعٌ يكفي ليتمرّر المحتوى داخل مساحة العمل */}
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="mt-6 h-96 rounded-lg border border-border bg-surface-inset"
-                aria-hidden="true"
-              />
+            {[0, 1].map((i) => (
+              <div key={i} className="h-96 rounded-lg border border-border bg-surface-inset" aria-hidden="true" />
             ))}
           </Page>
         </AppContent>
