@@ -2,6 +2,7 @@ import * as React from "react"
 import { LoaderCircle } from "lucide-react"
 
 import { cn } from "@/registry/naf/lib/utils"
+import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
 
 // طبقة الانتقال إلى المنصة — تغطّي شبكة المنصات من ضغط «دخول» إلى أن
 // تفتح المنصةُ صفحتَها.
@@ -30,11 +31,6 @@ const GRADIENT_CLASS: Record<string, string> = {
   "grad-5": "naf-grad-5",
 }
 
-/** أول حرفين من الاسم، بديلاً عن الشعار الغائب — كما في البطاقة. */
-function initials(name: string): string {
-  return Array.from(name.trim()).slice(0, 2).join("")
-}
-
 export interface PlatformHandoffProps extends React.HTMLAttributes<HTMLDivElement> {
   /** اسم المنصة المقصودة كما يُعرض. يأتي من `name_ar` فيُعزل اتجاهياً. */
   nameAr: string
@@ -44,11 +40,13 @@ export interface PlatformHandoffProps extends React.HTMLAttributes<HTMLDivElemen
    */
   phrase?: string | null
   logoUrl?: string | null
+  /** مفتاح أيقونة المنصة — كما في البطاقة والشريط. */
+  icon?: string | null
   gradToken?: string | null
 }
 
 export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffProps>(
-  ({ nameAr, phrase, logoUrl, gradToken, className, ...props }, ref) => {
+  ({ nameAr, phrase, logoUrl, icon, gradToken, className, ...props }, ref) => {
     const gradientClass = GRADIENT_CLASS[gradToken ?? ""] ?? GRADIENT_CLASS["grad-1"]
 
     return (
@@ -72,13 +70,13 @@ export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffP
             الظلال العادي — القاعدة في CLAUDE.md §٦. والنصّ عليها
             ‎text-foreground‎ فوق ‎bg-card‎: زوجٌ مضمون في الوضعين، بخلاف
             نصٍّ أبيض يوضع على الحجاب نفسه وتحته صفحةٌ فاتحة. */}
-        <div className="naf-handoff-rise flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl bg-card p-8 text-center shadow-elevated">
+        <div className="naf-handoff-rise flex w-full max-w-sm flex-col items-center gap-5 rounded-lg bg-card p-8 text-center shadow-elevated">
           {/* رقعة المنصة المقصودة بتدرّجها وشعارها — الصورةُ نفسها التي
               ضغطها القارئ قبل لحظة، فيرى أنه ذاهبٌ إلى ما قصد. */}
           <span
             aria-hidden="true"
             className={cn(
-              "naf-handoff-breath flex size-20 shrink-0 items-center justify-center rounded-xl",
+              "naf-handoff-breath flex size-20 shrink-0 items-center justify-center rounded-md",
               gradientClass,
               "text-surface-deep-foreground"
             )}
@@ -86,7 +84,12 @@ export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffP
             {logoUrl ? (
               <img src={logoUrl} alt="" className="size-12 object-contain" />
             ) : (
-              <span className="text-2xl font-semibold">{initials(nameAr)}</span>
+              /* السطح العميق نفسه الذي في رأس البطاقة: النصّ الأبيض على
+                 التدرّج مباشرةً دون 4.5 في الوضع الداكن. وزاويته أصغر من خانة
+                 البطاقة لأنها هنا داخل مربّعٍ مدوَّر لا على البطاقة نفسها. */
+              <span className="flex size-14 items-center justify-center rounded-sm bg-surface-deep text-surface-deep-foreground">
+                <PlatformIcon icon={icon} name={nameAr} size={28} className="text-lg" />
+              </span>
             )}
           </span>
 

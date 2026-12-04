@@ -4,6 +4,7 @@ import { CalendarX, CircleSlash } from "lucide-react"
 import { cn } from "@/registry/naf/lib/utils"
 import { Badge } from "@/registry/naf/ui/badge"
 import { Button } from "@/registry/naf/ui/button"
+import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
 
 // بطاقة منصة في شبكة مركز الهوية.
 //
@@ -37,17 +38,17 @@ const TERMS = {
   expired: "انتهت صلاحية وصولك",
 }
 
-/** أول حرفين من الاسم، بديلاً عن الشعار الغائب في الحاوية نفسها. */
-function initials(name: string): string {
-  return Array.from(name.trim()).slice(0, 2).join("")
-}
-
 export interface PlatformCardProps extends React.HTMLAttributes<HTMLDivElement> {
   nameAr: string
   description?: string | null
   logoUrl?: string | null
   /** ترويسة تملأ رأس البطاقة فتحلّ محلّ التدرّج والشعار والحروف معاً. */
   bannerUrl?: string | null
+  /**
+   * مفتاح أيقونة المنصة من المجموعة المغلقة (naf-icons.md) — الأيقونة
+   * نفسها التي في شريط المنصات. تظهر حين لا شعار؛ وبدونها حروف الاسم.
+   */
+  icon?: string | null
   gradToken: string
   state: PlatformCardState
   /** سبب التعليق أو سبب الحرمان، كما كتبه مسؤول النظام. يُعرض كما هو. */
@@ -75,6 +76,7 @@ export const PlatformCard = React.forwardRef<HTMLDivElement, PlatformCardProps>(
       description,
       logoUrl,
       bannerUrl,
+      icon,
       gradToken,
       state,
       note,
@@ -119,12 +121,16 @@ export const PlatformCard = React.forwardRef<HTMLDivElement, PlatformCardProps>(
                يجعل قارئ الشاشة ينطق الاسم مرتين. */
             <img src={bannerUrl} alt="" className="size-full object-cover" />
           ) : (
-            <div className="flex size-full items-center justify-center text-surface-deep-foreground">
+            <div className="flex size-full items-center justify-center">
               {logoUrl ? (
                 <img src={logoUrl} alt="" className="size-16 object-contain" />
               ) : (
-                <span aria-hidden="true" className="text-3xl font-semibold">
-                  {initials(nameAr)}
+                /* الأيقونة أو الحروف على خانةٍ من السطح العميق لا على التدرّج
+                   مباشرةً: النصّ الأبيض على التدرّجات قيس في الوضع الداكن بين
+                   2.77 و3.56 — دون 4.5. والخانة تحمل تباينها معها أيّاً كان
+                   التدرّج تحتها، وتطابق خانة المنصة في الشريط. */
+                <span className="flex size-14 items-center justify-center rounded-md bg-surface-deep text-surface-deep-foreground">
+                  <PlatformIcon icon={icon} name={nameAr} size={28} className="text-lg" />
                 </span>
               )}
             </div>
