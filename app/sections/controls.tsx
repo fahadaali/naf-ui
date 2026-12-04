@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { Download, Trash2, Upload } from "lucide-react"
+import { Download, Paperclip, Trash2, Upload } from "lucide-react"
 
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
+import { Composer } from "@/registry/naf/ui/composer"
 import { DatePicker, DateRangePicker, DateTimePicker } from "@/registry/naf/ui/date-picker"
 import {
   DropdownMenu,
@@ -177,6 +178,36 @@ export function SegmentedBlock() {
         options={[...VIEWS]}
         value={view}
         onValueChange={setView}
+      />
+    </div>
+  )
+}
+
+export function ComposerBlock() {
+  const [text, setText] = React.useState("")
+  const [sent, setSent] = React.useState<string[]>([])
+  return (
+    <div className="flex max-w-xl flex-col gap-3">
+      {sent.length > 0 ? (
+        <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+          {sent.map((m, i) => (
+            <li key={i}>{m}</li>
+          ))}
+        </ul>
+      ) : null}
+      <Composer
+        value={text}
+        onValueChange={setText}
+        onSubmit={(v) => {
+          setSent((prev) => [...prev, v])
+          setText("")
+        }}
+        placeholder="اكتب رسالتك… (Enter للإرسال، Shift+Enter لسطر جديد)"
+        tools={
+          <Button variant="ghost" size="icon-sm" aria-label="إرفاق ملف" title="إرفاق ملف">
+            <Paperclip aria-hidden="true" />
+          </Button>
+        }
       />
     </div>
   )
