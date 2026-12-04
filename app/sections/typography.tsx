@@ -64,9 +64,9 @@ export function TypographySection() {
 
         <div className="flex flex-col gap-3">
           <h3 className="text-base font-semibold">النص الطويل</h3>
-          <p className="max-w-prose text-base">{BODY_COPY}</p>
+          <p className="max-w-prose text-base leading-prose">{BODY_COPY}</p>
           <p className="text-sm text-muted-foreground">
-            عرض السطر مقيّد حتى لا يتجاوز المدى المريح للقراءة.
+            عرض السطر مقيّد حتى لا يتجاوز المدى المريح للقراءة، وارتفاعه <bdi>leading-prose</bdi> أطول من المتن العام درجةً.
           </p>
         </div>
       </div>
