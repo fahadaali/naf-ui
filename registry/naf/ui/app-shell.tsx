@@ -572,7 +572,7 @@ export interface AccountMenuProps {
   /** يصله الوضع الجديد لتحفظه المنصة في الحساب. */
   onThemeChange?: (theme: ThemeChoice) => void
   /**
-   * @deprecated منذ 2.1 المُبدِّل مبنيٌّ في القائمة — مرّر `theme` و
+   * @deprecated منذ 2.0 المُبدِّل مبنيٌّ في القائمة — مرّر `theme` و
    * `onThemeChange`. يبقى لمنصةٍ لم تنتقل بعد، ويحلّ محلّ المبنيّ إن مُرِّر.
    */
   appearance?: React.ReactNode
