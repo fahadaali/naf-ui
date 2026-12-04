@@ -465,6 +465,26 @@
       "docs": "المقاسات الثلاثة تحكم النص والحدّ الأدنى للارتفاع، لا ارتفاعاً ثابتاً."
     },
     {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "صندوق الكتابة",
+      "description": "حقلٌ ينمو مع النصّ داخل إطارٍ يحمل أدواته وزرّ الإرسال. Enter يرسل وShift+Enter سطرٌ جديد.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "utils",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/composer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "لما يُكتب ويُرسل: رسالة محادثة، تعليق، ردّ. وما يُملأ ويُحفظ ضمن نموذج فهو Textarea. الحلقة على الإطار بـfocus-within لا على الحقل، والحقل بلا حدّ. لا يرسل Enter أثناء التركيب. tools تأخذ أزرار icon-sm من السجل بأيقوناتها المسجّلة، وattachments ما فوق الحقل. أيقونة الإرسال Send تُقلب في RTL من naf-app-shell.css. وbusy يعطّل الإرسال ويُبقي الكتابة."
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "الحقل",
