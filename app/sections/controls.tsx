@@ -6,6 +6,7 @@ import { Download, Paperclip, Trash2, Upload } from "lucide-react"
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
 import { Composer } from "@/registry/naf/ui/composer"
+import { formatNumber } from "@/registry/naf/lib/format"
 import { DatePicker, DateRangePicker, DateTimePicker } from "@/registry/naf/ui/date-picker"
 import {
   DropdownMenu,
@@ -169,15 +170,27 @@ const VIEWS = [
 
 export function SegmentedBlock() {
   const [view, setView] = React.useState<(typeof VIEWS)[number]["value"]>("table")
+  const [status, setStatus] = React.useState<"all" | "active" | "unsubscribed">("all")
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <SegmentedControl aria-label="أسماء العروض" options={[...VIEWS]} value={view} onValueChange={setView} />
+      <SegmentedControl aria-label="طريقة العرض" options={[...VIEWS]} value={view} onValueChange={setView} />
       <SegmentedControl
-        aria-label="أسماء العروض"
+        aria-label="طريقة العرض"
         size="sm"
         options={[...VIEWS]}
         value={view}
         onValueChange={setView}
+      />
+      <SegmentedControl
+        aria-label="حالة الاشتراك"
+        size="sm"
+        options={[
+          { value: "all", label: "كل الحالات", count: formatNumber(1240) },
+          { value: "active", label: "نشط", count: formatNumber(1187) },
+          { value: "unsubscribed", label: "ألغى الاشتراك", count: formatNumber(53) },
+        ]}
+        value={status}
+        onValueChange={setStatus}
       />
     </div>
   )
