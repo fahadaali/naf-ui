@@ -2,6 +2,12 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.4.2 — 2026-12-04
+
+### إصلاحات
+
+- release pushes the changelog commit and the tag atomically, with retries (`893ef3c`)
+
 ## 2.4.1 — 2026-12-04
 
 ### إصلاحات
