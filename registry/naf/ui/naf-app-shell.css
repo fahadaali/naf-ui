@@ -866,7 +866,9 @@
     bottom: 0;
     z-index: 40;
     width: auto;
-    max-height: 86dvh;
+    /* تقف الورقة تحت الترويسة: يبقى عنوان الصفحة ظاهراً فوقها ويبقى
+       القارئ يعرف أين هو. */
+    max-height: calc(100dvh - var(--shell-header) - env(safe-area-inset-top));
     border-radius: 0;
     border-start-start-radius: var(--radius-frame);
     border-start-end-radius: var(--radius-frame);
@@ -875,7 +877,8 @@
     padding-block-end: env(safe-area-inset-bottom);
     transform: translateY(100%);
     visibility: hidden;
-    transition: transform 0.25s ease-out, visibility 0s linear 0.25s;
+    transition: transform var(--motion-enter) var(--motion-ease),
+      visibility 0s linear var(--motion-enter);
   }
 
   /* مقبض الورقة — إشارة إلى أنها تُسحب وتُغلق */
@@ -892,7 +895,7 @@
   .naf-sidebar.is-open {
     transform: translateY(0);
     visibility: visible;
-    transition: transform 0.25s ease-out, visibility 0s;
+    transition: transform var(--motion-enter) var(--motion-ease), visibility 0s;
   }
 
   .naf-menu-btn {
@@ -1014,7 +1017,10 @@
 
 /* الحركة تتبع تفضيل القارئ */
 @media (prefers-reduced-motion: reduce) {
+  /* `.is-open` صراحةً: قاعدتها في كتلة الجوال أخصّ من `.naf-sidebar`
+     وحدها، فبدونها تتحرّك الورقة عند الفتح لمن طلب السكون. */
   .naf-sidebar,
+  .naf-sidebar.is-open,
   .naf-rail-item,
   .naf-rail-tip,
   .naf-account-chevron,

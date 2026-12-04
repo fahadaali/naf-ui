@@ -26,6 +26,11 @@ interface TabsContextValue {
 
 const TabsContext = React.createContext<TabsContextValue | null>(null)
 
+/** معرّفٌ من قيمة التبويب: المسافة تجعل `aria-controls` قائمةَ معرّفين. */
+function idPart(value: string): string {
+  return encodeURIComponent(value.trim()).replace(/%/g, "_")
+}
+
 function useTabs(): TabsContextValue {
   const ctx = React.useContext(TabsContext)
   if (!ctx) throw new Error("مكوّنات التبويبات تُستعمل داخل Tabs وحدها")
@@ -120,8 +125,8 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         ref={ref}
         type="button"
         role="tab"
-        id={`${ctx.baseId}-tab-${value}`}
-        aria-controls={`${ctx.baseId}-panel-${value}`}
+        id={`${ctx.baseId}-tab-${idPart(value)}`}
+        aria-controls={`${ctx.baseId}-panel-${idPart(value)}`}
         aria-selected={active}
         tabIndex={active ? 0 : -1}
         className={cn(TRIGGER_CLASS, active && TRIGGER_ACTIVE_CLASS, className)}
@@ -151,8 +156,8 @@ export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
       <div
         ref={ref}
         role="tabpanel"
-        id={`${ctx.baseId}-panel-${value}`}
-        aria-labelledby={`${ctx.baseId}-tab-${value}`}
+        id={`${ctx.baseId}-panel-${idPart(value)}`}
+        aria-labelledby={`${ctx.baseId}-tab-${idPart(value)}`}
         hidden={!active}
         tabIndex={0}
         className={cn(

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { TrendingDown, TrendingUp } from "lucide-react"
+import { Equal, TrendingDown, TrendingUp } from "lucide-react"
 
 import { cn } from "@/registry/naf/lib/utils"
 
@@ -14,10 +14,12 @@ import { cn } from "@/registry/naf/lib/utils"
 // لا شيء مميّز. وشارة التغيّر تحمل أيقونتها ونصّها دائماً، فلا يُقرأ المعنى
 // باللون وحده.
 //
-// والاتجاه زوجٌ مسجّل في naf-icons.md: الارتفاع `TrendingUp` محايداً أو
-// بلون التمييز، والانخفاض `TrendingDown` بلون الخطأ (‎--destructive-strong‎
-// على ‎--destructive-soft‎). والمقدار يُمرَّر بلا إشارة سالبة: الأيقونة
-// تقول الاتجاه، ورقمٌ سالب بجانب سهمٍ هابط يقوله مرّتين.
+// والاتجاه من naf-icons.md «الاتجاه عن الفترة السابقة»: `TrendingUp` و
+// `TrendingDown` و`Equal`. واللون لا يتبع السهم بل حكمَ المستهدف عليه
+// (naf-terms.md §١٣ «اتجاه المستهدف»): انخفاض تكلفة الاكتساب مكسب. فالتراجع
+// — حركةٌ تُبعد المؤشّر عن مستهدفه — بلون الخطأ، والتحسّن محايد أو بلون
+// التمييز، والثبات محايد. والمقدار يُمرَّر بلا إشارة سالبة: الأيقونة تقول
+// الاتجاه، ورقمٌ سالب بجانب سهمٍ هابط يقوله مرّتين.
 
 export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** عنوان البطاقة من naf-terms.md. */
@@ -27,12 +29,17 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** مقدار التغيّر مُنسَّقاً بلا إشارة — `formatPercent` أو `formatNumber`. */
   change?: React.ReactNode
   /** اتجاه التغيّر. الافتراضي الارتفاع. */
-  direction?: "up" | "down"
+  direction?: "up" | "down" | "flat"
+  /**
+   * اتجاه المستهدف المسجّل للمؤشّر — naf-terms.md §١٣. يحدّد هل الحركة
+   * تحسّنٌ أم تراجع. الافتراضي «الأعلى أفضل».
+   */
+  target?: "higher_better" | "lower_better"
   /** سطرٌ تحت الرقم: الفترة أو المرجع. */
   hint?: React.ReactNode
   /** البطاقة الأولى بين أخواتها: سطح البطاقة وظلّه بدل السطح الغائر. */
   featured?: boolean
-  /** شارة الارتفاع بلون التمييز. واحدة في الشاشة، وللارتفاع وحده. */
+  /** شارة التحسّن بلون التمييز. واحدة في الشاشة، وللتحسّن وحده. */
   emphasis?: boolean
 }
 
@@ -43,6 +50,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
       value,
       change,
       direction = "up",
+      target = "higher_better",
       hint,
       featured = false,
       emphasis = false,
@@ -51,8 +59,11 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
     },
     ref
   ) => {
-    const down = direction === "down"
-    const Icon = down ? TrendingDown : TrendingUp
+    const Icon = direction === "down" ? TrendingDown : direction === "flat" ? Equal : TrendingUp
+    const worse =
+      (direction === "down" && target === "higher_better") ||
+      (direction === "up" && target === "lower_better")
+    const better = direction !== "flat" && !worse
     return (
       <div
         ref={ref}
@@ -70,9 +81,9 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
             <span
               className={cn(
                 "mb-1 inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-semibold",
-                down
+                worse
                   ? "bg-destructive-soft text-destructive-strong"
-                  : emphasis
+                  : better && emphasis
                     ? "bg-emphasis-soft text-emphasis-strong"
                     : "bg-muted text-muted-foreground"
               )}

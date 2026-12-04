@@ -580,7 +580,7 @@
       "name": "naf-stat-card",
       "type": "registry:ui",
       "title": "بطاقة المؤشّر",
-      "description": "رقمٌ واحد بعنوانه المسجّل، وشارة تغيّره بأيقونتها ونصّها: الارتفاع محايداً أو بلون التمييز، والانخفاض بلون الخطأ.",
+      "description": "رقمٌ واحد بعنوانه المسجّل، وشارة تغيّره بأيقونتها ونصّها: التراجع بلون الخطأ، والتحسّن محايداً أو بلون التمييز، والثبات محايداً.",
       "dependencies": [
         "lucide-react@1.27.0"
       ],
@@ -593,7 +593,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "الرقم يصل مُنسَّقاً من naf-format والمبلغ من Money، والتغيّر من formatPercent أو formatNumber بلا إشارة سالبة — direction=\"down\" تقول الانخفاض بـTrendingDown ولون الخطأ (destructive-strong على destructive-soft). emphasis للارتفاع وحده ولبطاقة واحدة في الشاشة (§٦). البطاقة تعزل الاتجاه وتجعل الأرقام جدولية فقط."
+      "docs": "الرقم يصل مُنسَّقاً من naf-format والمبلغ من Money، والتغيّر من formatPercent أو formatNumber بلا إشارة سالبة. direction (up/down/flat) تختار الأيقونة: TrendingUp وTrendingDown وEqual. واللون من target (higher_better الافتراضي، أو lower_better) لا من السهم — naf-icons.md «الاتجاه عن الفترة السابقة»: حركةٌ تُبعد المؤشّر عن مستهدفه بلون الخطأ (destructive-strong على destructive-soft). emphasis للتحسّن وحده ولبطاقة واحدة في الشاشة (§٦). البطاقة تعزل الاتجاه وتجعل الأرقام جدولية فقط."
     },
     {
       "name": "naf-platform-card",
