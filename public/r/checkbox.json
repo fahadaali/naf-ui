@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "مربّع الاختيار",
+  "description": "عنصر المتصفح الأصلي بلون ‎--primary‎ ومقاس size-4، مع indeterminate وحلقة التركيز الموحّدة.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/checkbox.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// مربّع الاختيار عنصر المتصفح الأصلي: يأتي بلوحة المفاتيح وقارئ الشاشة\n// وحالة indeterminate بلا مكتبة. اللون من ‎--primary‎ عبر accent-color.\n//\n// size-4 مقاس الأيقونة الصغير في السلّم. ومنطقة النقر تتّسع بوضعه داخل\n// <label> مع نصّه — لا بتكبير المربّع.\n//\n// بلا نصٍّ ظاهر بجواره (رأس عمود «تحديد الكل» مثلاً) يلزم aria-label.\n\nexport interface CheckboxProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\"> {\n  /** حالة «بعضها محدَّد» — تُضبط على العنصر لأن HTML لا يقبلها سمةً. */\n  indeterminate?: boolean\n}\n\nconst Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(\n  ({ className, indeterminate = false, ...props }, forwardedRef) => {\n    const innerRef = React.useRef<HTMLInputElement>(null)\n    React.useImperativeHandle(forwardedRef, () => innerRef.current as HTMLInputElement)\n    React.useEffect(() => {\n      if (innerRef.current) innerRef.current.indeterminate = indeterminate\n    }, [indeterminate])\n\n    return (\n      <input\n        ref={innerRef}\n        type=\"checkbox\"\n        className={cn(\n          \"peer size-4 shrink-0 cursor-pointer rounded-sm accent-primary\",\n          \"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n          \"focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n          \"disabled:cursor-not-allowed disabled:opacity-50\",\n          className\n        )}\n        {...props}\n      />\n    )\n  }\n)\nCheckbox.displayName = \"Checkbox\"\n\nexport { Checkbox }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

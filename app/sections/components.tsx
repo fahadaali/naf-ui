@@ -46,6 +46,7 @@ import {
   TableRow,
 } from "@/registry/naf/ui/table"
 
+import { CheckboxBlock, DateBlock, FeedbackBlock, FieldBlock, MenuBlock } from "./controls"
 import { Section, StateColumn, StateGrid } from "./section"
 
 /* حالتا التمرير والتركيز تُعرضان بتثبيت أصنافهما، وإلا لما ظهرتا في لقطة ثابتة.
@@ -480,13 +481,18 @@ const BLOCKS = [
   { title: "التنبيه", node: <AlertBlock /> },
   { title: "الجدول", node: <TableBlock /> },
   { title: "التقييم", node: <RatingBlock /> },
+  { title: "التسمية والرسائل", node: <FieldBlock /> },
+  { title: "مربّع الاختيار", node: <CheckboxBlock /> },
+  { title: "قائمة الإجراءات", node: <MenuBlock /> },
+  { title: "منتقي التاريخ", node: <DateBlock /> },
+  { title: "التصفية والتقدّم والانتظار", node: <FeedbackBlock /> },
 ]
 
 export function ComponentsSection() {
   return (
     <Section
       title="المكوّنات"
-      description="تسعة مكوّنات معتمدة. كلها بخصائص اتجاهية منطقية، وحلقة تركيز ظاهرة، وثلاثة ارتفاعات لا رابع لها."
+      description="المكوّنات المعتمدة. كلها بخصائص اتجاهية منطقية، وحلقة تركيز ظاهرة، وثلاثة ارتفاعات لا رابع لها."
     >
       <div className="flex flex-col gap-12">
         {BLOCKS.map((block) => (

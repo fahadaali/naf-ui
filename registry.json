@@ -462,6 +462,155 @@
       "docs": "المقاسات الثلاثة تحكم النص والحدّ الأدنى للارتفاع، لا ارتفاعاً ثابتاً."
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "الحقل",
+      "description": "تسمية فوق عنصر تحكّم، وتحته شرح أو رسالة. الرسالة أيقونة ونصّ معاً: الخطأ CircleAlert والنجاح Check بلون ‎*-strong‎. بلا هامش خارجي.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "مربّع الاختيار",
+      "description": "عنصر المتصفح الأصلي بلون ‎--primary‎ ومقاس size-4، مع indeterminate وحلقة التركيز الموحّدة.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "اللوحة المنبثقة",
+      "description": "لوحة تتعلّق بعنصر يفتحها، في portal، تنقلب إن لم تتّسع وتبقى داخل الشاشة، وتُغلق بـ Esc وبالنقر خارجها. ليست النافذة ولا زجاجاً.",
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "قائمة الإجراءات",
+      "description": "زرّ يفتح قائمة أفعال بـ role=menu والتنقّل بالأسهم. العنصر صفّ قائمة rounded-md، والفعل الهدّام variant=\"destructive\" بأيقونته.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "شريط التقدّم",
+      "description": "نسبة قيمة من حدّ أعلى بـ role=progressbar. aria-label إلزامي، والرقم يُعرض نصّاً بجواره من naf-format.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "مؤشّر الانتظار",
+      "description": "LoaderCircle يدور، ويتوقّف لمن طلب تقليل الحركة. يحتاج label من naf-terms.md إن لم يكن بجوار نصّ.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-chip",
+      "type": "registry:ui",
+      "title": "شريحة التصفية",
+      "description": "زرّ تبديل بتسمية وعدد اختياري، بـ aria-pressed، وارتفاع sm. ليست شارة: الشارة لا تُنقَر.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/filter-chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "منتقي التاريخ",
+      "description": "شبكة تقويم ميلادية (أيام ← أشهر ← سنوات) وثلاثة منتقيات: يوم واحد، ونطاق باختصارات «الفترة المعروضة»، ويوم ووقت بنظام 24 ساعة. القيم نصوص، و«اليوم» بتوقيت الرياض، والعرض من naf-format.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme",
+        "naf-format",
+        "button",
+        "input",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "naf-rating",
       "type": "registry:ui",
       "title": "التقييم",
