@@ -199,10 +199,10 @@ export default function ShellPreview() {
         <RailItem
           href="#"
           label="الإشعارات"
-          icon={<Bell size={22} aria-hidden="true" />}
+          icon={<Bell size={24} aria-hidden="true" />}
           className="naf-only-mobile"
         />
-        <RailItem href="#" label="الإعدادات" icon={<Settings size={22} aria-hidden="true" />} />
+        <RailItem href="#" label="الإعدادات" icon={<Settings size={24} aria-hidden="true" />} />
       </Rail>
 
       <SectionPanel {...(params.legal ? LEGAL_PANEL(query, setQuery) : MARKETING_PANEL)} />
