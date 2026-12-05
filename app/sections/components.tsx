@@ -46,7 +46,7 @@ import {
   TableRow,
 } from "@/registry/naf/ui/table"
 
-import { CheckboxBlock, ComposerBlock, PressedBlock, DateBlock, FeedbackBlock, FieldBlock, MenuBlock, SegmentedBlock } from "./controls"
+import { CheckboxBlock, RadioBlock, TooltipBlock, ComposerBlock, PressedBlock, DateBlock, FeedbackBlock, FieldBlock, MenuBlock, SegmentedBlock } from "./controls"
 import { Section, StateColumn, StateGrid } from "./section"
 
 /* حالتا التمرير والتركيز تُعرضان بتثبيت أصنافهما، وإلا لما ظهرتا في لقطة ثابتة.
@@ -483,6 +483,8 @@ const BLOCKS = [
   { title: "التقييم", node: <RatingBlock /> },
   { title: "التسمية والرسائل", node: <FieldBlock /> },
   { title: "مربّع الاختيار", node: <CheckboxBlock /> },
+  { title: "الاختيار الواحد", node: <RadioBlock /> },
+  { title: "التلميح", node: <TooltipBlock /> },
   { title: "قائمة الإجراءات", node: <MenuBlock /> },
   { title: "منتقي التاريخ", node: <DateBlock /> },
   { title: "التصفية والتقدّم والانتظار", node: <FeedbackBlock /> },

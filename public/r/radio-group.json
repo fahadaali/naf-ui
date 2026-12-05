@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "الاختيار الواحد",
+  "description": "زرّ الاختيار الأصلي بلون ‎--primary‎ ومقاس size-4، في حاوية radiogroup. الأسهم تنقل بين أزرار المجموعة بلا مكتبة.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/radio-group.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// زرّ الاختيار الواحد عنصرُ المتصفح الأصلي، كمربّع الاختيار: الأسهم تنقل بين\n// أزرار المجموعة الواحدة (الاسم نفسه)، وقارئ الشاشة يقرأ «‹س› من ‹ص›» بلا\n// مكتبة. اللون من ‎--primary‎ عبر accent-color، والمقاس size-4.\n//\n// RadioGroup حاويةٌ بدور radiogroup تحمل اسم السؤال: aria-labelledby إلى\n// عنوانه الظاهر، أو aria-label إن لم يكن له عنوان. وكل Radio داخل <label>\n// مع نصّه، فتتّسع منطقة النقر بالنصّ لا بتكبير الدائرة.\n\nconst RadioGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(\n  ({ className, ...props }, ref) => (\n    <div ref={ref} role=\"radiogroup\" className={cn(\"grid gap-2\", className)} {...props} />\n  )\n)\nRadioGroup.displayName = \"RadioGroup\"\n\nconst Radio = React.forwardRef<\n  HTMLInputElement,\n  Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\">\n>(({ className, ...props }, ref) => (\n  <input\n    ref={ref}\n    type=\"radio\"\n    className={cn(\n      \"peer size-4 shrink-0 cursor-pointer accent-primary\",\n      \"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n      \"focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n      \"disabled:cursor-not-allowed disabled:opacity-50\",\n      className\n    )}\n    {...props}\n  />\n))\nRadio.displayName = \"Radio\"\n\nexport { RadioGroup, Radio }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

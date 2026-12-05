@@ -714,6 +714,9 @@
   /* المنحنى وحده يُصرَّح هنا: Tailwind يولّد منه `ease-soft`. والمُدَد
      تُستهلك من CSS مباشرةً — `duration-*` يقبل قيمةً حرفية لا رمزاً. */
   --ease-soft: var(--motion-ease);
+  /* [جديد] دخول بطاقةٍ تستقرّ بعد ظهورها — الانتقال بين خطوات التعبئة في
+     الاستبانات. بدرجة ‎rise‎ من سلّم الحركة، ويتوقّف لمن طلب تقليلها. */
+  --animate-rise: naf-rise var(--motion-rise) var(--motion-ease) both;
   --color-mark-navy: var(--mark-navy);
   --color-mark-mint: var(--mark-mint);
   --color-mark-taupe: var(--mark-taupe);
@@ -867,6 +870,13 @@
   grid-template-columns: minmax(0, 1fr) var(--page-aside);
 }
 
+/* [جديد] رمز الاستجابة السريعة بمقاسٍ واحد: 224 بكسل (‎14rem‎، مضاعف ٤)،
+   يُمسح من شاشة هاتفٍ آخر ويبقى داخل بطاقة على عرض 375. */
+@utility size-qr {
+  width: 14rem;
+  height: 14rem;
+}
+
 @utility glass-text {
   --muted-foreground: var(--glass-muted-foreground);
 }
@@ -880,5 +890,22 @@
   }
   100% {
     transform: translate3d(5%, -3%, 0) rotate(-6deg) scale(1.04);
+  }
+}
+
+@keyframes naf-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
   }
 }

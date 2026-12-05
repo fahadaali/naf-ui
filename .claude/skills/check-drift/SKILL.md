@@ -53,11 +53,12 @@ allowed-tools: Read, Grep, Glob, Bash
 **٣. الخطوط**
 - مقاس خارج السلّم `--text-xs` … `--text-5xl`، أو `font-size` مكتوب في CSS.
 - وزن غير 400 و500 و600 و700.
-- استيراد خط آخر، أو `font-family` مكتوب.
+- استيراد خط آخر، أو `font-family` مكتوب — إلا سطر البريد المسجّل في الاستثناء ١: `'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif`.
 - تقليل ارتفاع السطر عن السلّم (`leading-none` و`leading-tight` على نص عربي جارٍ).
 
 **٤. المكوّنات والأشكال**
 - إعادة بناء مكوّن موجود في السجلّ.
+- `rounded-full` على غير شكلٍ دائريّ بطبعه (وسم، صورة شخصية، مسار تقدّم، زرّ اختيار واحد) — على بطاقة أو صفّ أو زرّ مخالفة.
 - زاوية خارج الخمس أو في غير موضعها: `rounded-sm` للعناصر، `rounded-md` للصفوف، `rounded-lg` للبطاقات والنوافذ، `rounded-xl` للوحة الأقسام والشريط، `rounded-2xl` لمساحة العمل. وفي CSS: `--radius-control` و`--radius-row` و`--radius-card` و`--radius-panel` و`--radius-frame`. وعنصر داخلي أعرض انحناءً من حاويته.
 - ارتفاع عنصر تحكّم غير `sm` و`md` و`lg`.
 - **حلقة التركيز:** `outline-none` أو `outline: none` بلا بديل ظاهر، أو حلقة مرسومة بـ`box-shadow` بدل `ring-2 ring-ring ring-offset-2` أو `outline: var(--focus-ring-width) solid var(--ring)`.

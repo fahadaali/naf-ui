@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "التلميح",
+  "description": "جملة قصيرة تسمّي ما لا نصّ ظاهراً له، عند التحويم والتركيز، على السطح العميق. لا يغني عن aria-label ولا يحمل ما يُضغط.",
+  "dependencies": [
+    "@radix-ui/react-tooltip"
+  ],
+  "registryDependencies": [
+    "utils",
+    "naf-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/naf/ui/tooltip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as TooltipPrimitive from \"@radix-ui/react-tooltip\"\n\nimport { cn } from \"@/registry/naf/lib/utils\"\n\n// تلميحٌ قصير يسمّي ما لا نصّ ظاهراً له: زرّ أيقونة، أو علامة. يظهر عند\n// التحويم وعند التركيز بلوحة المفاتيح، ويُغلق بـ Esc. لا يحمل إلا جملةً واحدة\n// من naf-terms.md، ولا رابطاً ولا زرّاً: ما يُضغط لا يسكن تلميحاً يختفي.\n//\n// التلميح لا يغني عن الاسم: زرّ الأيقونة يبقى له aria-label، والتلميح يُري\n// المبصر ما يسمعه قارئ الشاشة.\n//\n// ليس زجاجاً (§٦)؛ سطحه السطح العميق ونصّه ‎--surface-deep-foreground‎،\n// فيبقى مقروءاً فوق أي سطح في الوضعين. و TooltipProvider مرّة واحدة في الجذر.\n\nconst TooltipProvider = ({\n  delayDuration = 300,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Provider>) => (\n  <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />\n)\n\nconst Tooltip = TooltipPrimitive.Root\nconst TooltipTrigger = TooltipPrimitive.Trigger\n\nconst TooltipContent = React.forwardRef<\n  React.ComponentRef<typeof TooltipPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>\n>(({ className, sideOffset = 6, collisionPadding = 8, ...props }, ref) => (\n  <TooltipPrimitive.Portal>\n    <TooltipPrimitive.Content\n      ref={ref}\n      sideOffset={sideOffset}\n      collisionPadding={collisionPadding}\n      className={cn(\n        \"z-50 max-w-xs rounded-sm bg-surface-deep px-2 py-1 text-start text-xs\",\n        \"text-surface-deep-foreground shadow-md\",\n        className\n      )}\n      {...props}\n    />\n  </TooltipPrimitive.Portal>\n))\nTooltipContent.displayName = TooltipPrimitive.Content.displayName\n\nexport { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
