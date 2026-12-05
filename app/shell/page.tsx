@@ -215,6 +215,16 @@ export default function ShellPreview() {
             <Breadcrumbs items={[{ label: params.legal ? "مستشار ناف" : "التسويق", href: "#" }, { label: "لوحة التحكم" }]} />
           </HeaderStart>
           <HeaderEnd>
+            {/* الإشعارات في الترويسة على الشاشة الواسعة، وفي الشريط السفلي على الجوال — موضعٌ واحد في كل عرض. */}
+            <Button
+              variant="ghost"
+              size="icon-md"
+              className="naf-only-desktop"
+              aria-label="الإشعارات"
+              title="الإشعارات"
+            >
+              <Bell aria-hidden="true" />
+            </Button>
             <AccountMenu
               name={null}
               onLogout={() => {}}
