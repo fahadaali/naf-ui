@@ -106,6 +106,15 @@ export function formatNumber(value: number): string {
   return NUMBER_FORMAT.format(value)
 }
 
+/**
+ * عددٌ قد يكون كسرياً، بمنزلة عشرية واحدة في أقصى حدّ: 1.5 -> "1.5"، 2 -> "2".
+ * لقيمةٍ كسرية تقف وحدها بعد نقطتين — «المدة الدنيا بالثواني: 1.5». لا تمرّ
+ * بـformatCount لأن formatNumber يقرّب إلى عدد صحيح. naf-terms.md «العدد والمعدود».
+ */
+export function formatDecimal(value: number): string {
+  return PERCENT_FORMAT.format(value)
+}
+
 const PLURAL = new Intl.PluralRules("ar")
 
 /** صيغ المعدود الخمس بالرفع؛ `{n}` موضع العدد. naf-terms.md «العدد والمعدود». */
