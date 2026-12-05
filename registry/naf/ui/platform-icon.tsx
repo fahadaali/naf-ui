@@ -74,7 +74,7 @@ export interface PlatformIconProps extends React.HTMLAttributes<HTMLSpanElement>
   icon?: string | null
   /** اسم المنصة — مصدر الحروف حين لا أيقونة. */
   name: string
-  /** مقاس الأيقونة بالبكسل — 22 في الشريط، 28 على البطاقة. */
+  /** مقاس الأيقونة بالبكسل — 24 في الشريط، و28 في مربّع البطاقة (naf-icons.md «المقاسات»). */
   size?: number
 }
 
@@ -83,7 +83,7 @@ export interface PlatformIconProps extends React.HTMLAttributes<HTMLSpanElement>
  * الاسم يُقرأ من الرابط الحاضن لا من الرسم.
  */
 export const PlatformIcon = React.forwardRef<HTMLSpanElement, PlatformIconProps>(
-  ({ icon, name, size = 22, className, ...props }, ref) => {
+  ({ icon, name, size = 24, className, ...props }, ref) => {
     const Icon = isPlatformIconKey(icon) ? PLATFORM_ICONS[icon] : null
     return (
       <span
