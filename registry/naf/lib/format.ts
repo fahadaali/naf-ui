@@ -153,6 +153,13 @@ export const COUNT_FORMS = {
   account: { one: "حساب واحد", two: "حسابان", few: "{n} حسابات", many: "{n} حساباً", other: "{n} حساب" },
   conversation: { one: "محادثة واحدة", two: "محادثتان", few: "{n} محادثات", many: "{n} محادثةً", other: "{n} محادثة" },
   post: { one: "منشور واحد", two: "منشوران", few: "{n} منشورات", many: "{n} منشوراً", other: "{n} منشور" },
+  block: { one: "كتلة واحدة", two: "كتلتان", few: "{n} كتل", many: "{n} كتلةً", other: "{n} كتلة" },
+  platform: { one: "منصة واحدة", two: "منصتان", few: "{n} منصات", many: "{n} منصةً", other: "{n} منصة" },
+  news: { one: "خبر واحد", two: "خبران", few: "{n} أخبار", many: "{n} خبراً", other: "{n} خبر" },
+  campaign: { one: "حملة واحدة", two: "حملتان", few: "{n} حملات", many: "{n} حملةً", other: "{n} حملة" },
+  tweet: { one: "تغريدة واحدة", two: "تغريدتان", few: "{n} تغريدات", many: "{n} تغريدةً", other: "{n} تغريدة" },
+  metric: { one: "مؤشر واحد", two: "مؤشران", few: "{n} مؤشرات", many: "{n} مؤشراً", other: "{n} مؤشر" },
+  second: { one: "ثانية واحدة", two: "ثانيتان", few: "{n} ثوانٍ", many: "{n} ثانيةً", other: "{n} ثانية" },
 } satisfies Record<string, CountForms>
 
 /**
