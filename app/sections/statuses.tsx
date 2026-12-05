@@ -2,7 +2,7 @@ import {
   Archive,
   CalendarClock,
   CircleCheck,
-  CircleHelp,
+  CircleQuestionMark,
   CircleX,
   Clock,
   FilePen,
@@ -76,7 +76,7 @@ const LIFECYCLE = [
   { label: "مؤرشف", token: "muted-foreground", icon: Archive },
   { label: "مرفوض", token: "destructive", icon: CircleX },
   { label: "مطلوب تعديلات", token: "warning", icon: MessageSquareWarning },
-  { label: "بانتظار توضيح", token: "warning", icon: CircleHelp },
+  { label: "بانتظار توضيح", token: "warning", icon: CircleQuestionMark },
 ]
 
 const SOFT: Record<string, string> = {
