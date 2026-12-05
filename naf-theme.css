@@ -9,9 +9,14 @@
 
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+/* [جديد] ‎.naf-light‎ يعيد ما تحته إلى الوضع الفاتح ولو كان الجذر ‎.dark‎ — للصفحة
+   التي تُطبع من داخل التطبيق والصفحة العامة. فلا يطلق ‎dark:‎ تحتها. */
+@custom-variant dark (&:is(.dark *):not(:is(.naf-light, .naf-light *)));
 
-:root {
+/* ‎.naf-light‎ يأخذ قيم الوضع الفاتح نفسها، فتُعاد الرموز المشتقّة (soft وstrong
+   وما يُمزج من ‎--card‎) على الفاتح كذلك. CLAUDE.md §6 «Print stays light». */
+:root,
+.naf-light {
   --background: oklch(0.9250 0.0040 250.0000);
   --foreground: oklch(0.2350 0.0120 260.0000);
   --card: oklch(0.9950 0.0010 250.0000);
@@ -531,6 +536,10 @@
     --glass-sheen: none;
   }
 }
+.naf-light {
+  color-scheme: light;
+}
+
 .dark {
   --background: oklch(0.1750 0.0080 260.0000);
   --foreground: oklch(0.9400 0.0040 250.0000);

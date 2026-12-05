@@ -109,6 +109,19 @@
       ]
     },
     {
+      "name": "naf-contrast",
+      "type": "registry:lib",
+      "title": "تباين لون صاحب المحتوى",
+      "description": "قياس تباين لونين hex يختارهما صاحب المحتوى، ورفض الحفظ تحت 4.5:1. للاستثناء الخامس في CLAUDE.md §1 وحده؛ الواجهة تستهلك الرموز.",
+      "files": [
+        {
+          "path": "registry/naf/lib/contrast.ts",
+          "type": "registry:lib",
+          "target": "lib/contrast.ts"
+        }
+      ]
+    },
+    {
       "name": "naf-currency",
       "type": "registry:component",
       "title": "رمز الريال السعودي",
