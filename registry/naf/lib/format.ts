@@ -172,6 +172,15 @@ export const COUNT_FORMS = {
   draft: { one: "مسودة واحدة", two: "مسودتان", few: "{n} مسودات", many: "{n} مسودةً", other: "{n} مسودة" },
   field: { one: "حقل واحد", two: "حقلان", few: "{n} حقول", many: "{n} حقلاً", other: "{n} حقل" },
   page: { one: "صفحة واحدة", two: "صفحتان", few: "{n} صفحات", many: "{n} صفحةً", other: "{n} صفحة" },
+  form: { one: "نموذج واحد", two: "نموذجان", few: "{n} نماذج", many: "{n} نموذجاً", other: "{n} نموذج" },
+  question: { one: "سؤال واحد", two: "سؤالان", few: "{n} أسئلة", many: "{n} سؤالاً", other: "{n} سؤال" },
+  response: { one: "ردّ واحد", two: "ردّان", few: "{n} ردود", many: "{n} ردّاً", other: "{n} ردّ" },
+  project: { one: "مشروع واحد", two: "مشروعان", few: "{n} مشاريع", many: "{n} مشروعاً", other: "{n} مشروع" },
+  file: { one: "ملف واحد", two: "ملفان", few: "{n} ملفات", many: "{n} ملفاً", other: "{n} ملف" },
+  option: { one: "خيار واحد", two: "خياران", few: "{n} خيارات", many: "{n} خياراً", other: "{n} خيار" },
+  character: { one: "حرف واحد", two: "حرفان", few: "{n} أحرف", many: "{n} حرفاً", other: "{n} حرف" },
+  attempt: { one: "محاولة واحدة", two: "محاولتان", few: "{n} محاولات", many: "{n} محاولةً", other: "{n} محاولة" },
+  respondent: { one: "مجيب واحد", two: "مجيبان", few: "{n} مجيبين", many: "{n} مجيباً", other: "{n} مجيب" },
 } satisfies Record<string, CountForms>
 
 /**
