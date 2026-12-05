@@ -172,6 +172,8 @@ export const COUNT_FORMS = {
   draft: { one: "مسودة واحدة", two: "مسودتان", few: "{n} مسودات", many: "{n} مسودةً", other: "{n} مسودة" },
   field: { one: "حقل واحد", two: "حقلان", few: "{n} حقول", many: "{n} حقلاً", other: "{n} حقل" },
   page: { one: "صفحة واحدة", two: "صفحتان", few: "{n} صفحات", many: "{n} صفحةً", other: "{n} صفحة" },
+  minute: { one: "دقيقة واحدة", two: "دقيقتان", few: "{n} دقائق", many: "{n} دقيقةً", other: "{n} دقيقة" },
+  hour: { one: "ساعة واحدة", two: "ساعتان", few: "{n} ساعات", many: "{n} ساعةً", other: "{n} ساعة" },
   form: { one: "نموذج واحد", two: "نموذجان", few: "{n} نماذج", many: "{n} نموذجاً", other: "{n} نموذج" },
   question: { one: "سؤال واحد", two: "سؤالان", few: "{n} أسئلة", many: "{n} سؤالاً", other: "{n} سؤال" },
   response: { one: "ردّ واحد", two: "ردّان", few: "{n} ردود", many: "{n} ردّاً", other: "{n} ردّ" },
@@ -182,6 +184,54 @@ export const COUNT_FORMS = {
   attempt: { one: "محاولة واحدة", two: "محاولتان", few: "{n} محاولات", many: "{n} محاولةً", other: "{n} محاولة" },
   respondent: { one: "مجيب واحد", two: "مجيبان", few: "{n} مجيبين", many: "{n} مجيباً", other: "{n} مجيب" },
 } satisfies Record<string, CountForms>
+
+/**
+ * مدّة بالكلمات من ثوانٍ: 182 -> "3 دقائق وثانيتان"، 3600 -> "ساعة واحدة".
+ * لمدّةٍ تُقرأ جملةً — «متوسط مدة التعبئة». تُقرَّب إلى ثانية، وتُسقط الأجزاء
+ * الصفرية، وكل جزء بـformatCount فيطابق العددُ معدودَه. naf-terms.md §5.
+ */
+export function formatDuration(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  const parts: string[] = []
+  if (h) parts.push(formatCount(h, COUNT_FORMS.hour))
+  if (m) parts.push(formatCount(m, COUNT_FORMS.minute))
+  if (s || parts.length === 0) parts.push(formatCount(s, COUNT_FORMS.second))
+  return parts.join(" و")
+}
+
+/**
+ * عدّاد بصيغة الساعة من ثوانٍ: 725 -> "12:05"، 3725 -> "1:02:05".
+ * لعدّادٍ يتغيّر أمام القارئ — مؤقّت الاختبار — لا لجملة. يُعزل بـ<bdi>
+ * ويأخذ الأرقام الجدولية (tabular-nums) فلا يرتجّ عرضه كل ثانية.
+ */
+export function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  const two = (n: number) => String(n).padStart(2, "0")
+  return h ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`
+}
+
+const COORDINATE_FORMAT = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 5,
+  maximumFractionDigits: 5,
+  useGrouping: false,
+})
+
+/**
+ * إحداثيات بخمس منازل (نحو متر واحد)، العرض ثم الطول:
+ * (24.7136, 46.6753) -> "24.71360, 46.67530". تُعزل كاملةً بـ<bdi>
+ * بعد «الإحداثيات:».
+ */
+export function formatCoordinates(latitude: number, longitude: number): string {
+  // ما يُقرَّب إلى الصفر يُكتب صفراً لا «-0.00000».
+  const one = (v: number) => COORDINATE_FORMAT.format(v).replace(/^-(?=0\.0+$)/, "")
+  return `${one(latitude)}, ${one(longitude)}`
+}
 
 /**
  * نسبة مئوية من قيمتها بالمئة لا كسراً: 20.4 -> "20.4%"، و20 -> "20%".

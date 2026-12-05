@@ -534,6 +534,23 @@
       ]
     },
     {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "الاختيار الواحد",
+      "description": "زرّ الاختيار الأصلي بلون ‎--primary‎ ومقاس size-4، في حاوية radiogroup. الأسهم تنقل بين أزرار المجموعة بلا مكتبة.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "اللوحة المنبثقة",
@@ -548,6 +565,25 @@
       "files": [
         {
           "path": "registry/naf/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "التلميح",
+      "description": "جملة قصيرة تسمّي ما لا نصّ ظاهراً له، عند التحويم والتركيز، على السطح العميق. لا يغني عن aria-label ولا يحمل ما يُضغط.",
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "registryDependencies": [
+        "utils",
+        "naf-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]

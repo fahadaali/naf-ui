@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
+import { Bell, Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
 
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
@@ -20,6 +20,8 @@ import { FilterChip } from "@/registry/naf/ui/filter-chip"
 import { Input } from "@/registry/naf/ui/input"
 import { SegmentedControl } from "@/registry/naf/ui/segmented-control"
 import { Progress } from "@/registry/naf/ui/progress"
+import { Radio, RadioGroup } from "@/registry/naf/ui/radio-group"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/naf/ui/tooltip"
 import { Spinner } from "@/registry/naf/ui/spinner"
 
 import { StateColumn, StateGrid } from "./section"
@@ -76,6 +78,40 @@ export function CheckboxBlock() {
         </label>
       </StateColumn>
     </StateGrid>
+  )
+}
+
+export function RadioBlock() {
+  const types = ["استبانة", "اختبار", "تقديم وظيفي"]
+  return (
+    <div className="grid gap-3">
+      <p id="radio-demo-label" className="text-sm font-medium">نوع النموذج</p>
+      <RadioGroup aria-labelledby="radio-demo-label">
+        {types.map((type, i) => (
+          <label key={type} className="inline-flex items-center gap-2 text-sm">
+            <Radio name="radio-demo" value={type} defaultChecked={i === 0} /> {type}
+          </label>
+        ))}
+        <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+          <Radio name="radio-demo-disabled" disabled /> تقديم وظيفي
+        </label>
+      </RadioGroup>
+    </div>
+  )
+}
+
+export function TooltipBlock() {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="icon-md" aria-label="الإشعارات">
+            <Bell aria-hidden />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>الإشعارات</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }
 
