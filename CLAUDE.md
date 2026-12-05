@@ -93,6 +93,8 @@ The reasons are technical, not aesthetic:
 
 The technical reasons for the ban still hold on those surfaces; they are simply unavoidable there. So keep the set small and conventional, never carry meaning by emoji alone, and make sure the sentence reads correctly with every emoji stripped out. A message that becomes ambiguous without its icons is written wrong.
 
+The set is five, and only these five, each with one meaning: `✅` succeeded, `❌` failed, `⚠️` warning or partial success, `❓` a question to the reader, `💡` a tip. One per message, at the start of its first line. No emoji in front of a data line — «الإجمالي:» already says what the line is, and a `💰` before it is decoration that escapes the theme. The table is in `naf-icons.md` under «أسطح الرسائل».
+
 **One named exception inside an interface, and it is the only one: `👋` in the home greeting of `naf-id`.** It was chosen deliberately over `HandHeart` — an aesthetic call, made with the technical costs above in view, not in ignorance of them. It is registered in `naf-icons.md` with its limits, and those limits are the point: one screen, no skin-tone modifier, no meaning carried, end of the line rather than the start. It does not license a second emoji anywhere. A new one is a new decision, registered the same way, with its own written limits — and the burden is on the case for it, not against the ban.
 
 **Meaning comes from `naf-icons.md`.** One meaning, one icon, across all five platforms. Never pick an icon for a concept already mapped there.
@@ -103,6 +105,8 @@ When you meet an emoji or a concept whose meaning is not in the map: do not inve
 Do not mirror: logos, brand marks, clocks, checkmarks, search, user, media play, photographs.
 
 **Version pinning.** `lucide-react` is pinned to an exact version — no `^`, no `~` — in two places: `package.json` and `registry.json`. Lucide renames icons between major versions, keeps the old name as a deprecated alias, then removes it. An open range means an icon disappears at build time with no warning.
+
+A page the server renders without React takes its icons from `lucide-static`, pinned to the same exact version as `lucide-react`, by name — never an SVG copied by hand, which escapes `/verify-icons` and the version pin alike.
 
 The version appears in two files. Changing one without the other makes the preview page show one version while platforms run another, which destroys the preview's value as a reference.
 
