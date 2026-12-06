@@ -731,7 +731,14 @@ export interface UserAvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
 export const UserAvatar = React.forwardRef<HTMLSpanElement, UserAvatarProps>(
   ({ name, src, size = "md", className, ...props }, ref) => {
     const [failed, setFailed] = React.useState(false)
-    React.useEffect(() => setFailed(false), [src])
+    // مصدرٌ جديد يستحقّ محاولةً جديدة. يُتتبَّع أثناء التصيير لا في useEffect:
+    // react-hooks 7 يرفض setState داخل effect (set-state-in-effect)، والتتبّع
+    // هنا يعيد الضبط قبل الرسم فلا تظهر الحروف لحظةً فوق صورةٍ صالحة.
+    const [lastSrc, setLastSrc] = React.useState(src)
+    if (src !== lastSrc) {
+      setLastSrc(src)
+      setFailed(false)
+    }
     const shown = name?.trim() || TERMS.noName
     return (
       <span
