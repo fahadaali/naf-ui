@@ -407,6 +407,9 @@
   --dialog-narrow: 32rem;    /* 512 — تأكيد أو نموذج قصير، وهو الافتراضي */
   --dialog-default: 42rem;   /* 672 — نافذة نموذج */
   --dialog-wide: 56rem;      /* 896 — قراءة مستند أو مصدر */
+  /* [2.4] عرض مساحة المحتوى الذي يصير عنده التخطيط أعمدة — استعلام حاوية
+     على ‎.naf-content‎ لا استعلام وسائط (naf-app-shell.css). */
+  --workspace-columns: 56rem; /* 896 */
 
   /* [2.0] التمييز — نعناعيٌّ من الشعار، لكنه رمزٌ دلاليّ لا ‎--mark-mint‎:
      ذاك يرسم العلامة وحدها. للتمييز وحده — مؤشّر ارتفاعٍ، علامةُ جديد —
@@ -770,6 +773,7 @@
   --container-dialog-narrow: var(--dialog-narrow);
   --container-dialog-default: var(--dialog-default);
   --container-dialog-wide: var(--dialog-wide);
+  --container-workspace-columns: 56rem; /* = --workspace-columns: متغيّر الاستعلام يجب أن يكون رقماً */
 
   /* [2.0] */
   --color-emphasis: var(--emphasis);
