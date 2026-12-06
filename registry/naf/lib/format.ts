@@ -330,6 +330,21 @@ export function formatMonth(value: Date | string | number): string {
   return `${year}/${month}`
 }
 
+const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"] as const
+
+/**
+ * اسم اليوم من الأسبوع: "الجمعة".
+ *
+ * بحسب التوقيت المعتمد لا توقيت الجهاز — يومُ عملٍ في الحادية عشرة ليلاً
+ * بالرياض لا يصير اليوم التالي على خادمٍ بتوقيت UTC. والأسماء السبعة ثابتة
+ * هنا لا من Intl: تختلف كتابتها بين محرّكات (الإثنين/الاثنين)، والقاموس
+ * يسجّل صيغة واحدة. يسبق التاريخ في سطرٍ مثل «الجمعة 2026/12/04».
+ */
+export function formatWeekday(value: Date | string | number): string {
+  const { year, month, day } = zoned(value)
+  return WEEKDAYS[new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay()]
+}
+
 /** نظام ٢٤ ساعة: "14:30" */
 export function formatTime(value: Date | string | number): string {
   const { hour, minute } = zoned(value)
