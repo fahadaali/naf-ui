@@ -404,6 +404,24 @@
       ]
     },
     {
+      "name": "naf-notice",
+      "type": "registry:ui",
+      "title": "الرسالة العابرة",
+      "description": "رسالة نجاح أو خطأ تظهر أسفل الشاشة فوق النوافذ ثم تذهب بعد أربع ثوانٍ. النبرة تُمرَّر صراحةً، والخطأ يُعلَن في الحال.",
+      "dependencies": [
+        "lucide-react@1.27.0"
+      ],
+      "registryDependencies": [
+        "alert"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "التنبيه",
