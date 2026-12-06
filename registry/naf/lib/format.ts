@@ -381,6 +381,18 @@ export function formatMonth(value: Date | string | number): string {
   return `${year}/${month}`
 }
 
+/**
+ * مفتاح يوم للبيانات لا للعرض: "2026-12-04" بالتوقيت المعتمد.
+ *
+ * لتجميع السجلّات باليوم، ومفاتيح التخزين، ومقارنة «اليوم» في الخادم —
+ * حيث يحتاج الكود يوم الرياض لا يوم UTC. لا يظهر للقارئ: العرض
+ * `formatDate`. يُرتَّب نصّاً ترتيبه زمنياً.
+ */
+export function formatDateKey(value: Date | string | number): string {
+  const { year, month, day } = zoned(value)
+  return `${year}-${month}-${day}`
+}
+
 const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"] as const
 
 /**
