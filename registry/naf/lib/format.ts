@@ -257,6 +257,10 @@ export const COUNT_FORMS = {
   title: { one: "عنوان واحد", two: "عنوانان", few: "{n} عناوين", many: "{n} عنواناً", other: "{n} عنوان" },
   time: { one: "مرّة واحدة", two: "مرّتان", few: "{n} مرّات", many: "{n} مرّةً", other: "{n} مرّة" },
   row: { one: "صفّ واحد", two: "صفّان", few: "{n} صفوف", many: "{n} صفّاً", other: "{n} صفّ" },
+  tab: { one: "تبويب واحد", two: "تبويبان", few: "{n} تبويبات", many: "{n} تبويباً", other: "{n} تبويب" },
+  problem: { one: "مشكلة واحدة", two: "مشكلتان", few: "{n} مشكلات", many: "{n} مشكلةً", other: "{n} مشكلة" },
+  mainTask: { one: "مهمة رئيسية واحدة", two: "مهمتان رئيسيتان", few: "{n} مهام رئيسية", many: "{n} مهمةً رئيسية", other: "{n} مهمة رئيسية" },
+  subtask: { one: "مهمة فرعية واحدة", two: "مهمتان فرعيتان", few: "{n} مهام فرعية", many: "{n} مهمةً فرعية", other: "{n} مهمة فرعية" },
 } satisfies Record<string, CountForms>
 
 /**
