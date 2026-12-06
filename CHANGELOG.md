@@ -2,6 +2,14 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.27.1 — 2026-12-06
+
+### إصلاحات
+
+- include workspace-grid in cn()'s container group (`83c0e9a`)
+- reset the avatar's failed state during render, not in an effect (`241605c`)
+- teach cn() the theme's own tokens (`8a6bed7`)
+
 ## 2.27.0 — 2026-12-06
 
 ### ميزات
