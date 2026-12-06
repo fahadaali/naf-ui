@@ -722,6 +722,20 @@
       "docs": "لما يُختار منه واحدٌ من خياراتٍ قليلة متكافئة — نوع المخرَج، لغته، طوله. ما يُجمع منه أكثر من واحد يأخذ FilterChip، وما زاد على خمسة خيارات أو طالت عناوينه يأخذ Select. aria-label إلزامي باسم المجموعة. الارتفاع md (h-10) الافتراضي أو sm (h-8). الأيقونة اختيارية ومن naf-icons.md بمعناها؛ وiconOnly يُبقي label اسماً لقارئ الشاشة. مُبدِّل المظهر مبنيٌّ عليه."
     },
     {
+      "name": "naf-appearance-lib",
+      "type": "registry:lib",
+      "title": "دوال المظهر",
+      "description": "أنواع سجلّ المظهر ودوال قراءته وتطبيقه وسطر الإقلاع، في ملفٍّ بلا \"use client\" يُستدعى من الخادم ومن المتصفّح.",
+      "files": [
+        {
+          "path": "registry/naf/lib/appearance.ts",
+          "type": "registry:lib",
+          "target": "lib/appearance.ts"
+        }
+      ],
+      "docs": "مكوّن خادم يقرأ السجلّ قبل أول رسم يستورد parseAppearance وisThemeChoice وDEFAULT_APPEARANCE وAPPEARANCE_BOOT_SCRIPT من @/lib/appearance، لا من مكوّنَي naf-theme-toggle وnaf-appearance: هما ملفّا عميل، وNext.js يرفض استدعاء دالةٍ منهما في الخادم بخطأ 500. readThemeChoice وapplyThemeChoice وreadCachedAppearance وapplyAppearance للمتصفّح وحده — استيرادها في الخادم آمن، واستدعاؤها هناك خطأ."
+    },
+    {
       "name": "naf-theme-toggle",
       "type": "registry:ui",
       "title": "مُبدِّل المظهر",
@@ -730,6 +744,7 @@
         "lucide-react@1.27.0"
       ],
       "registryDependencies": [
+        "naf-appearance-lib",
         "utils",
         "naf-theme",
         "segmented-control"
@@ -748,6 +763,7 @@
       "title": "الزجاج وألوان الخلفية",
       "description": "إعدادات الزجاج بثلاثة مستويات (خفيف ومتوسط وواضح)، وألوان الخلفية بأربع لوحات (نعناع وغروب وبنفسج ومحايد)، وحركة الخلفية. يضع data-glass وdata-backdrop وdata-backdrop-motion على الجذر.",
       "registryDependencies": [
+        "naf-appearance-lib",
         "naf-theme",
         "naf-theme-toggle",
         "utils"
@@ -763,7 +779,7 @@
           "target": "docs/naf-appearance.md"
         }
       ],
-      "docs": "موضع الإعداد واحد: الإعدادات العامة في مركز الهوية. لا يُعرض AppearanceSettings في أي منصة أخرى، ولا تحفظ منصةٌ اختياراً خاصاً بها — المنصات تستورد applyAppearance وparseAppearance وAPPEARANCE_BOOT_SCRIPT وحدها. والسجلّ في الحساب واحد يحمل الوضع أيضاً (theme) — والوضع يُغيَّر من قائمة الحساب في أي منصة، والباقي من المركز وحده — وapplyAppearance تطبّقه كلّه. وتعيد المنصة قراءة الحساب وتطبيقه عند العودة إلى الصفحة (visibilitychange)، فما غُيّر في منصةٍ أخرى يظهر هنا. ومصدر الحقيقة حساب القارئ، فالاختيار يسري في المنصات كلها: naf-id يعرض AppearanceSettings تحت «المظهر» في الإعدادات العامة ويحفظ القيمة في الحساب، وكل منصة تقرأها من ملف المستخدم وتمرّرها إلى applyAppearance بعد parseAppearance. والنسخة في المتصفّح ذاكرةٌ مؤقتة: ضع APPEARANCE_BOOT_SCRIPT في <head> قبل الرسم فلا تومض اللوحة الافتراضية. وطريقة القراءة والكتابة بين خادم المنصة وخادم المركز — حقل appearance في الرمز الموقّع، و/api/appearance بسرّ المنصة، والمنصة تكتب theme وحده — في docs/naf-appearance.md. الافتراضي «واضح» و«نعناع» والحركة مفعّلة. إعدادات الجهاز تغلب الحساب: تقليل الحركة يوقف الحركة، وتقليل الشفافية يجعل الزجاج معتماً — في naf-theme.css لا هنا. بقع الألوان طبقةٌ ثابتة (body::before) تتحرّك بالتحويل لا بإعادة الرسم، لكن الزجاج فوقها يُعاد تمويهه في كل إطار؛ على جهازٍ ضعيف «حركة الخلفية» مطفأةً تريحه. المصطلحات من naf-terms.md §٩ «الزجاج وألوان الخلفية»."
+      "docs": "موضع الإعداد واحد: الإعدادات العامة في مركز الهوية. لا يُعرض AppearanceSettings في أي منصة أخرى، ولا تحفظ منصةٌ اختياراً خاصاً بها — المنصات تستورد applyAppearance وparseAppearance وAPPEARANCE_BOOT_SCRIPT وحدها، من @/lib/appearance (naf-appearance-lib) لا من هذا المكوّن: هو ملف عميل، ومكوّن خادم يستدعي منه دالةً يسقط في Next.js. والسجلّ في الحساب واحد يحمل الوضع أيضاً (theme) — والوضع يُغيَّر من قائمة الحساب في أي منصة، والباقي من المركز وحده — وapplyAppearance تطبّقه كلّه. وتعيد المنصة قراءة الحساب وتطبيقه عند العودة إلى الصفحة (visibilitychange)، فما غُيّر في منصةٍ أخرى يظهر هنا. ومصدر الحقيقة حساب القارئ، فالاختيار يسري في المنصات كلها: naf-id يعرض AppearanceSettings تحت «المظهر» في الإعدادات العامة ويحفظ القيمة في الحساب، وكل منصة تقرأها من ملف المستخدم وتمرّرها إلى applyAppearance بعد parseAppearance. والنسخة في المتصفّح ذاكرةٌ مؤقتة: ضع APPEARANCE_BOOT_SCRIPT في <head> قبل الرسم فلا تومض اللوحة الافتراضية. وطريقة القراءة والكتابة بين خادم المنصة وخادم المركز — حقل appearance في الرمز الموقّع، و/api/appearance بسرّ المنصة، والمنصة تكتب theme وحده — في docs/naf-appearance.md. الافتراضي «واضح» و«نعناع» والحركة مفعّلة. إعدادات الجهاز تغلب الحساب: تقليل الحركة يوقف الحركة، وتقليل الشفافية يجعل الزجاج معتماً — في naf-theme.css لا هنا. بقع الألوان طبقةٌ ثابتة (body::before) تتحرّك بالتحويل لا بإعادة الرسم، لكن الزجاج فوقها يُعاد تمويهه في كل إطار؛ على جهازٍ ضعيف «حركة الخلفية» مطفأةً تريحه. المصطلحات من naf-terms.md §٩ «الزجاج وألوان الخلفية»."
     },
     {
       "name": "naf-platform-icon",
