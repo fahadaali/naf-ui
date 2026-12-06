@@ -292,6 +292,11 @@ export const COUNT_FORMS = {
   problem: { one: "مشكلة واحدة", two: "مشكلتان", few: "{n} مشكلات", many: "{n} مشكلةً", other: "{n} مشكلة" },
   mainTask: { one: "مهمة رئيسية واحدة", two: "مهمتان رئيسيتان", few: "{n} مهام رئيسية", many: "{n} مهمةً رئيسية", other: "{n} مهمة رئيسية" },
   subtask: { one: "مهمة فرعية واحدة", two: "مهمتان فرعيتان", few: "{n} مهام فرعية", many: "{n} مهمةً فرعية", other: "{n} مهمة فرعية" },
+  month: { one: "شهر واحد", two: "شهران", few: "{n} أشهر", many: "{n} شهراً", other: "{n} شهر" },
+  specializedWork: { one: "عمل متخصّص واحد", two: "عملان متخصّصان", few: "{n} أعمال متخصّصة", many: "{n} عملاً متخصّصاً", other: "{n} عمل متخصّص" },
+  correspondence: { one: "مراسلة واحدة", two: "مراسلتان", few: "{n} مراسلات", many: "{n} مراسلةً", other: "{n} مراسلة" },
+  document: { one: "مستند واحد", two: "مستندان", few: "{n} مستندات", many: "{n} مستنداً", other: "{n} مستند" },
+  hearing: { one: "جلسة واحدة", two: "جلستان", few: "{n} جلسات", many: "{n} جلسةً", other: "{n} جلسة" },
 } satisfies Record<string, CountForms>
 
 /**
