@@ -64,7 +64,7 @@ import {
 //   ?glass=light|medium|clear   ?backdrop=mint|sunset|violet|neutral   ?motion=off
 
 const PLATFORMS: RailPlatform[] = [
-  { id: "manager", name: "إدارة الشركة", href: "#", icon: "briefcase-business" },
+  { id: "manager", name: "إدارة العملاء", href: "#", icon: "briefcase-business" },
   { id: "legal", name: "مستشار ناف", href: "#", icon: "library-big" },
   { id: "marketing", name: "التسويق", href: "#", icon: "radio" },
   { id: "forms", name: "الاستبانات", href: "#", icon: "clipboard-check" },

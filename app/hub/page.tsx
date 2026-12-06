@@ -36,7 +36,7 @@ interface HubPlatform {
 }
 
 const REAL: HubPlatform[] = [
-  { id: "manager", nameAr: "إدارة الشركة", description: null, icon: "briefcase-business", gradToken: "grad-1", state: "available" },
+  { id: "manager", nameAr: "إدارة العملاء", description: null, icon: "briefcase-business", gradToken: "grad-1", state: "available" },
   { id: "legal", nameAr: "مستشار ناف", description: null, icon: "library-big", gradToken: "grad-2", state: "available" },
   { id: "marketing", nameAr: "التسويق", description: null, icon: "radio", gradToken: "grad-3", state: "available" },
   { id: "forms", nameAr: "الاستبانات", description: null, icon: "clipboard-check", gradToken: "grad-4", state: "suspended" },
