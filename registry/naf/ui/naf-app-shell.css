@@ -924,6 +924,7 @@
    ووضعها هنا يعني أن منصةً لا تنساها. */
 
 .naf-rail-item:focus-visible,
+.naf-rail-sheet-item:focus-visible,
 .naf-nav-link:focus-visible,
 .naf-record-more:focus-visible,
 .naf-icon-btn:focus-visible,
@@ -942,6 +943,127 @@
 .naf-content:focus-visible {
   outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+/* ── ورقة المنصات على الجوال ──
+   زرّ «منصات ناف» في الشريط السفلي يفتح ‎<dialog>‎ من أسفل الشاشة فيه كل
+   المنصات أيقوناتٍ بأسمائها. على الحاسب المنصات في الشريط نفسه، فالزرّ
+   مخفيّ ولا تُفتح الورقة. وسطحها سطح الشريط — امتدادٌ له لا زجاج: الزجاج
+   لثلاثة أسطح لا رابع لها (CLAUDE.md §٦). */
+
+.naf-rail-sheet-btn {
+  display: none;
+}
+
+.naf-rail-sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block: auto 0;
+  width: auto;
+  max-width: none;
+  max-height: calc(100dvh - var(--shell-header) - env(safe-area-inset-top));
+  margin: 0;
+  padding: var(--space-3) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border: none;
+  border-start-start-radius: var(--radius-panel);
+  border-start-end-radius: var(--radius-panel);
+  background: var(--rail);
+  color: var(--rail-foreground);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.naf-rail-sheet[open] {
+  animation: naf-rail-sheet-rise var(--motion-enter) var(--motion-ease) both;
+}
+
+.naf-rail-sheet::backdrop {
+  background: var(--overlay);
+}
+
+/* مقبض الورقة — كمقبض لوحة الأقسام حين تصير ورقة. */
+.naf-rail-sheet-body::before {
+  content: '';
+  display: block;
+  width: var(--space-10);
+  height: var(--space-1);
+  margin-inline: auto;
+  margin-block-end: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--rail-line);
+}
+
+.naf-rail-sheet-title {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 600;
+  color: var(--rail-muted);
+}
+
+.naf-rail-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 1.5), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.naf-rail-sheet-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-row);
+  color: var(--rail-muted);
+  text-decoration: none;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.naf-rail-sheet-item:hover {
+  background: var(--rail-active);
+  color: var(--rail-foreground);
+}
+
+.naf-rail-sheet-icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-row);
+  background: var(--rail-active);
+  color: var(--rail-foreground);
+}
+
+/* المنصة الحالية مقلوبة اللون كما في الشريط. */
+.naf-rail-sheet-item[aria-current='page'] {
+  color: var(--rail-foreground);
+}
+
+.naf-rail-sheet-item[aria-current='page'] .naf-rail-sheet-icon {
+  background: var(--rail-foreground);
+  color: var(--rail);
+  box-shadow: var(--shadow-active);
+}
+
+.naf-rail-sheet-name {
+  max-width: 100%;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* الصعود رأسيٌّ فلا يقلبه الاتجاه. */
+@keyframes naf-rail-sheet-rise {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
 }
 
 /* ============================================================
@@ -967,10 +1089,10 @@
   }
 
   /* ── الشريط ينزل أسفل الشاشة ──
-     أربع خانات ثابتة لا تتغيّر بعدد المنصات: «كل المنصات»، والمنصة
-     الحالية، ثم ما في نهاية الشريط (الإشعارات والإعدادات). المنصات
-     الأخرى في «كل المنصات» — خانةٌ لكل منصة لا تتّسع لها 375 بكسل
-     بعد السادسة. ويبقى عرض الأسماء تحت الأيقونات. */
+     خاناتٌ ثابتة لا تتغيّر بعدد المنصات: «كل المنصات»، والمنصة الحالية،
+     و«منصات ناف»، ثم ما في نهاية الشريط (الإشعارات والإعدادات) — خمسٌ
+     على الأكثر. المنصات الأخرى في ورقة «منصات ناف» — خانةٌ لكل منصة لا
+     تتّسع لها 375 بكسل بعد السادسة. ويبقى عرض الأسماء تحت الأيقونات. */
   .naf-rail {
     position: fixed;
     inset-inline: var(--space-3);
@@ -1030,6 +1152,11 @@
 
   .naf-rail-item[aria-current='page'] .naf-rail-tip {
     font-weight: 600;
+  }
+
+  /* «منصات ناف» خانةٌ في الشريط السفلي بعد المنصة الحالية. */
+  .naf-rail-sheet-btn {
+    display: flex;
   }
 
   /* ── اللوحة تصير ورقةً من أسفل الشاشة ──
@@ -1207,7 +1334,12 @@
   .naf-icon-btn,
   .naf-platforms-link,
   .naf-account,
-  .naf-account-menu-item {
+  .naf-account-menu-item,
+  .naf-rail-sheet-item {
     transition: none;
+  }
+
+  .naf-rail-sheet[open] {
+    animation: none;
   }
 }
