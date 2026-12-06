@@ -213,6 +213,8 @@ If a term is missing, add it to `naf-ui` first. Do not coin one locally.
 
 Use the shared formatting library. Never format inline.
 
+A platform with no build step cannot import `naf-format`. It mirrors the function it needs: a copy of the registry function, unchanged — the same names, the same steps, Asia/Riyadh — never a formatter of its own. Each mirrored file opens with a comment naming the function, `naf-format` and the registry version it was copied from, and the mirror is refreshed whenever the platform raises its pin. A mirror that drifts from the registry, or a helper written locally in its place, is drift — the same reason a page rendered without React takes `lucide-static` rather than a hand-copied SVG.
+
 - Western digits always
 - Currency in interfaces: the official Saudi Riyal symbol `U+20C1`, rendered by `Money` from `naf-currency`. An amount input takes the same symbol inside the field, from `RiyalSymbol`, and its label says «المبلغ», never «بالريال». Never the private-use `U+E900`, never the old `﷼` (U+FDFC), never typed into a string by hand.
 - Currency in print, PDF and messaging surfaces (the channels §3 lists): `12,400.00 ر.س`, from `formatSar` in `naf-format`. Those surfaces may be opened by software that does not load the symbol font, and an empty box is worse than an abbreviation. The same fallback appears automatically in the interface if the font fails to load.
