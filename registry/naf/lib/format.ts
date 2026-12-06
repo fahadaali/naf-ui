@@ -194,6 +194,37 @@ export function formatCount(value: number, forms: CountForms): string {
   return form.replace("{n}", isolate(formatNumber(value)))
 }
 
+/** صيغ الواحد والمثنّى بعد «قبل» — مجرورة، لا مرفوعة كما في COUNT_FORMS. */
+const AGO_FORMS = {
+  minute: { one: "دقيقة", two: "دقيقتين" },
+  hour: { one: "ساعة", two: "ساعتين" },
+  day: { one: "يوم", two: "يومين" },
+} as const
+
+/**
+ * الوقت النسبي لما مضى قريباً: «الآن»، «قبل دقيقة»، «قبل دقيقتين»،
+ * «قبل 5 دقائق»، «قبل 11 ساعةً»، «قبل 3 أيام». ما مضى عليه أسبوع فأكثر،
+ * أو ما كان في المستقبل، يعود تاريخاً ووقتاً مطلقين من formatDateTime.
+ *
+ * «قبل» تجرّ ما بعدها، فالواحد والمثنّى من AGO_FORMS لا من COUNT_FORMS
+ * («قبل دقيقتين» لا «قبل دقيقتان»)، والجمع والتمييز من COUNT_FORMS.
+ */
+export function formatRelativeTime(value: Date | string | number, now: Date = new Date()): string {
+  const seconds = Math.floor((now.getTime() - new Date(value).getTime()) / 1000)
+  if (seconds < 0) return formatDateTime(value)
+  if (seconds < 60) return "الآن"
+  const minutes = Math.floor(seconds / 60)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+  const [n, unit] =
+    minutes < 60 ? [minutes, "minute" as const] : hours < 24 ? [hours, "hour" as const] : [days, "day" as const]
+  if (unit === "day" && days >= 7) return formatDateTime(value)
+  const category = PLURAL.select(n)
+  if (category === "one") return `قبل ${AGO_FORMS[unit].one}`
+  if (category === "two") return `قبل ${AGO_FORMS[unit].two}`
+  return `قبل ${formatCount(n, COUNT_FORMS[unit])}`
+}
+
 /**
  * المعدود وحده بلا رقمه، لبطاقة رقمٍ يُعرض فيها العدد كبيراً والمعدود تحته:
  * (14, COUNT_FORMS.day) -> "يوماً"، (3, …) -> "أيام"، (2, …) -> "يومان".
@@ -257,6 +288,10 @@ export const COUNT_FORMS = {
   title: { one: "عنوان واحد", two: "عنوانان", few: "{n} عناوين", many: "{n} عنواناً", other: "{n} عنوان" },
   time: { one: "مرّة واحدة", two: "مرّتان", few: "{n} مرّات", many: "{n} مرّةً", other: "{n} مرّة" },
   row: { one: "صفّ واحد", two: "صفّان", few: "{n} صفوف", many: "{n} صفّاً", other: "{n} صفّ" },
+  tab: { one: "تبويب واحد", two: "تبويبان", few: "{n} تبويبات", many: "{n} تبويباً", other: "{n} تبويب" },
+  problem: { one: "مشكلة واحدة", two: "مشكلتان", few: "{n} مشكلات", many: "{n} مشكلةً", other: "{n} مشكلة" },
+  mainTask: { one: "مهمة رئيسية واحدة", two: "مهمتان رئيسيتان", few: "{n} مهام رئيسية", many: "{n} مهمةً رئيسية", other: "{n} مهمة رئيسية" },
+  subtask: { one: "مهمة فرعية واحدة", two: "مهمتان فرعيتان", few: "{n} مهام فرعية", many: "{n} مهمةً فرعية", other: "{n} مهمة فرعية" },
 } satisfies Record<string, CountForms>
 
 /**

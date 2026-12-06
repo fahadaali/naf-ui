@@ -70,6 +70,7 @@ const PLATFORMS: RailPlatform[] = [
   { id: "forms", name: "الاستبانات", href: "#", icon: "clipboard-check" },
   { id: "accountant", name: "المحاسب", href: "#", icon: "calculator" },
   { id: "reports", name: "التقارير", href: "#", icon: "file-chart-column" },
+  { id: "sheets", name: "أوراق العمل", href: "#", icon: "sheet" },
 ]
 
 // منصاتٌ افتراضية لفحص التوسّع فقط — ليست أسماءً مسجّلة.
