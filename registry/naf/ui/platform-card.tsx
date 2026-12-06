@@ -4,7 +4,7 @@ import { CalendarX, CircleSlash } from "lucide-react"
 import { cn } from "@/registry/naf/lib/utils"
 import { Badge } from "@/registry/naf/ui/badge"
 import { Button } from "@/registry/naf/ui/button"
-import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
+import { PlatformIcon, isPlatformIconKey } from "@/registry/naf/ui/platform-icon"
 
 // بطاقة منصة في شبكة مركز الهوية.
 //
@@ -46,7 +46,9 @@ export interface PlatformCardProps extends React.HTMLAttributes<HTMLDivElement> 
   bannerUrl?: string | null
   /**
    * مفتاح أيقونة المنصة من المجموعة المغلقة (naf-icons.md) — الأيقونة
-   * نفسها التي في شريط المنصات. تظهر حين لا شعار؛ وبدونها حروف الاسم.
+   * نفسها التي في شريط المنصات. حين تُختار تكون هي وجهَ المنصة: يسقط
+   * التدرّج والشعار، وتظهر الأيقونة كبيرةً على سطحٍ محايد. والترويسة وحدها
+   * تتقدّم عليها.
    */
   icon?: string | null
   gradToken: string
@@ -89,6 +91,11 @@ export const PlatformCard = React.forwardRef<HTMLDivElement, PlatformCardProps>(
   ) => {
     const gradientClass =
       GRADIENT_CLASS[gradToken as PlatformGradient] ?? GRADIENT_CLASS["grad-1"]
+    /* الترتيب: الترويسة، ثم الأيقونة، ثم الشعار على التدرّج، ثم الحروف على
+       التدرّج. والأيقونة قبل الشعار لأنها ما يراه القارئ في الشريط — منصةٌ
+       بوجهين، أيقونةٍ هنا وشعارٍ هناك، لا تُعرف أنها واحدة. */
+    const hasIcon = isPlatformIconKey(icon)
+    const header = bannerUrl ? "banner" : hasIcon ? "icon" : "gradient"
     const suspended = state === "suspended"
     const available = state === "available"
 
@@ -115,22 +122,32 @@ export const PlatformCard = React.forwardRef<HTMLDivElement, PlatformCardProps>(
         {/* رأس البطاقة: ترويسةٌ إن رُفعت، وإلا التدرّج ومعه الشعار أو الحروف.
             وارتفاعه ثابت في الحالتين — كان يتبع محتواه فتقصر بطاقةُ الحروف
             عن بطاقة الشعار في الصفّ الواحد، والترويسة تجعل التفاوت صارخاً. */}
-        <div className={cn("h-28 shrink-0", !bannerUrl && gradientClass)}>
-          {bannerUrl ? (
+        <div
+          className={cn(
+            "h-28 shrink-0",
+            header === "gradient" && gradientClass,
+            /* سطحٌ محايد لا تدرّج: الأيقونة وحدها وجهُ المنصة. و`muted` مع
+               `foreground` زوجٌ مضمون في الوضعين. */
+            header === "icon" && "flex items-center justify-center bg-muted text-foreground"
+          )}
+        >
+          {header === "banner" ? (
             /* الوصف فارغ عمداً: اسم المنصة يليها نصّاً، ووصفُها ثانيةً
                يجعل قارئ الشاشة ينطق الاسم مرتين. */
-            <img src={bannerUrl} alt="" className="size-full object-cover" />
+            <img src={bannerUrl ?? undefined} alt="" className="size-full object-cover" />
+          ) : header === "icon" ? (
+            <PlatformIcon icon={icon} name={nameAr} size={48} />
           ) : (
             <div className="flex size-full items-center justify-center">
               {logoUrl ? (
                 <img src={logoUrl} alt="" className="size-16 object-contain" />
               ) : (
-                /* الأيقونة أو الحروف على خانةٍ من السطح العميق لا على التدرّج
-                   مباشرةً: النصّ الأبيض على التدرّجات قيس في الوضع الداكن بين
-                   2.77 و3.56 — دون 4.5. والخانة تحمل تباينها معها أيّاً كان
-                   التدرّج تحتها، وتطابق خانة المنصة في الشريط. */
+                /* الحروف على خانةٍ من السطح العميق لا على التدرّج مباشرةً:
+                   النصّ الأبيض على التدرّجات قيس في الوضع الداكن بين 2.77
+                   و3.56 — دون 4.5. والخانة تحمل تباينها معها أيّاً كان
+                   التدرّج تحتها. */
                 <span className="flex size-14 items-center justify-center rounded-md bg-surface-deep text-surface-deep-foreground">
-                  <PlatformIcon icon={icon} name={nameAr} size={28} className="text-lg" />
+                  <PlatformIcon name={nameAr} size={28} className="text-lg" />
                 </span>
               )}
             </div>
