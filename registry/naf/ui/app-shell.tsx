@@ -304,15 +304,36 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
       return () => window.removeEventListener("pageshow", clear)
     }, [])
 
-    /* ورقة المنصات على الجوال — `<dialog>` أصليّ: يحبس التركيز ويغلقه Esc
-       ويضعه في الطبقة العليا بلا شيفرة، ومنصةٌ تكتب HTML خاماً تكتبه كما هو. */
-    const sheetRef = React.useRef<HTMLDialogElement>(null)
-    const sheetButtonRef = React.useRef<HTMLButtonElement>(null)
+    /* «منصات ناف» على الجوال — قائمةٌ تمتدّ من الزرّ إلى الأعلى بعرضه.
+       كشفٌ لا نافذة: الزرّ يفتحها ويغلقها، ولا غطاء يحجب الصفحة. ويغلقها
+       أيضاً Esc والضغط خارجها واختيار منصة. */
+    const [menuOpen, setMenuOpen] = React.useState(false)
+    const menuRef = React.useRef<HTMLDivElement>(null)
+    const menuButtonRef = React.useRef<HTMLButtonElement>(null)
+    const menuId = React.useId()
     const hasOthers = platforms.some((p) => p.id !== currentId)
 
     function closeSheet() {
-      sheetRef.current?.close()
+      setMenuOpen(false)
     }
+
+    React.useEffect(() => {
+      if (!menuOpen) return
+      function onKey(event: KeyboardEvent) {
+        if (event.key !== "Escape") return
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+      function onPointer(event: PointerEvent) {
+        if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false)
+      }
+      document.addEventListener("keydown", onKey)
+      document.addEventListener("pointerdown", onPointer)
+      return () => {
+        document.removeEventListener("keydown", onKey)
+        document.removeEventListener("pointerdown", onPointer)
+      }
+    }, [menuOpen])
 
     function onPlatformClick(id: string, event: React.MouseEvent<HTMLAnchorElement>) {
       /* اللسان نفسه وحده: ضغطةٌ بزرّ آخر أو بمُعدِّل تفتح لساناً جديداً ويبقى
@@ -349,65 +370,57 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
             />
           ))}
         </div>
-        {/* «منصات ناف» على الجوال وحده: الشريط السفلي لا يتّسع لخانةٍ لكل
-            منصة، فتجمعها ورقةٌ تُفتح من هنا. وعلى الحاسب المنصات في الشريط
-            نفسه، فالزرّ مخفيّ. ولا يظهر حين لا منصة أخرى يُنتقل إليها. */}
-        {hasOthers ? (
-          <button
-            ref={sheetButtonRef}
-            type="button"
-            className="naf-rail-item naf-rail-sheet-btn"
-            aria-haspopup="dialog"
-            onClick={() => sheetRef.current?.showModal()}
-          >
-            <Grip size={24} aria-hidden="true" />
-            <span className="naf-rail-tip">{TERMS.rail}</span>
-          </button>
-        ) : null}
         {children ? <div className="naf-rail-end">{children}</div> : null}
 
+        {/* «منصات ناف» على الجوال وحده، آخرَ خانات الشريط السفلي: الشريط هناك
+            لا يتّسع لخانةٍ لكل منصة. وعلى الحاسب المنصات في الشريط نفسه،
+            فالخانة مخفيّة. ولا تظهر حين لا منصة أخرى يُنتقل إليها. */}
         {hasOthers ? (
-          <dialog
-            ref={sheetRef}
-            className="naf-rail-sheet"
-            aria-label={TERMS.rail}
-            /* النقر على الغطاء — خارج محتوى الورقة — يقع على العنصر نفسه. */
-            onClick={(event) => {
-              if (event.target === event.currentTarget) closeSheet()
-            }}
-            onClose={() => sheetButtonRef.current?.focus()}
-          >
-            <div className="naf-rail-sheet-body">
-              <div className="naf-rail-sheet-title">{TERMS.rail}</div>
-              <ul className="naf-rail-sheet-grid">
-                {platforms.map((platform) => {
-                  const current = platform.id === currentId
-                  return (
-                    <li key={platform.id}>
-                      <a
-                        href={platform.href}
-                        className="naf-rail-sheet-item"
-                        aria-current={current ? "page" : undefined}
-                        onClick={(event) => {
-                          if (current) {
-                            event.preventDefault()
-                            closeSheet()
-                            return
-                          }
-                          onPlatformClick(platform.id, event)
-                        }}
-                      >
-                        <span className="naf-rail-sheet-icon">
-                          <PlatformIcon icon={platform.icon} name={platform.name} />
-                        </span>
-                        <span className="naf-rail-sheet-name">{platform.name}</span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </dialog>
+          <div ref={menuRef} className="naf-rail-platforms">
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="naf-rail-item naf-rail-platforms-btn"
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <Grip size={24} aria-hidden="true" />
+              <span className="naf-rail-tip">{TERMS.rail}</span>
+            </button>
+            <ul
+              id={menuId}
+              className="naf-rail-platforms-panel"
+              aria-label={TERMS.rail}
+              hidden={!menuOpen}
+            >
+              {platforms.map((platform) => {
+                const current = platform.id === currentId
+                return (
+                  <li key={platform.id}>
+                    <a
+                      href={platform.href}
+                      className="naf-rail-platforms-item"
+                      aria-current={current ? "page" : undefined}
+                      onClick={(event) => {
+                        if (current) {
+                          event.preventDefault()
+                          closeSheet()
+                          return
+                        }
+                        onPlatformClick(platform.id, event)
+                      }}
+                    >
+                      <span className="naf-rail-platforms-icon">
+                        <PlatformIcon icon={platform.icon} name={platform.name} />
+                      </span>
+                      <span className="naf-rail-platforms-name">{platform.name}</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         ) : null}
 
         {/* في ‎document.body‎ لا داخل الشريط: طبقةٌ مثبّتة تغطّي المنفذ كلَّه،
