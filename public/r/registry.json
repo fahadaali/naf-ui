@@ -386,6 +386,24 @@
       ]
     },
     {
+      "name": "naf-dialogs",
+      "type": "registry:ui",
+      "title": "نوافذ التأكيد والسؤال والتنبيه",
+      "description": "بدائل confirm وprompt وalert في نافذة المنصة: عنوانٌ هو الفعل، وزرٌّ باسم الفعل، وحقل مبلغ برمز الريال داخله. يُركَّب DialogHost مرّةً في جذر التطبيق.",
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "input",
+        "naf-currency"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/dialogs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "التنبيه",
