@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import "./globals.css"
-import { APPEARANCE_BOOT_SCRIPT } from "@/registry/naf/ui/appearance-settings"
+import { APPEARANCE_BOOT_SCRIPT } from "@/registry/naf/lib/appearance"
 
 export const metadata: Metadata = {
   title: "نظام التصميم الموحّد لشركة ناف",
