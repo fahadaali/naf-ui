@@ -2,6 +2,13 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.28.0 — 2026-12-06
+
+### ميزات
+
+- add --workspace-grid (640) for short cards (`3970b52`)
+- register the media height inside a dialog (`c8d89e4`)
+
 ## 2.27.1 — 2026-12-06
 
 ### إصلاحات
