@@ -5,6 +5,8 @@ import { Bell, Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
 
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
+import { CheckboxGrid } from "@/registry/naf/ui/checkbox-grid"
+import { InstagramMark, LinkedInMark, SnapchatMark, TikTokMark, XMark } from "@/registry/naf/brand/brand-marks"
 import { Composer } from "@/registry/naf/ui/composer"
 import { formatNumber } from "@/registry/naf/lib/format"
 import { DatePicker, DateRangePicker, DateTimePicker } from "@/registry/naf/ui/date-picker"
@@ -78,6 +80,24 @@ export function CheckboxBlock() {
         </label>
       </StateColumn>
     </StateGrid>
+  )
+}
+
+export function CheckboxGridBlock() {
+  const [platforms, setPlatforms] = React.useState<string[]>(["x", "linkedin"])
+  return (
+    <CheckboxGrid
+      legend="المنصات"
+      value={platforms}
+      onValueChange={setPlatforms}
+      options={[
+        { value: "x", label: "إكس", icon: <XMark /> },
+        { value: "linkedin", label: "لينكدإن", icon: <LinkedInMark /> },
+        { value: "instagram", label: "إنستغرام", icon: <InstagramMark /> },
+        { value: "tiktok", label: "تيك توك", icon: <TikTokMark /> },
+        { value: "snapchat", label: "سناب شات", icon: <SnapchatMark />, disabled: true },
+      ]}
+    />
   )
 }
 
