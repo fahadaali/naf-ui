@@ -2,6 +2,13 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.31.0 — 2026-12-06
+
+### ميزات
+
+- --space-16 and the rules for in-between and component sizes (`44b8b74`)
+- --radius-full and the newsletter colour case (`0d08ac8`)
+
 ## 2.30.0 — 2026-12-06
 
 ### ميزات
