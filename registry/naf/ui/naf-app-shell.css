@@ -907,6 +907,7 @@
 
 .naf-page--narrow { max-width: var(--page-narrow); }
 .naf-page--wide { max-width: var(--page-wide); }
+.naf-page--reading { max-width: var(--page-reading); }
 .naf-page--full { max-width: none; }
 
 /* ── الحجاب والدرج ── */
