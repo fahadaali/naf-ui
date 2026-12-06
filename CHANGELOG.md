@@ -2,6 +2,17 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.36.0 — 2026-12-06
+
+### ميزات
+
+- nine more counted nouns; the sync button beside preview (`60eeb73`)
+- required and destructive prompts; a notice may carry an isolated number (`f00ca8b`)
+
+### إصلاحات
+
+- the passing message rises above the mobile bottom rail (`254943c`)
+
 ## 2.35.0 — 2026-12-06
 
 ### ميزات
