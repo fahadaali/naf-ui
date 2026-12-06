@@ -194,6 +194,22 @@ export function formatCount(value: number, forms: CountForms): string {
   return form.replace("{n}", isolate(formatNumber(value)))
 }
 
+/**
+ * المعدود وحده بلا رقمه، لبطاقة رقمٍ يُعرض فيها العدد كبيراً والمعدود تحته:
+ * (14, COUNT_FORMS.day) -> "يوماً"، (3, …) -> "أيام"، (2, …) -> "يومان".
+ *
+ * الفئة كفئة formatCount، والصيغة صيغتها بعد حذف «{n}». إلا الواحد: صيغته
+ * «يوم واحد» تكرّر الرقم الظاهر فوقها، فيأخذ المفرد من صيغة other — «يوم».
+ * والمثنّى يبقى «يومان» كما هو. ولا تُستعمل حيث يقع الرقم والمعدود في سطرٍ
+ * واحد: تلك formatCount.
+ */
+export function formatCountNoun(value: number, forms: CountForms): string {
+  const category = PLURAL.select(value)
+  const form =
+    category === "zero" || category === "one" ? forms.other : forms[category as keyof CountForms]
+  return form.replace("{n}", "").trim()
+}
+
 /** صيغ المعدودات المشتركة — مرآة جدول naf-terms.md «العدد والمعدود». */
 export const COUNT_FORMS = {
   day: { one: "يوم واحد", two: "يومان", few: "{n} أيام", many: "{n} يوماً", other: "{n} يوم" },
