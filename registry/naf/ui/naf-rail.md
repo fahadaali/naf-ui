@@ -136,3 +136,19 @@ picture: https://id.naf.example/api/avatars/<رمز عشوائي>.png
   أول حرف من الاسم.
 - **لا تحفظ المنصة الصورة ولا تنسخها.** تمرّر الرابط إلى `AccountMenu` كما
   هو، فيظهر الاستبدال في كل منصة عند تجديد رمزها.
+- **من أين تقرؤها المنصة:** `naf-auth` من v3.5.0 يضع المطالبات المتحقَّق منها
+  في `context.data.claims` (Pages) و`c.get('claims')` (Hono)، فتعيد واجهة
+  بيانات القارئ `picture: claims?.picture ?? null`.
+- **منصةٌ بلا React** تكتب ما يكتبه `UserAvatar` بالأصناف نفسها: داخل
+  `.naf-avatar` (و`.naf-avatar--lg` للكبيرة) صورةٌ واحدة بلا نصّ بديل —
+  الاسم مكتوبٌ بجوارها، والعنصر كلّه `aria-hidden`:
+
+  ```html
+  <span class="naf-avatar" aria-hidden="true">
+    <img class="naf-avatar-img" alt="" src="…رابط picture…">
+  </span>
+  ```
+
+  وحين تغيب الصورة، أو يقع `error` على الصورة، يحلّ محلّها أول حرف من الاسم
+  نصّاً داخل `.naf-avatar` كما كان. لا صنف جديد ولا تنسيق محلّي: المقاس
+  والقصّ الدائري في `naf-app-shell.css`.
