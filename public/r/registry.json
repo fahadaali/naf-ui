@@ -125,7 +125,7 @@
       "name": "naf-currency",
       "type": "registry:component",
       "title": "رمز الريال السعودي",
-      "description": "الرمز U+20C1 بوزنيه، مستضاف ذاتياً، مع مكوّن المبلغ وبديله النصي ر.س.",
+      "description": "الرمز U+20C1 بوزنيه، مستضاف ذاتياً، مع مكوّن المبلغ Money والرمز وحده RiyalSymbol لحقل الإدخال، وبديلهما النصي ر.س.",
       "dependencies": [
         "@emran-alhaddad/saudi-riyal-font@1.1.0"
       ],
