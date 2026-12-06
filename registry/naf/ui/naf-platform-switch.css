@@ -16,10 +16,10 @@
 
    المُدَد كلها مشتقّة من سلّم الحركة في ‎naf-theme.css‎ — لا مدّة تُكتب
    رقماً هنا:
-     الرحلة بين المركز والمحيط   ضعفُ ‎--motion-rise‎
-     عودة المنصة المفتوحة        ثلاثة أضعاف ‎--motion-rise‎ — أبطأ من خروج
-                                 الجديدة: تُرى وهي تغادر لا تختفي فجأة.
-                                 قرارٌ من صاحب المشروع.
+     خروج المنصة الجديدة إلى المركز   أربعةُ أضعاف ‎--motion-rise‎ (نحو ثانيتين)
+     عودة المنصة المفتوحة إلى موضعها  أربعةُ أضعاف ‎--motion-rise‎ (نحو ثانيتين)
+                                      — تُرى الأيقونتان وهما تتحرّكان لا
+                                      تقفزان. قرارٌ من صاحب المشروع.
      دورة الدائرة الكاملة        ثمانيةُ أضعاف ‎--motion-breath‎
      النبض حول المنصة الجديدة    ‎--motion-breath‎
 
@@ -37,8 +37,8 @@
   --naf-switch-chip: var(--space-12);
   --naf-switch-size: min(78vmin, calc(var(--space-12) * 11));
   --naf-switch-r: calc(var(--naf-switch-size) / 2 - var(--naf-switch-chip) / 2);
-  --naf-switch-travel: calc(var(--motion-rise) * 2);
-  --naf-switch-leave: calc(var(--motion-rise) * 3);
+  --naf-switch-travel: calc(var(--motion-rise) * 4);
+  --naf-switch-leave: calc(var(--motion-rise) * 4);
   --naf-switch-turn: calc(var(--motion-breath) * 8);
   /* الأيقونة في المركز أكبر منها على المحيط — المقياس لا مقاسٌ ثانٍ. */
   --naf-switch-focus: 2.25;
