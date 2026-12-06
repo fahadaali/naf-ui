@@ -24,7 +24,8 @@ const NOTICE_MS = 4000
 export type NoticeTone = "success" | "error"
 
 interface Notice {
-  text: string
+  /** نصٌّ، أو نصٌّ فيه رقمٌ معزول: «تمت المزامنة — عدد الحسابات: <bdi>N</bdi>». سطرٌ واحد. */
+  text: React.ReactNode
   tone: NoticeTone
 }
 
@@ -32,7 +33,7 @@ export function useNotice() {
   const [notice, setNotice] = React.useState<Notice | null>(null)
   const timer = React.useRef<number | undefined>(undefined)
 
-  const show = React.useCallback((text: string, tone: NoticeTone) => {
+  const show = React.useCallback((text: React.ReactNode, tone: NoticeTone) => {
     window.clearTimeout(timer.current)
     setNotice({ text, tone })
     timer.current = window.setTimeout(() => setNotice(null), NOTICE_MS)
