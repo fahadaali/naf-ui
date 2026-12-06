@@ -883,7 +883,11 @@
    العرض الذي تصير عنده المساحة أعمدةً واحد: ‎--workspace-columns‎ (896).
    وفي CSS العادي يُكتب رقماً — ‎@container naf-workspace (width >= 56rem)‎ —
    لأن استعلام الحاوية لا يقرأ var() كاستعلام الوسائط، ويشير تعليقه إلى هذا
-   السطر. وفي Tailwind ‎@workspace-columns:grid-cols-3‎. */
+   السطر. وفي Tailwind ‎@workspace-columns:grid-cols-3‎.
+
+   والنافذة استثناءٌ واحد: تُرسم خارج ‎.naf-content‎ فلا يطابقها استعلام
+   الحاوية أبداً، وعرضها يتبع الشاشة أصلاً. فالأعمدة داخل نافذة تُفتح عند
+   نقطة الانكسار ‎@media (width >= 900px)‎ أعلاه. */
 .naf-content {
   flex: 1;
   min-width: 0;
