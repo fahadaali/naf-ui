@@ -17,7 +17,8 @@ import { Alert } from "@/registry/naf/ui/alert"
  *   بهدوء — كما في `FieldMessage`، وبأيقونتيه: `Check` و`CircleAlert`.
  *
  * في طبقةٍ ثابتة أسفل الشاشة لا في موضعها من الصفحة: خطأ الحفظ يقع والنموذج
- * مفتوح، ورسالةٌ في الصفحة تحت النافذة لا تُرى. */
+ * مفتوح، ورسالةٌ في الصفحة تحت النافذة لا تُرى. وحاشيتها `.naf-notice-layer`
+ * من `naf-app-shell.css`: على الجوال ترتفع فوق الشريط السفلي ولا تحجبه. */
 
 const NOTICE_MS = 4000
 
@@ -43,7 +44,7 @@ export function useNotice() {
 
   const view = notice
     ? createPortal(
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-4">
+        <div className="naf-notice-layer pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center">
           <Alert
             variant={notice.tone === "error" ? "destructive" : "success"}
             role={notice.tone === "error" ? "alert" : "status"}

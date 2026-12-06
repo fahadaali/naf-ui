@@ -412,7 +412,8 @@
         "lucide-react@1.27.0"
       ],
       "registryDependencies": [
-        "alert"
+        "alert",
+        "naf-app-shell"
       ],
       "files": [
         {
