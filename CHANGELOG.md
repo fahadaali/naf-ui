@@ -2,6 +2,12 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.39.0 — 2026-12-06
+
+### ميزات
+
+- formatWeekday; reports follow-ups and the WhatsApp report message exception (`795aef5`)
+
 ## 2.38.0 — 2026-12-06
 
 ### ميزات
