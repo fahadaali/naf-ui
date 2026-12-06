@@ -23,6 +23,7 @@ const twMerge = extendTailwindMerge({
         "dialog-default",
         "dialog-wide",
         "workspace-columns",
+        "workspace-grid",
       ],
       // w-* h-* max-h-* p-* gap-* …
       spacing: [
