@@ -741,6 +741,22 @@
   /* نصّ على خلفية soft يأخذ الرمز strong لا الأساسي — §٦ */
   background: var(--primary-soft);
   color: var(--primary-strong);
+  overflow: hidden;
+}
+
+/* الصورة الشخصية تملأ الدائرة وتُقصّ إليها — مربّعةٌ مرفوعة، لكن صورةً
+   قديمة بغير نسبة لا تتمدّد. */
+.naf-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* حيث يُعرض الحساب نفسه — الملف الشخصي والتحية في شبكة المنصات. */
+.naf-avatar--lg {
+  width: calc(var(--space-12) * 2);
+  height: calc(var(--space-12) * 2);
+  font-size: var(--text-3xl);
 }
 
 /* الاسم والدرجة يختفيان دون نقطة الانكسار: الأحرف الأولى تكفي

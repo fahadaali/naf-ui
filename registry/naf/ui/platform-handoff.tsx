@@ -2,7 +2,7 @@ import * as React from "react"
 import { LoaderCircle } from "lucide-react"
 
 import { cn } from "@/registry/naf/lib/utils"
-import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
+import { PlatformIcon, isPlatformIconKey } from "@/registry/naf/ui/platform-icon"
 
 // طبقة الانتقال إلى المنصة — تغطّي شبكة المنصات من ضغط «دخول» إلى أن
 // تفتح المنصةُ صفحتَها.
@@ -48,6 +48,8 @@ export interface PlatformHandoffProps extends React.HTMLAttributes<HTMLDivElemen
 export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffProps>(
   ({ nameAr, phrase, logoUrl, icon, gradToken, className, ...props }, ref) => {
     const gradientClass = GRADIENT_CLASS[gradToken ?? ""] ?? GRADIENT_CLASS["grad-1"]
+    /* كالبطاقة: الأيقونة المختارة وجهُ المنصة، فلا تدرّج تحتها. */
+    const hasIcon = isPlatformIconKey(icon)
 
     return (
       <div
@@ -73,25 +75,33 @@ export const PlatformHandoff = React.forwardRef<HTMLDivElement, PlatformHandoffP
         <div className="naf-handoff-rise flex w-full max-w-sm flex-col items-center gap-5 rounded-lg bg-card p-8 text-center shadow-elevated">
           {/* رقعة المنصة المقصودة بتدرّجها وشعارها — الصورةُ نفسها التي
               ضغطها القارئ قبل لحظة، فيرى أنه ذاهبٌ إلى ما قصد. */}
-          <span
-            aria-hidden="true"
-            className={cn(
-              "naf-handoff-breath flex size-20 shrink-0 items-center justify-center rounded-md",
-              gradientClass,
-              "text-surface-deep-foreground"
-            )}
-          >
-            {logoUrl ? (
-              <img src={logoUrl} alt="" className="size-12 object-contain" />
-            ) : (
-              /* السطح العميق نفسه الذي في رأس البطاقة: النصّ الأبيض على
-                 التدرّج مباشرةً دون 4.5 في الوضع الداكن. وزاويته أصغر من خانة
-                 البطاقة لأنها هنا داخل مربّعٍ مدوَّر لا على البطاقة نفسها. */
-              <span className="flex size-14 items-center justify-center rounded-sm bg-surface-deep text-surface-deep-foreground">
-                <PlatformIcon icon={icon} name={nameAr} size={28} className="text-lg" />
-              </span>
-            )}
-          </span>
+          {hasIcon ? (
+            <span
+              aria-hidden="true"
+              className="naf-handoff-breath flex size-20 shrink-0 items-center justify-center rounded-md bg-muted text-foreground"
+            >
+              <PlatformIcon icon={icon} name={nameAr} size={40} />
+            </span>
+          ) : (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "naf-handoff-breath flex size-20 shrink-0 items-center justify-center rounded-md",
+                gradientClass,
+                "text-surface-deep-foreground"
+              )}
+            >
+              {logoUrl ? (
+                <img src={logoUrl} alt="" className="size-12 object-contain" />
+              ) : (
+                /* السطح العميق نفسه الذي في رأس البطاقة: النصّ الأبيض على
+                   التدرّج مباشرةً دون 4.5 في الوضع الداكن. */
+                <span className="flex size-14 items-center justify-center rounded-sm bg-surface-deep text-surface-deep-foreground">
+                  <PlatformIcon name={nameAr} size={28} className="text-lg" />
+                </span>
+              )}
+            </span>
+          )}
 
           {/* الاسم قد يأتي لاتينياً أو يحمل رقماً فيقلب ترتيب الجملة
               حوله — يُعزل بـ<bdi>، قاعدة §٥ من naf-terms.md. */}

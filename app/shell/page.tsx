@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 
 import "@/registry/naf/ui/naf-app-shell.css"
+import "@/registry/naf/ui/naf-platform-switch.css"
 import { NafLogo } from "@/registry/naf/brand/naf-logo"
 import { formatDayHeading, formatNumber, formatPercent, formatTime } from "@/registry/naf/lib/format"
 import {

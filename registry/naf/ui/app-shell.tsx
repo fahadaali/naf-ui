@@ -1,10 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { ChevronDown, ChevronLeft, House, LogOut, Menu, PanelRight } from "lucide-react"
 
 import { cn } from "@/registry/naf/lib/utils"
 import { PlatformIcon } from "@/registry/naf/ui/platform-icon"
+import { PlatformSwitch } from "@/registry/naf/ui/platform-switch"
 import { ThemeToggle, type ThemeChoice } from "@/registry/naf/ui/theme-toggle"
 
 // هيكل ناف الموحّد بطبقاته الثلاث (naf-terms.md §٢):
@@ -289,32 +291,66 @@ export interface RailProps extends React.HTMLAttributes<HTMLElement> {
  * شريطاً سفلياً بأربع خانات: كل المنصات، والمنصة الحالية، وما في نهايته.
  */
 export const Rail = React.forwardRef<HTMLElement, RailProps>(
-  ({ homeHref, platforms, currentId, mark, children, className, ...props }, ref) => (
-    <nav ref={ref} className={cn("naf-rail", className)} aria-label={TERMS.rail} {...props}>
-      <div className="naf-rail-start">
-        {mark ? <div className="naf-rail-mark">{mark}</div> : null}
-        {homeHref ? (
-          <RailItem
-            href={homeHref}
-            label={TERMS.allPlatforms}
-            icon={<House size={24} aria-hidden="true" />}
-          />
-        ) : null}
-      </div>
-      <div className="naf-rail-list">
-        {platforms.map((platform) => (
-          <RailItem
-            key={platform.id}
-            href={platform.href}
-            label={platform.name}
-            current={platform.id === currentId}
-            icon={<PlatformIcon icon={platform.icon} name={platform.name} />}
-          />
-        ))}
-      </div>
-      {children ? <div className="naf-rail-end">{children}</div> : null}
-    </nav>
-  )
+  ({ homeHref, platforms, currentId, mark, children, className, ...props }, ref) => {
+    /* المنصة التي يجري الانتقال إليها. طبقة التنقّل تُعرض ولا تعترض: الرابط
+       لا يُلغى، فالتحويلة تنطلق في لحظة الضغط والطبقة تغطّي انتظارها. */
+    const [switchTo, setSwitchTo] = React.useState<string | null>(null)
+
+    /* العودة بزرّ الرجوع تستعيد الصفحة من كاش المتصفّح والطبقة عليها، ولا
+       شيء يزيلها — `pageshow` يقع في الاستعادة كما يقع في التحميل الأول. */
+    React.useEffect(() => {
+      const clear = () => setSwitchTo(null)
+      window.addEventListener("pageshow", clear)
+      return () => window.removeEventListener("pageshow", clear)
+    }, [])
+
+    function onPlatformClick(id: string, event: React.MouseEvent<HTMLAnchorElement>) {
+      /* اللسان نفسه وحده: ضغطةٌ بزرّ آخر أو بمُعدِّل تفتح لساناً جديداً ويبقى
+         القارئ هنا، وطبقةٌ تظهر له عندئذٍ لا شيء يزيلها. والمنصة المفتوحة
+         نفسها لا انتقال إليها. */
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (id === currentId) return
+      setSwitchTo(id)
+    }
+
+    return (
+      <nav ref={ref} className={cn("naf-rail", className)} aria-label={TERMS.rail} {...props}>
+        <div className="naf-rail-start">
+          {mark ? <div className="naf-rail-mark">{mark}</div> : null}
+          {homeHref ? (
+            <RailItem
+              href={homeHref}
+              label={TERMS.allPlatforms}
+              icon={<House size={24} aria-hidden="true" />}
+            />
+          ) : null}
+        </div>
+        <div className="naf-rail-list">
+          {platforms.map((platform) => (
+            <RailItem
+              key={platform.id}
+              href={platform.href}
+              label={platform.name}
+              current={platform.id === currentId}
+              icon={<PlatformIcon icon={platform.icon} name={platform.name} />}
+              onClick={(event) => onPlatformClick(platform.id, event)}
+            />
+          ))}
+        </div>
+        {children ? <div className="naf-rail-end">{children}</div> : null}
+
+        {/* في ‎document.body‎ لا داخل الشريط: طبقةٌ مثبّتة تغطّي المنفذ كلَّه،
+            وأبٌ ذو `filter` أو `transform` يجعلها تُقاس منه لا من المنفذ. */}
+        {switchTo
+          ? createPortal(
+              <PlatformSwitch platforms={platforms} fromId={currentId} toId={switchTo} />,
+              document.body
+            )
+          : null}
+      </nav>
+    )
+  }
 )
 Rail.displayName = "Rail"
 
@@ -566,6 +602,11 @@ export interface AccountMenuProps {
   email?: string
   /** درجة الصلاحية كما هي مسجّلة في naf-terms.md — لا تُصاغ هنا. */
   role?: string
+  /**
+   * رابط الصورة الشخصية كما يعطيه المركز — مطالبة `picture` في رمز الدخول
+   * (docs/naf-rail.md «الصورة الشخصية»). فارغاً يظهر أول حرف من الاسم.
+   */
+  avatarUrl?: string | null
   /** بنود تخصّ المنصة، بأيقوناتها المسجّلة. تُعرض فوق الخروج. */
   items?: AccountMenuItem[]
   /**
@@ -589,6 +630,44 @@ function initial(name: string): string {
   return Array.from(name.trim())[0] ?? "؟"
 }
 
+export interface UserAvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
+  /** اسم صاحب الحساب — مصدر الحرف حين لا صورة أو تتعذّر. */
+  name?: string | null
+  /** رابط الصورة الشخصية من المركز. */
+  src?: string | null
+  /** `md` في الترويسة، و`lg` حيث يُعرض الحساب نفسه — الملف الشخصي والتحية. */
+  size?: "md" | "lg"
+}
+
+/**
+ * الصورة الشخصية، أو أول حرف من الاسم بديلاً عنها. زخرفيةٌ دائماً: الاسم
+ * يُقرأ نصّاً بجوارها، فلا وصف للصورة.
+ *
+ * صورةٌ تتعذّر — حُذفت أو انقطع الاتصال — تسقط إلى الحرف لا إلى رمزٍ مكسور.
+ */
+export const UserAvatar = React.forwardRef<HTMLSpanElement, UserAvatarProps>(
+  ({ name, src, size = "md", className, ...props }, ref) => {
+    const [failed, setFailed] = React.useState(false)
+    React.useEffect(() => setFailed(false), [src])
+    const shown = name?.trim() || TERMS.noName
+    return (
+      <span
+        ref={ref}
+        aria-hidden="true"
+        className={cn("naf-avatar", size === "lg" && "naf-avatar--lg", className)}
+        {...props}
+      >
+        {src && !failed ? (
+          <img src={src} alt="" className="naf-avatar-img" onError={() => setFailed(true)} />
+        ) : (
+          initial(shown)
+        )}
+      </span>
+    )
+  }
+)
+UserAvatar.displayName = "UserAvatar"
+
 /**
  * قائمة الحساب: الهوية والمظهر وبنود المنصة ثم تسجيل الخروج.
  *
@@ -600,6 +679,7 @@ export function AccountMenu({
   name,
   email,
   role,
+  avatarUrl,
   items = [],
   theme,
   onThemeChange,
@@ -645,9 +725,7 @@ export function AccountMenu({
         aria-label={TERMS.account}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="naf-avatar" aria-hidden="true">
-          {initial(shown)}
-        </span>
+        <UserAvatar name={shown} src={avatarUrl} />
         {/* الاسم وحده في الترويسة — لا الدور ولا البريد.
             كانت الخمس تعرض ثلاثة أشياء مختلفة في هذا الموضع: اثنتان
             الاسمَ ودرجتَه، واثنتان البريد، وواحدة البريد ودرجته. فمن
