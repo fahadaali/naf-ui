@@ -2,6 +2,13 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.41.0 — 2026-12-07
+
+### ميزات
+
+- add formatRelativeTime and register the NAF-Sheets texts (`3d2d948`)
+- register the NAF-Sheets identity, sync states and count forms (`7e278ee`)
+
 ## 2.40.0 — 2026-12-06
 
 ### ميزات
