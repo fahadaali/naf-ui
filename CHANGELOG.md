@@ -2,6 +2,18 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.42.1 — 2026-12-07
+
+### إصلاحات
+
+- formatWeekday تجتاز فحص noUncheckedIndexedAccess (`d7fd146`)
+
+## 2.42.0 — 2026-12-07
+
+### ميزات
+
+- add the skip link to AppShell and flip Undo2 in RTL (`687d899`)
+
 ## 2.41.0 — 2026-12-07
 
 ### ميزات
