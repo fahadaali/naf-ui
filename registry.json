@@ -698,6 +698,24 @@
       ]
     },
     {
+      "name": "checkbox-grid",
+      "type": "registry:ui",
+      "title": "شبكة الاختيار المتعدد",
+      "description": "اختيار عدّة عناصر من قائمة قصيرة: أعمدة متساوية لا تضيق عن 44 خطوة، وخانة بارتفاع md فيها Checkbox ثم الأيقونة ثم الاسم، والمختارة بالحدّ والسطح والنص معاً.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "naf-theme",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/naf/ui/checkbox-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "منتقي التاريخ",
