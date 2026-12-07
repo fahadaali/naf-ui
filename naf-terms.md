@@ -6650,7 +6650,7 @@
 | المفتاح | النص | الوسم |
 |---|---|---|
 | `card.wallet.title` | المحفظة | P |
-| `card.wallet.addApple` / `addGoogle` | إضافة إلى Apple Wallet / إضافة إلى Google Wallet | P |
+| `card.wallet.addApple` / `addGoogle` | إضافة إلى Apple Wallet / الإضافة إلى محفظة Google | P — الاسم المقروء للشارة الرسمية، وهو نصّها المرسوم نفسه (WCAG 2.5.3) |
 | `card.wallet.notConfigured` | إضافة البطاقة إلى المحفظة غير مهيّأة بعد. تكمل الموارد البشرية إعدادها. | P |
 | `card.wallet.hint` | تتحدّث البطاقة في محفظتك تلقائياً عند تغيّر بياناتك. | P |
 | `card.wallet.description` | بطاقة العمل | P |
@@ -6662,6 +6662,13 @@
 | `card.wallet.notify.none` / `tooLong` | لا بطاقات نشطة لهذا الاختيار. / الإشعار حتى 150 حرفاً. | P |
 | `card.wallet.notify.history` / `recipients` / `empty` | الإشعارات السابقة / المستلمون / لم يُرسل إشعار بعد. اكتب الأول أعلاه. | P |
 | `card.wallet.status.*` | حال الربط · مضبوطة · غير مضبوطة · تُضاف الشهادات والمفاتيح أسراراً في Cloudflare، لا في الكود. | P |
+
+- **قرار المالك — شارتا المحفظتين الرسميتان.** في شاشة «بطاقتي» في `naf-hr` وحدها، بجانب معاينة بطاقة المحفظة، يحلّ محلَّ الزرّين النصّيين الشارتان الرسميتان، وكلٌّ منهما رابطٌ إلى مسار الإضافة:
+  - Apple: ‏`AR_Add_to_Apple_Wallet_RGB_101421.svg` من حزمة «Add to Apple Wallet» الرسمية، نزّلها المالك بعد قبوله Apple Wallet Marketing Artwork License بصفته ممثل حساب المطوّرين. نصّها المرسوم «إضافة إلى / Apple Wallet»، وإطارها الرمادي يجعلها صالحة على الفاتح والداكن، فملفٌّ واحد للوضعين.
+  - Google: ‏`ar_add_to_google_wallet_add-wallet-badge.svg` (الشكل ذو السطرين، اختيار المالك) من حزمة Google الرسمية. نصّها المرسوم «الإضافة إلى / محفظة Google»، سوداء بإطار رمادي تصلح للوضعين.
+  - تُستعمل كما وردت بلا أي تعديل — لا لون ولا نصّ ولا قصّ — شرطاً من Apple وGoogle. وهما ملفّا صورة يحملان ألوانهما، فهما من علامات الجهات الخارجية في CLAUDE.md §1 كعلامات `--brand-*`: لا تُرسمان بالرموز، ولا يُستعار لونهما لغيرهما.
+  - الارتفاع 48 بكسل، وهو ارتفاع التحكّم `lg` وأدنى ما تقبله Google، والعرض يتبع نسبة الملف. وحولهما `--space-2` على الأقل (Google ‏8dp، وApple عُشر الارتفاع).
+  - الاسم المقروء لكلٍّ منهما نصُّ الشارة المرسوم نفسه: `card.wallet.addApple` و`card.wallet.addGoogle` أعلاه. وحلقة التركيز على الرابط هي الحلقة الواحدة المسجّلة. ولا أيقونة `Wallet` في الزرّين (naf-icons.md).
 
 ### ١٦-٨ لوحة التحكم حسب الدور
 
@@ -6775,8 +6782,8 @@
 | `card.scan.hint` | حتى \u206810\u2069 صور في المرة. تُقرأ ثم تُحذف ولا تُحفظ، وتراجع ما قُرئ قبل الحفظ. | P |
 | `card.scan.tooMany` | حتى \u206810\u2069 صور في المرة. | P |
 | `card.scan.badImage` | الصور \u2068PNG\u2069 أو \u2068JPEG\u2069 أو \u2068WEBP\u2069 حتى \u20685\u2069 ميجابايت للصورة. | P |
-| `card.wallet.addApple` | إضافة إلى \u2068Apple Wallet\u2069 | P — بديل نصّي حتى تُعتمد شارة Apple الرسمية |
-| `card.wallet.addGoogle` | إضافة إلى \u2068Google Wallet\u2069 | P — بديل نصّي حتى تُعتمد شارة Google الرسمية |
+| `card.wallet.addApple` | إضافة إلى \u2068Apple Wallet\u2069 | P |
+| `card.wallet.addGoogle` | الإضافة إلى محفظة \u2068Google\u2069 | P |
 | `card.wallet.notify.tooLong` | الإشعار حتى \u2068150\u2069 حرفاً. | P |
 | `card.wallet.status.apple` | \u2068Apple Wallet\u2069 | P |
 | `card.wallet.status.google` | \u2068Google Wallet\u2069 | P |
