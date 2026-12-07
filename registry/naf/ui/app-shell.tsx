@@ -302,8 +302,14 @@ export interface RailProps extends React.HTMLAttributes<HTMLElement> {
  */
 export const Rail = React.forwardRef<HTMLElement, RailProps>(
   ({ homeHref, platforms, currentId, mark, children, className, ...props }, ref) => {
-    /* المنصة التي يجري الانتقال إليها. طبقة التنقّل تُعرض ولا تعترض: الرابط
-       لا يُلغى، فالتحويلة تنطلق في لحظة الضغط والطبقة تغطّي انتظارها. */
+    /* المنصة التي يجري الانتقال إليها. والتحويلة تنطلق بعد أول رسمٍ للطبقة
+       لا في لحظة الضغط — إطاران، نحو ثلاثين جزءاً من الثانية، لا يُريان.
+
+       كانت تنطلق في لحظة الضغط والرابط يبقى رابطاً، فتسابق الطبقةَ إلى
+       الشاشة. وفي تطبيق ناف للآيفون — عرض ويبٍ واحد بجلسةٍ محفوظة — يصل
+       التنقّل أسرع من المتصفّح، فكانت الصفحة الجديدة تُفتح قبل أن تُرسم
+       الطبقة أصلاً، أو في منتصف حركتها. والانتظار بعدها لا يُطال: الطبقة
+       تغطّي ما بقي منه كما كانت. قرارٌ من صاحب المشروع. */
     const [switchTo, setSwitchTo] = React.useState<string | null>(null)
 
     /* العودة بزرّ الرجوع تستعيد الصفحة من كاش المتصفّح والطبقة عليها، ولا
@@ -345,15 +351,25 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
       }
     }, [menuOpen])
 
-    function onPlatformClick(id: string, event: React.MouseEvent<HTMLAnchorElement>) {
+    function onPlatformClick(
+      id: string,
+      href: string,
+      event: React.MouseEvent<HTMLAnchorElement>
+    ) {
       /* اللسان نفسه وحده: ضغطةٌ بزرّ آخر أو بمُعدِّل تفتح لساناً جديداً ويبقى
          القارئ هنا، وطبقةٌ تظهر له عندئذٍ لا شيء يزيلها. والمنصة المفتوحة
          نفسها لا انتقال إليها. */
       if (event.defaultPrevented || event.button !== 0) return
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       if (id === currentId) return
+      event.preventDefault()
       closeSheet()
       setSwitchTo(id)
+      /* إطاران لا واحد: الأول يُرسم فيه ما كتبه React، والثاني يبدأ بعد أن
+         بلغ ذلك الرسمُ الشاشة. فلا تبدأ التحويلة إلا والطبقة وحركتها قائمتان. */
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => window.location.assign(href))
+      )
     }
 
     return (
@@ -376,7 +392,7 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
               label={platform.name}
               current={platform.id === currentId}
               icon={<PlatformIcon icon={platform.icon} name={platform.name} />}
-              onClick={(event) => onPlatformClick(platform.id, event)}
+              onClick={(event) => onPlatformClick(platform.id, platform.href, event)}
             />
           ))}
         </div>
@@ -418,7 +434,7 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
                           closeSheet()
                           return
                         }
-                        onPlatformClick(platform.id, event)
+                        onPlatformClick(platform.id, platform.href, event)
                       }}
                     >
                       <span className="naf-rail-platforms-icon">
