@@ -1,10 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { Bell, Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
+import { Bell, Bold, Download, Link2Off, Paperclip, Trash2, Upload } from "lucide-react"
 
+import { Badge } from "@/registry/naf/ui/badge"
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
+import { CheckboxGrid } from "@/registry/naf/ui/checkbox-grid"
+import { InstagramMark, LinkedInMark, SnapchatMark, TikTokMark, XMark } from "@/registry/naf/brand/brand-marks"
 import { Composer } from "@/registry/naf/ui/composer"
 import { formatNumber } from "@/registry/naf/lib/format"
 import { DatePicker, DateRangePicker, DateTimePicker } from "@/registry/naf/ui/date-picker"
@@ -78,6 +81,35 @@ export function CheckboxBlock() {
         </label>
       </StateColumn>
     </StateGrid>
+  )
+}
+
+export function CheckboxGridBlock() {
+  const [platforms, setPlatforms] = React.useState<string[]>(["x", "linkedin"])
+  return (
+    <CheckboxGrid
+      legend="المنصات"
+      value={platforms}
+      onValueChange={setPlatforms}
+      options={[
+        { value: "x", label: "إكس", icon: <XMark /> },
+        { value: "linkedin", label: "لينكدإن", icon: <LinkedInMark /> },
+        { value: "instagram", label: "إنستغرام", icon: <InstagramMark /> },
+        { value: "tiktok", label: "تيك توك", icon: <TikTokMark /> },
+        {
+          value: "snapchat",
+          label: "سناب شات",
+          icon: <SnapchatMark />,
+          disabled: true,
+          trailing: (
+            <Badge>
+              <Link2Off aria-hidden />
+              غير مربوط
+            </Badge>
+          ),
+        },
+      ]}
+    />
   )
 }
 

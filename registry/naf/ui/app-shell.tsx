@@ -42,6 +42,8 @@ const TERMS = {
   expandPanel: "إظهار اللوحة",
   /** حسابٌ بلا اسم مسجَّل. لا البريد مكانه — naf-terms.md §١٠. */
   noName: "مستخدم",
+  /** رابط التخطّي، أوّل ما يبلغه المفتاح Tab — naf-terms.md. */
+  skipToContent: "تخطٍّ إلى المحتوى",
 }
 
 /* ── حالة الدرج ── */
@@ -94,6 +96,9 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
 // على الخادم لا رسم يُسبق، وuseLayoutEffect فيه يُنذر بلا فائدة.
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
+
+/** هدف رابط التخطّي. منصةٌ تعطي `AppContent` معرّفاً آخر تفقد الرابط. */
+const CONTENT_ID = "naf-content"
 
 export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
   ({ fixed = false, defaultCollapsed, className, children, ...props }, ref) => {
@@ -200,6 +205,11 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
           )}
           {...props}
         >
+          {/* أوّل ما يبلغه المفتاح Tab: يتجاوز الشريط واللوحة إلى المحتوى.
+              مخفيّ حتى يُركَّز، وهدفه `AppContent` بمعرّفه. */}
+          <a href={`#${CONTENT_ID}`} className="naf-skip-link">
+            {TERMS.skipToContent}
+          </a>
           {children}
         </div>
       </ShellContext.Provider>
@@ -292,8 +302,14 @@ export interface RailProps extends React.HTMLAttributes<HTMLElement> {
  */
 export const Rail = React.forwardRef<HTMLElement, RailProps>(
   ({ homeHref, platforms, currentId, mark, children, className, ...props }, ref) => {
-    /* المنصة التي يجري الانتقال إليها. طبقة التنقّل تُعرض ولا تعترض: الرابط
-       لا يُلغى، فالتحويلة تنطلق في لحظة الضغط والطبقة تغطّي انتظارها. */
+    /* المنصة التي يجري الانتقال إليها. والتحويلة تنطلق بعد أول رسمٍ للطبقة
+       لا في لحظة الضغط — إطاران، نحو ثلاثين جزءاً من الثانية، لا يُريان.
+
+       كانت تنطلق في لحظة الضغط والرابط يبقى رابطاً، فتسابق الطبقةَ إلى
+       الشاشة. وفي تطبيق ناف للآيفون — عرض ويبٍ واحد بجلسةٍ محفوظة — يصل
+       التنقّل أسرع من المتصفّح، فكانت الصفحة الجديدة تُفتح قبل أن تُرسم
+       الطبقة أصلاً، أو في منتصف حركتها. والانتظار بعدها لا يُطال: الطبقة
+       تغطّي ما بقي منه كما كانت. قرارٌ من صاحب المشروع. */
     const [switchTo, setSwitchTo] = React.useState<string | null>(null)
 
     /* العودة بزرّ الرجوع تستعيد الصفحة من كاش المتصفّح والطبقة عليها، ولا
@@ -335,15 +351,25 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
       }
     }, [menuOpen])
 
-    function onPlatformClick(id: string, event: React.MouseEvent<HTMLAnchorElement>) {
+    function onPlatformClick(
+      id: string,
+      href: string,
+      event: React.MouseEvent<HTMLAnchorElement>
+    ) {
       /* اللسان نفسه وحده: ضغطةٌ بزرّ آخر أو بمُعدِّل تفتح لساناً جديداً ويبقى
          القارئ هنا، وطبقةٌ تظهر له عندئذٍ لا شيء يزيلها. والمنصة المفتوحة
          نفسها لا انتقال إليها. */
       if (event.defaultPrevented || event.button !== 0) return
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       if (id === currentId) return
+      event.preventDefault()
       closeSheet()
       setSwitchTo(id)
+      /* إطاران لا واحد: الأول يُرسم فيه ما كتبه React، والثاني يبدأ بعد أن
+         بلغ ذلك الرسمُ الشاشة. فلا تبدأ التحويلة إلا والطبقة وحركتها قائمتان. */
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => window.location.assign(href))
+      )
     }
 
     return (
@@ -366,7 +392,7 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
               label={platform.name}
               current={platform.id === currentId}
               icon={<PlatformIcon icon={platform.icon} name={platform.name} />}
-              onClick={(event) => onPlatformClick(platform.id, event)}
+              onClick={(event) => onPlatformClick(platform.id, platform.href, event)}
             />
           ))}
         </div>
@@ -408,7 +434,7 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
                           closeSheet()
                           return
                         }
-                        onPlatformClick(platform.id, event)
+                        onPlatformClick(platform.id, platform.href, event)
                       }}
                     >
                       <span className="naf-rail-platforms-icon">
@@ -903,9 +929,11 @@ export interface AppContentProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 export const AppContent = React.forwardRef<HTMLElement, AppContentProps>(
-  ({ flush = false, className, ...props }, ref) => (
+  ({ flush = false, className, id = CONTENT_ID, ...props }, ref) => (
     <main
       ref={ref}
+      id={id}
+      tabIndex={-1}
       className={cn("naf-content", flush && "naf-content--flush", className)}
       {...props}
     />

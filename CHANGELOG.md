@@ -2,6 +2,126 @@
 
 يُولَّد آلياً من أوصاف الالتزامات. لا يُحرَّر يدوياً.
 
+## 2.48.1 — 2026-12-07
+
+### إصلاحات
+
+- طبقة التنقّل بين المنصات تتمّ قبل أن يقطعها التنقّل السريع (`cd3f7b7`)
+
+## 2.48.0 — 2026-12-07
+
+### ميزات
+
+- شريحة أرقام قصة المشروع الفارغة تسقط مع فاصلها (`9915672`)
+
+## 2.47.0 — 2026-12-07
+
+### ميزات
+
+- CheckboxGrid تقبل trailing، وأيقونات بطاقات قصة المشروع (`434cb72`)
+
+## 2.46.0 — 2026-12-07
+
+### ميزات
+
+- بطاقة قصة المشروع التي عددها صفر لا تُعرض (`c972500`)
+
+## 2.45.0 — 2026-12-07
+
+### ميزات
+
+- صيغ معدود بطاقات قصة المشروع في COUNT_FORMS (`79ab47e`)
+
+## 2.44.0 — 2026-12-07
+
+### ميزات
+
+- formatDateKey — مفتاح يوم بتوقيت الرياض للبيانات (`26667a8`)
+
+## 2.43.1 — 2026-12-07
+
+### إصلاحات
+
+- السجلّ يجتاز noUncheckedIndexedAccess ويفرضه (`04f67fe`)
+
+## 2.43.0 — 2026-12-07
+
+### ميزات
+
+- نصوص خادم أوراق العمل في القاموس (`8f86322`)
+
+## 2.42.1 — 2026-12-07
+
+### إصلاحات
+
+- formatWeekday تجتاز فحص noUncheckedIndexedAccess (`d7fd146`)
+
+## 2.42.0 — 2026-12-07
+
+### ميزات
+
+- add the skip link to AppShell and flip Undo2 in RTL (`687d899`)
+
+## 2.41.0 — 2026-12-07
+
+### ميزات
+
+- add formatRelativeTime and register the NAF-Sheets texts (`3d2d948`)
+- register the NAF-Sheets identity, sync states and count forms (`7e278ee`)
+
+## 2.40.0 — 2026-12-06
+
+### ميزات
+
+- add formatCountNoun and register two-digit report numbering (`e0209f9`)
+
+## 2.39.0 — 2026-12-06
+
+### ميزات
+
+- formatWeekday; reports follow-ups and the WhatsApp report message exception (`795aef5`)
+
+## 2.38.0 — 2026-12-06
+
+### ميزات
+
+- CheckboxGrid for choosing several items from a short list (`0d4dad9`)
+
+## 2.37.0 — 2026-12-06
+
+### ميزات
+
+- promptDialog validates its field (`62e6475`)
+
+## 2.36.0 — 2026-12-06
+
+### ميزات
+
+- nine more counted nouns; the sync button beside preview (`60eeb73`)
+- required and destructive prompts; a notice may carry an isolated number (`f00ca8b`)
+
+### إصلاحات
+
+- the passing message rises above the mobile bottom rail (`254943c`)
+
+## 2.35.0 — 2026-12-06
+
+### ميزات
+
+- register the drift decisions for «إدارة العملاء» (`f6de92f`)
+
+## 2.34.0 — 2026-12-06
+
+### ميزات
+
+- naf-notice — the passing message for success and failure (`a962969`)
+
+## 2.33.0 — 2026-12-06
+
+### ميزات
+
+- naf-dialogs — confirm, prompt and alert in the platform dialog (`a49e642`)
+
 ## 2.32.0 — 2026-12-06
 
 ### ميزات
