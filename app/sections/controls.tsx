@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Bell, Bold, Download, Paperclip, Trash2, Upload } from "lucide-react"
+import { Bell, Bold, Download, Link2Off, Paperclip, Trash2, Upload } from "lucide-react"
 
+import { Badge } from "@/registry/naf/ui/badge"
 import { Button } from "@/registry/naf/ui/button"
 import { Checkbox } from "@/registry/naf/ui/checkbox"
 import { CheckboxGrid } from "@/registry/naf/ui/checkbox-grid"
@@ -95,7 +96,18 @@ export function CheckboxGridBlock() {
         { value: "linkedin", label: "لينكدإن", icon: <LinkedInMark /> },
         { value: "instagram", label: "إنستغرام", icon: <InstagramMark /> },
         { value: "tiktok", label: "تيك توك", icon: <TikTokMark /> },
-        { value: "snapchat", label: "سناب شات", icon: <SnapchatMark />, disabled: true },
+        {
+          value: "snapchat",
+          label: "سناب شات",
+          icon: <SnapchatMark />,
+          disabled: true,
+          trailing: (
+            <Badge>
+              <Link2Off aria-hidden />
+              غير مربوط
+            </Badge>
+          ),
+        },
       ]}
     />
   )
