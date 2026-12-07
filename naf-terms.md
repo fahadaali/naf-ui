@@ -6568,7 +6568,7 @@
 | `card.admin.design.apple` | شريط Apple Wallet | P | على نمط «إضافة إلى Apple Wallet» |
 | `card.admin.design.google` | صورة Google Wallet | P |  |
 | `card.admin.design.printHint` | ‹709 × 1082› بكسل، تشمل هامش القصّ. ترسم المنصة فوقها الشعار والاسم وبيانات التواصل والرمز بلون النص. | P |  |
-| `card.admin.design.appleHint` | ‹1125 × 369› بكسل. يظهر اسم الموظف فوقه بلون النص. | P |  |
+| `card.admin.design.appleHint` | ‹1125 × 432› بكسل. يظهر اسم الموظف فوقه بلون النص. | P | ‏375 × 144 نقطة في إرشادات Apple، بمقياس @3x |
 | `card.admin.design.googleHint` | ‹1032 × 812› بكسل. يظهر تحت بيانات البطاقة بعرضها، ومن الصورة الشفافة يظهر لون الخلفية. | P |  |
 | `card.admin.design.formats` | PNG أو JPEG حتى ‹N› ميجابايت. | R-نمط — `card.edit.photoHint` | ‹N› ثابتٌ واحد في المنصة |
 | `card.admin.design.upload` | رفع التصميم | R-نمط — «رفع» |  |
