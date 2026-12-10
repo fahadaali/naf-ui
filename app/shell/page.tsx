@@ -166,6 +166,9 @@ function LEGAL_PANEL(query: string, setQuery: (v: string) => void): SectionPanel
 export default function ShellPreview() {
   const [params, setParams] = React.useState({ many: false, bare: false, legal: false })
   const [query, setQuery] = React.useState("")
+  // لوحة الإشعارات المنسدلة من الترويسة — تبقى في الشجرة وتتبدّل `data-state`
+  // (naf-app-shell.css «طبقاتٌ عابرة»): الإشعارات في الشريط السفلي على الجوال.
+  const [notificationsOpen, setNotificationsOpen] = React.useState(false)
   // في المنصة هذا سجلّ المظهر من حساب القارئ؛ في المعاينة من المتصفّح.
   const [prefs, setPrefs] = React.useState<AppearancePrefs>(DEFAULT_APPEARANCE)
 
@@ -203,6 +206,11 @@ export default function ShellPreview() {
           label="الإشعارات"
           icon={<Bell size={24} aria-hidden="true" />}
           className="naf-only-mobile"
+          aria-expanded={notificationsOpen}
+          onClick={(event) => {
+            event.preventDefault()
+            setNotificationsOpen((open) => !open)
+          }}
         />
         <RailItem href="#" label="الإعدادات" icon={<Settings size={24} aria-hidden="true" />} />
       </Rail>
@@ -224,6 +232,8 @@ export default function ShellPreview() {
               className="naf-only-desktop"
               aria-label="الإشعارات"
               title="الإشعارات"
+              aria-expanded={notificationsOpen}
+              onClick={() => setNotificationsOpen((open) => !open)}
             >
               <Bell aria-hidden="true" />
             </Button>
@@ -238,6 +248,14 @@ export default function ShellPreview() {
               }}
             />
           </HeaderEnd>
+          <div
+            className="naf-header-panel"
+            data-state={notificationsOpen ? "open" : "closed"}
+            role="region"
+            aria-label="الإشعارات"
+          >
+            <p className="p-4 text-sm text-muted-foreground">لا إشعارات جديدة.</p>
+          </div>
         </AppHeader>
         <AppContent>
           <Page className="flex flex-col gap-6">
